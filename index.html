@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn thi ATBMTT</title>
+<meta name="claude:search" content="Trang ôn thi môn An toàn và bảo mật thông tin theo phong cách máy chơi game retro: nền xanh rêu tối, khung kiểu máy cầm tay, chữ dễ đọc và nhãn kiểu terminal, menu bên trái, cột hồ sơ và nhiệm vụ hằng ngày bên phải. Đọc lý thuyết 13 phần (mã cổ điển, mã dòng, DES, RSA, hàm băm, chữ ký DSS...), luyện trắc nghiệm có giải thích và làm đề tổng hợp có tính giờ. Giống một bảng điều khiển game luyện tập kiểu retro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Tiny5&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#323c2f;--sb:#2c3529;--deep:#262e23;--panel:#4b5a45;--panel2:#56664f;--line:#4a5845;--line2:#6b7b62;--ink:#e2e5cd;--mut:#a3ad91;--dim:#7f8a70;--acc:#c4553f;--acc2:#e07a3c;--accH:#d8664e;--ok:#8fcf6e;--okbg:#3b5233;--no:#ef6f55;--nobg:#56322a;--hi:#c9d3a3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:'Be Vietnam Pro',system-ui,sans-serif;font-weight:700;letter-spacing:-.015em;line-height:1.25;margin:0}
+h1{font-size:clamp(26px,3vw,36px)}h2{font-size:clamp(20px,2.1vw,24px)}h3{font-size:14px}
+a{color:var(--hi)}
+.lab{font:600 12px/1.3 'JetBrains Mono',ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+
+/* ---- shell ---- */
+.app{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+.sb{position:sticky;top:0;height:100vh;overflow:auto;background:var(--sb);border-right:1px solid var(--line);display:flex;flex-direction:column}
+.brand{display:flex;gap:14px;align-items:center;padding:20px 22px;min-height:92px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.brand .bx{width:42px;height:42px;border:2px solid var(--line2);display:grid;place-items:center;background:var(--deep);flex:none}
+.brand b{display:block;font:20px/1 Tiny5,monospace;letter-spacing:.04em}.brand b em{font-style:normal;color:var(--acc2)}
+.brand small{display:block;font:600 11px/1.4 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;color:var(--mut);margin-top:6px;text-transform:uppercase}
+.sbs{padding:22px 14px 6px}
+.sbs .lab{display:flex;justify-content:space-between;padding:0 10px 10px}
+.sbs a,.sbs .lk{display:flex;align-items:center;gap:12px;padding:11px 10px;min-height:46px;color:var(--ink);text-decoration:none;font:500 14.5px/1.3 'Be Vietnam Pro',system-ui,sans-serif;border:2px solid transparent}
+.sbs a:hover{background:#38432f}
+.sbs a.on{background:var(--panel);border-color:var(--line2)}
+.sbs a .cn{display:block;font:600 10.5px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}.sbs a .ch{margin-left:auto;opacity:.8}.sbs a.on .ch{color:var(--acc2)}
+.sbs a .rd{margin-left:auto;width:6px;height:6px;background:var(--no)}
+.sbs .lk{color:var(--dim);cursor:default}.sbs .lk svg:last-child{margin-left:auto}
+.sbs .subl{margin:2px 0 8px 22px;border-left:2px solid var(--line);padding-left:6px}
+.sbs .subl a{font:13.5px/1.35 'Be Vietnam Pro',system-ui,sans-serif;padding:6px 10px;min-height:38px;gap:8px;color:var(--mut)}
+.sbs .subl a.on{color:var(--ink);background:#3a4535;border-color:transparent}
+.sbs .subl a span:first-child{color:var(--dim);width:1.4em;flex:none}
+.sbs .subl a i{margin-left:auto;width:7px;height:7px;background:var(--ok);flex:none}
+.sbfoot{margin-top:auto;padding:18px 24px;font-size:13px;color:var(--dim);border-top:1px solid var(--line)}
+.mw{min-width:0;display:flex;flex-direction:column}
+.tb{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;min-height:92px;padding:0 clamp(16px,3vw,44px);background:var(--bg);border-bottom:1px solid var(--line)}
+.crumbs{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font:600 12px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.crumbs a{color:var(--mut);text-decoration:none}.crumbs b{color:var(--ink);font:600 14px 'Be Vietnam Pro',system-ui,sans-serif;letter-spacing:0;text-transform:none}
+.tstats{margin-left:auto;display:flex;gap:26px;align-items:center}
+.tstats span{display:flex;align-items:center;gap:8px;font:600 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.tstats i{font-style:normal}.tstats b{font:700 14px 'JetBrains Mono',ui-monospace,monospace;color:var(--ink)}
+.menu{display:none;width:44px;height:44px;border:2px solid var(--line2);background:var(--deep);place-items:center;cursor:pointer}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 310px;flex:1}
+main{border-right:1px solid var(--line);padding:clamp(22px,3vw,48px) clamp(16px,3vw,44px) 60px;min-width:0}
+.rail{padding:30px 26px;position:sticky;top:92px;align-self:start;max-height:calc(100vh - 92px);overflow:auto}
+.scrim{display:none}
+
+/* ---- common pieces ---- */
+.eb{display:flex;align-items:center;gap:10px;font:600 12px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-bottom:12px}
+.eb i{width:7px;height:7px;background:var(--no);flex:none}.eb .ln{width:46px;height:1px;background:var(--line2)}
+.eb.n{color:var(--mut)}
+.hhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+.sub{color:var(--mut);margin:8px 0 0;font-size:17px}
+.sys{margin-left:auto;text-align:right;font:600 11px/1.9 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+.frame{display:flex;flex-direction:column;background:var(--panel2);padding:0 14px 14px;box-shadow:0 6px 0 #232a20}
+.fbar{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:40px;font:600 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.dots{color:var(--acc2);letter-spacing:.35em}
+.screen{flex:1;background:var(--deep);border:2px solid #8e9b80;position:relative;overflow:hidden}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:10px 20px;background:var(--acc);color:#fbeee7;border:0;box-shadow:0 4px 0 #7c2f22;font:600 13px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--accH)}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #7c2f22}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line2);box-shadow:none}
+.btn.ghost:hover{background:#3d4837}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.sec{margin-top:52px}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.shead span{font:600 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+.seg{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}.seg i{height:8px;background:#3a4535}.seg i.f{background:var(--ok)}
+.kbd{font-size:14px;color:var(--dim)}
+
+/* ---- hero ---- */
+.hero .screen{min-height:380px;display:flex;align-items:center}
+.hero svg.sc{position:absolute;inset:0;width:100%;height:100%}
+.hc{position:relative;padding:clamp(22px,3.5vw,40px);max-width:560px}
+.hc h2{font-size:clamp(24px,2.8vw,34px);margin:14px 0 16px}
+.hc p{margin:0 0 24px;font-size:17px}
+.hfoot{margin-top:24px;font:600 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+.stamp{position:absolute;right:18px;bottom:16px;text-align:right;font:600 11px/1.8 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;color:var(--ink);text-transform:uppercase;text-shadow:0 1px 0 #000}
+
+/* ---- cards ---- */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:22px}
+.mode .screen{padding:22px;min-height:210px;display:flex;flex-direction:column;gap:10px}
+.mode .screen p{margin:0;color:var(--mut)}
+.mode .screen .row{margin-top:auto}
+.mode h3{font-size:19px;display:flex;align-items:center;gap:12px}
+.mode .tg{font:600 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;color:var(--acc2);text-transform:uppercase}
+.chap{margin-top:30px}
+.chead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.chead h3{font-size:17px}.chead span{color:var(--mut)}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.mc{background:var(--panel);padding:0 10px 10px;box-shadow:0 4px 0 #232a20;position:relative}
+.mc .fbar{min-height:34px;font-size:11px}
+.mc .fbar b{font-weight:700;color:var(--ok)}
+.mc .screen{border-width:2px;border-color:#718066;padding:14px;display:grid;gap:12px}
+.mc h4{font:600 15.5px/1.4 'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink)}
+.mc h4 a{color:inherit;text-decoration:none}.mc h4 a::after{content:"";position:absolute;inset:0}
+.mc:hover .screen{border-color:var(--hi)}
+.mc .ft{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14.5px;color:var(--mut)}
+.mc .go{position:relative;z-index:1;font:600 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;padding:9px 12px;min-height:38px;display:inline-flex;align-items:center;background:var(--acc);color:#fbeee7;text-decoration:none;box-shadow:0 3px 0 #7c2f22}
+.mc .go:hover{background:var(--accH)}
+.ess{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:20px}
+.ess a{display:flex;text-decoration:none;color:var(--ink)}
+.ess .screen{padding:18px;min-height:150px}
+.ess b{display:block;font:700 18px/1.3 'JetBrains Mono',ui-monospace,monospace;color:var(--ok);margin:8px 0}
+.ess small{color:var(--mut);font-size:14.5px}
+
+/* ---- rail ---- */
+.rs{padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid var(--line)}
+.rs:last-child{border-bottom:0}
+.rh{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.prof{display:flex;gap:16px;align-items:center}
+.ava{width:54px;height:54px;border:2px solid var(--line2);display:grid;place-items:center;background:var(--deep);position:relative;flex:none}
+.ava::after{content:"";position:absolute;right:-4px;bottom:-4px;width:9px;height:9px;background:var(--ok);border:2px solid var(--bg)}
+.prof b{display:block;font:600 15px 'Be Vietnam Pro',system-ui,sans-serif}.prof small{display:block;color:var(--mut);font-size:14.5px;margin-top:4px}
+.rk{display:flex;gap:14px;align-items:center;padding:8px 0}
+.rk .ib{width:42px;height:42px;border:2px solid var(--line2);display:grid;place-items:center;font:600 15px 'JetBrains Mono',ui-monospace,monospace;flex:none;background:var(--deep)}
+.rk b{display:block;font:600 14px 'Be Vietnam Pro',system-ui,sans-serif}.rk small{color:var(--mut);font-size:14px}
+.rk em{margin-left:auto;font:600 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;font-style:normal;color:var(--mut);text-transform:uppercase;text-align:right}
+.rk em.g{color:var(--ok);font-size:14px}
+.rlink{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font:600 12px 'JetBrains Mono',ui-monospace,monospace;color:var(--ink);text-decoration:none;min-height:40px}
+.rlink:hover{color:var(--acc2)}
+.q{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:4px 12px;padding:12px 0}
+.q .cb{width:18px;height:18px;border:2px solid var(--line2);margin-top:3px}
+.q.d .cb{background:var(--ok);border-color:var(--ok);box-shadow:inset 0 0 0 3px var(--deep)}
+.q b{font:600 14px 'Be Vietnam Pro',system-ui,sans-serif}.q small{grid-column:2;color:var(--mut);font-size:14px}
+.q em{font:600 11px 'JetBrains Mono',ui-monospace,monospace;font-style:normal;color:var(--mut)}.q.d em{color:var(--ok)}
+.q .pl{grid-column:2/4;height:3px;background:#3a4535}.q.d .pl{background:var(--ok)}
+.tip{background:var(--panel);padding:14px 16px;font-size:14.5px}
+.tip .lab{color:var(--acc2);margin-bottom:6px;display:block}
+.toc{display:grid;gap:2px}
+.toc button{display:flex;gap:10px;align-items:center;text-align:left;padding:8px 10px;min-height:40px;background:none;border:0;border-left:2px solid var(--line);cursor:pointer;font-size:15px;color:var(--mut)}
+.toc button:hover{color:var(--ink);border-left-color:var(--acc2);background:#38432f}
+.tocm{display:none}
+
+/* ---- article ---- */
+article{max-width:820px}
+article h2{margin:42px 0 14px}article h3{margin:28px 0 10px;color:var(--hi)}
+article p,article li{max-width:72ch}
+article ul,article ol{padding-left:1.2em}article li{margin:.35em 0}
+article b{color:#f3f5e2;font-weight:600}
+.key{background:#3a4535;border:2px solid var(--line2);padding:16px 18px;margin:20px 0}
+.trap{background:#3f2f28;border:2px solid #a24d39;padding:16px 18px;margin:20px 0}
+.key>b:first-child,.trap>b:first-child{display:block;font:700 12px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.key>b:first-child{color:var(--ok)}.trap>b:first-child{color:#f08a6c}
+.f{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.88em;background:var(--deep);border:1px solid var(--line2);padding:0 6px;white-space:nowrap;color:#f3f5e2}
+code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.88em;color:var(--hi);overflow-wrap:anywhere}
+.scroll{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#3d4838;font:600 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;font-weight:400}
+.steps{counter-reset:s;list-style:none;padding:0!important}.steps li{counter-increment:s;padding-left:44px;position:relative;margin:12px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;background:var(--panel2);border:2px solid var(--line2);color:var(--ink);font:600 13px 'JetBrains Mono',ui-monospace,monospace;display:grid;place-items:center}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;align-items:end}
+.calc label{display:grid;gap:4px;font:600 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.1em;color:var(--mut)}
+.calc input{font:500 16px 'JetBrains Mono',ui-monospace,monospace;padding:8px 10px;border:2px solid var(--line2);background:var(--deep);width:100%}
+#cout{font-size:18.5px;margin-top:12px;min-height:1.4em;color:var(--ok)}
+.src li{margin:.5em 0}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:44px;padding-top:22px;border-top:1px solid var(--line)}
+
+/* ---- quiz ---- */
+.qwrap{max-width:860px}
+.qscr{padding:clamp(18px,3vw,30px)}
+.qscr h2{font:600 clamp(18px,2vw,21px)/1.5 'Be Vietnam Pro',system-ui,sans-serif;letter-spacing:0;margin:0 0 20px;color:#f3f5e2}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 14px;border:2px solid var(--line2);background:#2f382c;cursor:pointer;font-size:16px;line-height:1.3}
+.opt:hover:not(:disabled){border-color:var(--hi);background:#36412f}
+.opt .l{flex:none;width:28px;height:28px;display:grid;place-items:center;background:var(--panel2);font:600 13px 'JetBrains Mono',ui-monospace,monospace}
+.opt.sel{border-color:var(--acc2)}.opt.sel .l{background:var(--acc2);color:#2a1c12}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .l{background:var(--ok);color:#1d2a17}
+.opt.no{border-color:var(--no);background:var(--nobg)}.opt.no .l{background:var(--no);color:#2b120c}
+.opt:disabled{cursor:default}
+.exp{margin-top:18px;padding:14px 16px;background:#3a4535;border:2px solid var(--line2);font-size:15.5px}
+.exp b{font:700 12px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:6px}
+.exp.g b{color:var(--ok)}.exp.r b{color:#f08a6c}
+.grid{display:flex;flex-wrap:wrap;gap:6px}
+.grid button{width:38px;height:38px;border:2px solid var(--line2);background:var(--deep);font:600 12px 'JetBrains Mono',ui-monospace,monospace;cursor:pointer}
+.grid button.done{background:var(--panel2)}.grid button.cur{border-color:var(--acc2)}
+.score{font:clamp(54px,8vw,84px)/1 Tiny5,monospace;color:var(--ok)}
+.brk{display:grid;gap:12px;margin-top:10px}
+.brk div{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:4px 12px;align-items:center;font-size:15px}
+.brk .seg{grid-column:1/3}
+.rev{border-top:1px solid var(--line);padding:16px 0}
+.rev p{margin:6px 0}.rev .y{color:var(--no)}.rev .r{color:var(--ok)}.rev .e{color:var(--mut);font-size:15px}
+.tag{display:inline-block;font:600 11px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;background:var(--okbg);color:var(--ok)}
+.tag.x{background:var(--nobg);color:#f08a6c}
+
+/* ---- responsive ---- */
+@media(max-width:1260px){.cols{grid-template-columns:minmax(0,1fr)}main{border-right:0}.rail{position:static;max-height:none;border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 34px;padding:28px clamp(16px,3vw,44px)}.rs{border-bottom:0}.tocm{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}.tocm button{font-size:14.5px;padding:6px 12px;min-height:38px;background:#3a4535;border:2px solid var(--line2);cursor:pointer}.rail .tocbox{display:none}}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.sb{position:fixed;left:0;top:0;bottom:0;width:min(290px,86vw);z-index:40;transform:translateX(-102%);transition:transform .2s}.sb.open{transform:none}.scrim.open{display:block;position:fixed;inset:0;background:#0009;z-index:30}.menu{display:grid}.tb{min-height:64px}.rail{top:64px}.tstats span:not(.k){display:none}.sys{display:none}html{scroll-padding-top:80px}}
+@media(max-width:520px){body{font-size:15.5px}.tstats i{display:none}.tstats{gap:14px}.crumbs{font-size:11px}.hero .screen{min-height:420px;align-items:flex-start}.stamp{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="app">
+<aside class="sb" id="sb" aria-label="Menu chính">
+<a class="brand" href="#home"><span class="bx"><svg class="i" viewBox="0 0 24 24"><path d="M5 7l5 5-5 5M12 18h7"/></svg></span><span><b>ÔN THI <em>ATBMTT</em></b><small>Bản ôn cuối kỳ</small></span></a>
+<nav id="sbnav"></nav>
+<div class="sbfoot">Tổng hợp từ slide ThS. Lưu Minh Tuấn và file review đề cuối kỳ.</div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="mw">
+<header class="tb">
+<button class="menu" id="menu" aria-label="Mở menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div class="crumbs" id="crumbs"></div>
+<div class="tstats" id="tstats"></div>
+</header>
+<div class="cols">
+<main id="app"><p>Đang tải…</p></main>
+<aside class="rail" id="rail"></aside>
+</div>
+</div>
+</div>
+
+<script>
+{
+const CH={1:['Chương 1','Tổng quan về ATBMTT'],2:['Chương 2','Mã hóa khóa bí mật (đối xứng)'],3:['Chương 3','Mã hóa khóa công khai'],4:['Chương 4','Hàm băm và chữ ký điện tử']};
+const L=(t,u)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const SRC={
+nkv2:L('Giáo trình ATTT – TS. Nguyễn Khanh Văn, Chương 2 (HUST)','https://users.soict.hust.edu.vn/vannk/AntoanThongtin/GTATTT/GTATTT_Chuong2.pdf'),
+nkvdes:L('Mật mã khối & DES – TS. Nguyễn Khanh Văn','https://users.soict.hust.edu.vn/vannk/AntoanThongtin/MatMaKhoi-KhoaDX.pdf'),
+nkvpk:L('Mật mã khóa công khai – TS. Nguyễn Khanh Văn','https://users.soict.hust.edu.vn/vannk/AntoanThongtin/MatMaKCK.pdf'),
+btt:L('Bài 2: Các hệ mật mã – Bùi Trọng Tùng (HUST)','https://users.soict.hust.edu.vn/tungbt/it4015/lec02.pdf'),
+bttst:L('Mật mã dòng, bộ sinh giả ngẫu nhiên – Bùi Trọng Tùng','https://users.soict.hust.edu.vn/tungbt/it4263/lec02.pdf'),
+actvn:L('Đề mẫu Cơ sở ATTT – Học viện Kỹ thuật Mật mã','https://ktdbcl.actvn.edu.vn/files/de-thi-mau/de-mau-co-so-attt.pdf'),
+qtm:L('Trắc nghiệm kiến thức về bảo mật – Quantrimang','https://quantrimang.com/trac-nghiem-kien-thuc-ve-bao-mat-158587'),
+cto:L('CrypTool-Online: thử mã Caesar, Vigenère, RSA từng bước','https://www.cryptool.org/en/cto/'),
+khan:L('Khan Academy – Journey into cryptography','https://www.khanacademy.org/computing/computer-science/cryptography'),
+uw:L('RSA handout – University of Washington','https://homes.cs.washington.edu/~reges/rsa/rsa.pdf'),
+mit:L('MIT 6.1200 – bài giảng số học modulo, RSA','https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/mit6_1200j_s24_lec10.pdf'),
+wfei:L('Wikipedia – Feistel cipher','https://en.wikipedia.org/wiki/Feistel_cipher'),
+wa5:L('Wikipedia – A5/1','https://en.wikipedia.org/wiki/A5/1'),
+wrc4:L('Wikipedia – RC4','https://en.wikipedia.org/wiki/RC4'),
+wdsa:L('Wikipedia – Digital Signature Algorithm','https://en.wikipedia.org/wiki/Digital_Signature_Algorithm'),
+wmh:L('Wikipedia – Merkle–Hellman knapsack','https://en.wikipedia.org/wiki/Merkle%E2%80%93Hellman_knapsack_cryptosystem'),
+wbd:L('Wikipedia – Birthday attack','https://en.wikipedia.org/wiki/Birthday_attack'),
+wcrt:L('Wikipedia – Chinese remainder theorem','https://en.wikipedia.org/wiki/Chinese_remainder_theorem'),
+wdh:L('Wikipedia – Diffie–Hellman key exchange','https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange'),
+wpf:L('Wikipedia – Playfair cipher','https://en.wikipedia.org/wiki/Playfair_cipher'),
+wpki:L('Wikipedia – Public key infrastructure','https://en.wikipedia.org/wiki/Public_key_infrastructure'),
+wfw:L('Wikipedia – Firewall (computing)','https://en.wikipedia.org/wiki/Firewall_(computing)'),
+wmal:L('Wikipedia – Malware','https://en.wikipedia.org/wiki/Malware')
+};
+
+/* ============ DỮ LIỆU: 13 PHẦN ============ */
+const M=[
+{id:'m1',ch:1,t:'Khái niệm, đe dọa và mục tiêu',d:'Thông tin, tài nguyên, mối đe dọa, hiểm họa, quản lý rủi ro, mục tiêu ATBMTT',sl:'Slide 9–16',src:['btt','qtm','actvn'],
+th:`
+<p>Chương 1 chủ yếu là lý thuyết thuộc lòng. Đề hay hỏi kiểu "cái nào thuộc loại nào", nên học theo <b>nhóm</b>.</p>
+<h2>Hai mô hình an toàn khi có Internet</h2>
+<ul><li><b>Network Security</b>: bảo vệ thông tin trong quá trình truyền trên mạng.</li>
+<li><b>System Security</b>: bảo vệ hệ thống máy tính và mạng máy tính khỏi xâm nhập, phá hoại từ bên ngoài.</li></ul>
+<h2>Thông tin, hệ thống, tài nguyên</h2>
+<ul><li><b>Thông tin</b>: những tính chất xác định của vật chất mà con người (hoặc hệ thống kỹ thuật) nhận được từ thế giới bên ngoài hoặc từ quá trình xảy ra trong bản thân nó. Thông tin tồn tại khách quan, không phụ thuộc hệ thụ cảm.</li>
+<li><b>Hệ thống</b>: tập hợp các máy tính gồm phần cứng, phần mềm và dữ liệu làm việc được tích lũy qua thời gian.</li>
+<li><b>Tài nguyên thông tin</b>: phần cứng, phần mềm, dữ liệu, môi trường truyền thông giữa các máy tính, môi trường làm việc, <b>con người</b>.</li></ul>
+<h2>Ba mối đe dọa và ba loại đối tượng tấn công</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Mối đe dọa</th><th>Nghĩa</th></tr></thead><tbody>
+<tr><td>Phá hoại</td><td>Phá hỏng thiết bị phần cứng, phần mềm.</td></tr>
+<tr><td>Sửa đổi</td><td>Tài sản bị sửa đổi trái phép.</td></tr>
+<tr><td>Can thiệp</td><td>Tài sản bị truy cập bởi người không có thẩm quyền: đánh cắp mật khẩu, ngăn chặn, mạo danh…</td></tr></tbody></table></div>
+<p>Có <b>3 loại đối tượng</b> khai thác: (1) <b>bên trong</b> hệ thống (người có quyền truy cập hợp pháp), (2) <b>bên ngoài</b> (hacker, cracker), (3) <b>phần mềm</b> (virus, spyware, lỗ hổng như SQL injection).</p>
+<p><b>Biện pháp ngăn chặn</b> qua: phần mềm (thuật toán mật mã ở cơ chế an toàn mức hệ điều hành), phần cứng (hệ mật mã đã được cứng hóa), chính sách ATBMTT do tổ chức ban hành.</p>
+<h2>Bốn loại hiểm họa</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Hiểm họa</th><th>Ví dụ trong slide</th></tr></thead><tbody>
+<tr><td>Vô tình</td><td>NSD khởi động ở chế độ đặc quyền rồi quên chuyển về chế độ thường, kẻ xấu lợi dụng.</td></tr>
+<tr><td>Cố ý</td><td>Cố tình truy nhập trái phép.</td></tr>
+<tr><td>Thụ động</td><td>Chưa/không tác động trực tiếp lên hệ thống, ví dụ <b>nghe trộm</b> trên đường truyền.</td></tr>
+<tr><td>Chủ động</td><td>Sửa đổi thông tin, thay đổi tình trạng hoặc hoạt động của hệ thống.</td></tr></tbody></table></div>
+<p><b>Quản lý rủi ro</b>: xác định rủi ro và mức chấp nhận được, đánh giá tổn thất, phân tích mối đe dọa và điểm yếu, chọn giải pháp tối ưu để giảm rủi ro đến mức cho phép.</p>
+<h2>Nguyên tắc, mục tiêu, các thành phần</h2>
+<ul><li>Nguyên tắc: thẩm định bảo mật phải đủ khó, tính tới mọi tình huống tấn công. Tài sản phải được bảo vệ <b>tới khi hết giá trị sử dụng hoặc hết bí mật</b>.</li>
+<li>Mục tiêu: <b>Bí mật</b> (Confidentiality), <b>Toàn vẹn</b> (Integrity) cùng tính xác thực, <b>Sẵn sàng</b> (Availability).</li>
+<li>Ba mức an toàn: <b>vật lý</b> (bảo vệ tài sản, dễ thực hiện), <b>tác nghiệp</b> (kiểm soát truy cập, chứng thực, an toàn topo mạng), <b>quản lý và chính sách</b> (hướng dẫn, quy tắc, quy trình; cần nhà quản lý hỗ trợ triệt để).</li></ul>
+<div class="trap"><b>Đề đã hỏi</b>"Ai muốn tấn công hệ thống: người trong, người ngoài… hay tất cả?" Đáp án là <b>tất cả</b>: bên trong, bên ngoài và phần mềm.</div>`,
+q:[
+['Khi Internet phát triển, có hai mô hình an toàn bảo mật thông tin chính nào?',['Network Security và System Security','Physical Security và Logical Security','Client Security và Server Security','Hardware Security và Software Security'],0,'Slide 11: bảo vệ thông tin khi truyền trên mạng (Network) và bảo vệ hệ thống khỏi xâm nhập (System).'],
+['Theo bài giảng, "thông tin" là gì?',['Những tính chất xác định của vật chất mà con người/hệ thống nhận được từ thế giới bên ngoài hoặc từ quá trình trong bản thân nó','Tập hợp các máy tính gồm phần cứng, phần mềm và dữ liệu','Dữ liệu đã được mã hóa','Các bản ghi lưu trong cơ sở dữ liệu'],0,'Slide 12. Phương án thứ hai là định nghĩa "hệ thống".'],
+['Tài nguyên thông tin bao gồm những gì?',['Chỉ phần cứng và phần mềm','Chỉ dữ liệu và môi trường truyền thông','Tất cả: phần cứng, phần mềm, dữ liệu, môi trường truyền thông, môi trường làm việc và con người','Chỉ con người'],2,'Slide 12: con người cũng là tài nguyên thông tin.'],
+['Ba mối đe dọa đối với hệ thống là gì?',['Phá hoại, sửa đổi, can thiệp','Nghe trộm, giả mạo, từ chối','Virus, sâu, Trojan','Vô tình, cố ý, thụ động'],0,'Slide 13.'],
+['Đánh cắp mật khẩu, mạo danh thuộc mối đe dọa nào?',['Can thiệp','Phá hoại','Sửa đổi','Hiểm họa vô tình'],0,'Can thiệp: tài sản bị truy cập bởi người không có thẩm quyền (đánh cắp mật khẩu, ngăn chặn, mạo danh).'],
+['Có mấy loại đối tượng chính khai thác hệ thống?',['3: bên trong, bên ngoài, phần mềm','2: bên trong, bên ngoài','1: hacker','4: bên trong, bên ngoài, phần mềm, phần cứng'],0,'Slide 13.'],
+['Ai có thể tấn công hệ thống thông tin?',['Chỉ người bên ngoài (hacker, cracker)','Chỉ người bên trong có quyền hợp pháp','Chỉ phần mềm độc hại','Tất cả các đối tượng trên'],3,'Câu đã ra thi. Slide 13 liệt kê cả 3 loại đối tượng.'],
+['Nghe trộm trên đường truyền là hiểm họa gì?',['Thụ động','Chủ động','Vô tình','Phá hoại'],0,'Hiểm họa thụ động: chưa/không tác động trực tiếp lên hệ thống.'],
+['NSD khởi động ở chế độ đặc quyền rồi không chuyển về chế độ thường, kẻ xấu lợi dụng. Đây là hiểm họa gì?',['Vô tình','Cố ý','Thụ động','Chủ động'],0,'Slide 14.'],
+['Sửa đổi thông tin, thay đổi tình trạng hoạt động của hệ thống là hiểm họa gì?',['Chủ động','Thụ động','Vô tình','Gián tiếp'],0,'Slide 14.'],
+['Các mục tiêu chung của ATBMTT là gì?',['Bí mật, toàn vẹn (kèm xác thực), sẵn sàng','Nhanh, rẻ, dễ dùng','Mã hóa, giải mã, thám mã','Phần cứng, phần mềm, con người'],0,'Slide 15: Confidentiality, Integrity (Authority), Availability.'],
+['Biện pháp ngăn chặn "thông qua phần cứng" là gì?',['Dùng các hệ mật mã đã được cứng hóa','Ban hành chính sách ATBMTT','Cài phần mềm diệt virus','Đặt mật khẩu mạnh'],0,'Slide 13.'],
+['Kiểm soát truy cập, chứng thực, an toàn topo mạng thuộc mức an toàn nào?',['Mức tác nghiệp','Mức vật lý','Mức quản lý và chính sách','Mức ứng dụng'],0,'Slide 16.'],
+['Mức an toàn nào cần sự hỗ trợ triệt để từ phía các nhà quản lý?',['Mức quản lý và chính sách','Mức vật lý','Mức tác nghiệp','Mức mạng'],0,'Slide 16.'],
+['Theo nguyên tắc chung, tài sản phải được bảo vệ đến khi nào?',['Đến khi hết giá trị sử dụng hoặc hết bí mật','Trong 10 năm','Đến khi bị tấn công','Đến khi đổi mật khẩu'],0,'Slide 15.']
+]},
+
+{id:'m2',ch:1,t:'Tấn công và phần mềm có hại',d:'Kẻ xâm nhập, virus, sâu, Trojan, DoS/DDoS, tràn bộ đệm',sl:'Slide 17–24',src:['wmal','qtm'],
+th:`
+<h2>Kẻ xâm nhập</h2>
+<ul><li>Phân loại: <b>kẻ giả danh</b>, <b>kẻ lạm quyền</b>, <b>người sử dụng giấu mặt</b>.</li>
+<li>Các kỹ thuật xâm phạm theo thứ tự: tìm mục tiêu và thu thập thông tin, truy cập ban đầu, leo thang quyền, lần vết khôi phục.</li>
+<li>Mục tiêu: <b>giành được mật khẩu</b> rồi dùng quyền truy cập của người sở hữu. <b>Đoán mật khẩu</b> là hướng tấn công chung nhất.</li>
+<li><b>Phát hiện xâm nhập</b> gồm các cách: kiểm tra các bản ghi (nhật ký), phát hiện thống kê bất thường, phân tích kiểm tra bản ghi, phát hiện dựa trên quy tắc.</li></ul>
+<h2>Virus</h2>
+<ul><li>Đoạn mã tự sinh lặp, đính kèm vào code khác như virus sinh học. Mang code tạo bản sao của chính nó và thực hiện nhiệm vụ ngầm.</li>
+<li>Bốn thao tác: <b>nằm im, lan truyền, kích hoạt, thực hiện bộ tải</b>.</li>
+<li>Phân loại: ăn bám, cư trú ở bộ nhớ, ở sector khởi động, lén lút, nhiều hình thái, biến hóa.</li>
+<li><b>Macro virus</b>: macro code đính kèm file dữ liệu (Word/Excel).</li>
+<li><b>Virus email</b>: lan qua email đính kèm macro virus, ví dụ <b>Melissa</b>.</li>
+<li><b>Sâu</b>: chương trình sinh lặp, lan truyền trên mạng (Morris, Code Red, Nimda, SQL Slammer, Sobig, Mydoom).</li>
+<li>Phòng chống: ngăn ngừa, phát hiện, định danh loại virus, loại bỏ và khôi phục. Kỹ thuật nâng cao: giải mã mẫu, hệ thống miễn dịch số (IBM).</li></ul>
+<h2>Phần mềm có hại khác</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Loại</th><th>Đặc điểm nhận dạng</th></tr></thead><tbody>
+<tr><td>Cửa sau / cửa sập (trapdoor)</td><td>Điểm vào bí mật, bỏ qua thủ tục an toàn thông thường.</td></tr>
+<tr><td>Bom logic</td><td>Code nhúng trong chương trình hợp pháp, kích hoạt khi gặp <b>điều kiện xác định</b>.</td></tr>
+<tr><td>Ngựa thành Tơ-roa (Trojan)</td><td>Chương trình có tác động phụ giấu kín (trò chơi, bản nâng cấp…).</td></tr>
+<tr><td>Zombie</td><td>Bí mật điều khiển máy khác để gián tiếp tấn công, thường dùng cho <b>DDoS</b>.</td></tr></tbody></table></div>
+<h2>Từ chối dịch vụ (DoS/DDoS)</h2>
+<p>Làm hệ thống <b>không sẵn sàng</b> bằng lưu lượng vô ích, dùng nhiều zombie. Chống DDoS gồm: ngăn ngừa và chiếm lĩnh trước, phát hiện và lọc trong khi dùng dịch vụ, lần vết nguồn sau khi dùng dịch vụ. Cần kết hợp nhiều biện pháp.</p>
+<h2>Tràn bộ đệm</h2>
+<ul><li>Do lỗi lập trình: ghi nhiều dữ liệu hơn kích thước bộ đệm, đè lên vùng nhớ kề bên. Bộ đệm có thể nằm trên ngăn xếp, đống (heap) hoặc vùng dữ liệu tổng thể.</li>
+<li>Tràn ngăn xếp được <b>sâu Morris (1988)</b> khai thác.</li>
+<li><b>Shellcode</b>: code do kẻ tấn công chuẩn bị, nằm trong bộ nhớ bị tràn.</li>
+<li>Bảo vệ: trong <b>thời gian dịch</b> và trong <b>thời gian chạy</b>.</li></ul>
+<div class="trap"><b>Đề đã hỏi</b>"Virus Melissa tấn công vào đâu" có đáp án là email (virus email chứa macro virus của Word). "Nhật ký check thấy tấn công bất thường" thuộc nhóm <b>phát hiện xâm nhập</b>.</div>`,
+q:[
+['Phân loại kẻ xâm nhập gồm những loại nào?',['Kẻ giả danh, kẻ lạm quyền, người sử dụng giấu mặt','Hacker, cracker, script kiddie','Virus, sâu, Trojan','Bên trong, bên ngoài, phần mềm'],0,'Slide 18.'],
+['Thứ tự đúng của các kỹ thuật xâm phạm là gì?',['Tìm mục tiêu và thu thập thông tin, truy cập ban đầu, leo thang quyền, lần vết khôi phục','Truy cập ban đầu, tìm mục tiêu, leo thang quyền, lần vết','Leo thang quyền, truy cập ban đầu, lần vết, tìm mục tiêu','Lần vết, tìm mục tiêu, truy cập, leo thang quyền'],0,'Slide 18.'],
+['Hướng tấn công chung nhất của kẻ xâm nhập là gì?',['Đoán mật khẩu','Tấn công vật lý','Phá hủy ổ cứng','Gửi thư rác'],0,'Mục tiêu là giành được mật khẩu. Slide 18.'],
+['Kiểm tra nhật ký (bản ghi) để phát hiện tấn công bất thường thuộc nhóm nào?',['Phát hiện xâm nhập','Quản trị mật khẩu','Tường lửa lọc gói','Mã hóa dữ liệu'],0,'Slide 19: kiểm tra các bản ghi, phát hiện thống kê bất thường.'],
+['Bốn thao tác của virus là gì?',['Nằm im, lan truyền, kích hoạt, thực hiện bộ tải','Cài đặt, chạy, xóa, ẩn','Quét, khai thác, leo thang, ẩn','Nén, mã hóa, gửi, xóa'],0,'Slide 19.'],
+['Virus Melissa thuộc loại nào?',['Virus email lan truyền qua email đính kèm macro virus','Sâu khai thác tràn bộ đệm','Virus sector khởi động','Bom logic'],0,'Câu đã ra thi. Slide 21.'],
+['Macro virus đính kèm vào đâu?',['File dữ liệu, được dịch bởi chương trình như macro của Word/Excel','Sector khởi động','BIOS','Bộ định tuyến'],0,'Slide 21.'],
+['Chương trình sinh lặp, lan truyền trên mạng như Morris, Code Red, Nimda là gì?',['Sâu (worm)','Bom logic','Cửa sập','Zombie'],0,'Slide 21.'],
+['Điểm vào bí mật cho phép bỏ qua thủ tục an toàn thông thường là gì?',['Cửa sau / cửa sập (trapdoor)','Bom logic','Zombie','Shellcode'],0,'Slide 22.'],
+['Phần mềm có hại nhúng trong chương trình hợp pháp, kích hoạt khi gặp điều kiện xác định là gì?',['Bom logic','Trojan','Sâu','Zombie'],0,'Slide 22.'],
+['Chương trình bí mật điều khiển máy tính khác, thường dùng để khởi động DDoS là gì?',['Zombie','Trapdoor','Macro virus','Bom logic'],0,'Slide 22.'],
+['Chương trình có tác động phụ được giấu kín (như trò chơi, phần mềm nâng cấp) là gì?',['Ngựa thành Tơ-roa (Trojan)','Sâu','Zombie','Virus sector khởi động'],0,'Slide 22.'],
+['Tấn công DDoS vi phạm chủ yếu mục tiêu nào?',['Tính sẵn sàng','Tính bí mật','Tính toàn vẹn','Tính không từ chối'],0,'Slide 23: làm hệ thống trở nên không sẵn sàng.'],
+['Tràn bộ đệm ngăn xếp được khai thác bởi sâu nào đầu tiên (1988)?',['Sâu Morris','Code Red','Mydoom','Melissa'],0,'Slide 24.'],
+['Shellcode là gì?',['Code do kẻ tấn công chuẩn bị, lưu trong bộ nhớ bị tràn rồi chuyển điều khiển sang nó','Lệnh của hệ điều hành','Một loại tường lửa','Mã băm của chương trình'],0,'Slide 24.'],
+['Bảo vệ chống tràn bộ nhớ được thực hiện khi nào?',['Trong thời gian dịch và trong thời gian chạy','Chỉ khi cài đặt','Chỉ bằng tường lửa','Chỉ bằng mã hóa'],0,'Slide 24.']
+]},
+
+{id:'m3',ch:1,t:'Các giải pháp ATBMTT',d:'Tường lửa, kiểm soát truy cập, IPSec, SSL/TLS, thanh toán điện tử, PGP, S/MIME',sl:'Slide 25–42',src:['wfw','qtm'],
+th:`
+<h2>Tường lửa (Firewall)</h2>
+<p>Là điểm <b>"cổ chai"</b> để kiểm soát và theo dõi an toàn giữa các mạng có độ tin cậy khác nhau.</p>
+<p><b>Hạn chế</b>: không chống được tấn công đi vòng qua nó (modem, mạng lén lút), không chống được <b>mối đe dọa từ bên trong</b>, không chống được việc truyền chương trình/file nhiễm virus.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Loại tường lửa</th><th>Đặc điểm</th></tr></thead><tbody>
+<tr><td>Lọc gói (packet-filtering router)</td><td><b>Nhanh nhất, đơn giản nhất</b>, là cơ sở của mọi tường lửa. Kiểm tra từng gói IP theo quy tắc.</td></tr>
+<tr><td>Cổng tầng ứng dụng (proxy)</td><td>Truy cập đầy đủ giao thức, cần <b>proxy riêng cho mỗi dịch vụ</b>.</td></tr>
+<tr><td>Cổng mức mạch vòng (circuit-level)</td><td>Chuyển tiếp <b>2 kết nối TCP</b>, không kiểm tra nội dung.</td></tr></tbody></table></div>
+<h2>Kiểm soát truy cập</h2>
+<p>Mô hình là <b>ma trận truy cập</b> gồm: chủ thể (thực thể chủ động: người dùng, tiến trình), đối tượng (thực thể bị động: file, tài nguyên), quyền truy cập. Phân tách theo <b>cột</b> cho ra danh sách kiểm soát truy cập (ACL), theo <b>hàng</b> cho ra thẻ khả năng.</p>
+<h2>An toàn IP (IPSec)</h2>
+<ul><li>Cung cấp <b>xác thực, bảo mật, quản trị khóa</b>, dùng trên LAN, WAN, Internet. Nằm dưới tầng vận chuyển nên trong suốt với ứng dụng.</li>
+<li>Hai mở rộng: <b>AH</b> (Authentication Header, dựa trên MAC: HMAC-MD5-96 / HMAC-SHA-1-96) và <b>ESP</b> (Encapsulating Security Payload, bảo mật nội dung: DES, 3DES, RC5…).</li>
+<li><b>Liên kết an toàn</b>: quan hệ một chiều, xác định bởi 3 tham số: chỉ số tham số an toàn (SPI), địa chỉ IP đích, tên thủ tục an toàn.</li>
+<li>ESP có 2 chế độ: <b>vận chuyển</b> (chỉ mã dữ liệu, phần đầu để rõ) và <b>ống/tunnel</b> (mã toàn bộ gói IP, thêm phần đầu mới, dùng cho <b>VPN</b>).</li></ul>
+<h2>An toàn Web: SSL/TLS</h2>
+<ul><li>SSL do <b>Netscape</b> phát triển, chuẩn hóa thành <b>TLS</b> (RFC 2246). Dùng TCP, có 2 tầng thủ tục.</li>
+<li>Record Protocol: toàn vẹn (MAC) và bảo mật (mã đối xứng như IDEA, DES, 3DES, RC4…), nén trước khi mã.</li>
+<li>Change Cipher Spec: một thông điệp đơn, cập nhật bộ mã đang dùng. Alert: cảnh báo.</li>
+<li><b>Handshake</b>: máy chủ và máy trạm xác thực nhau, thỏa thuận thuật toán mã, MAC và khóa.</li></ul>
+<h2>Thanh toán điện tử an toàn (SET)</h2>
+<p>Do MasterCard và Visa phát triển, dùng chứng chỉ X.509v3. <b>Chữ ký kép</b>: người mua ký trên bản ghép của <b>OI</b> (thông tin đơn hàng, gửi người bán) và <b>PI</b> (thông tin trả tiền, gửi ngân hàng), để không bên nào biết chi tiết của bên kia nhưng vẫn liên kết được hai phần.</p>
+<h2>An toàn thư điện tử</h2>
+<ul><li><b>PGP – xác thực</b>: băm SHA-1 ra 160 bit, ký bằng RSA với <b>khóa riêng người gửi</b>. Người nhận dùng khóa công khai người gửi để kiểm tra.</li>
+<li><b>PGP – bảo mật</b>: khóa phiên ngẫu nhiên 128 bit, mã thư bằng CAST-128/IDEA/3DES. Khóa phiên được mã bằng RSA với <b>khóa công khai người nhận</b>.</li>
+<li>PGP <b>nén sau khi ký, trước khi mã</b>. Dùng <b>Radix-64</b> ánh xạ 3 byte thành 4 ký tự in được, kèm CRC.</li>
+<li><b>S/MIME</b>: chữ ký DSS/RSA, băm SHA-1/MD5, mã khóa phiên bằng ElGamal/RSA, mã thư bằng AES/3DES/RC2, MAC là HMAC-SHA-1.</li></ul>`,
+q:[
+['Tường lửa được ví như điểm gì trên mạng?',['Điểm "cổ chai" để kiểm soát và theo dõi an toàn','Điểm phát sóng','Điểm lưu trữ dữ liệu','Điểm mã hóa đầu cuối'],0,'Slide 26.'],
+['Tường lửa KHÔNG bảo vệ được trước điều gì?',['Các mối đe dọa từ bên trong (nhân viên thông đồng với kẻ xấu)','Truy cập trái phép từ Internet vào cổng bị cấm','Gói IP vi phạm quy tắc lọc','Kết nối đến dịch vụ bị chặn'],0,'Slide 26: còn không chặn được tấn công đi vòng và file nhiễm virus.'],
+['Thành phần tường lửa nhanh nhất, đơn giản nhất, là cơ sở của mọi hệ thống tường lửa là gì?',['Bộ lọc gói (packet-filtering router)','Proxy tầng ứng dụng','Cổng mức mạch vòng','Mạng riêng ảo'],0,'Slide 26.'],
+['Loại tường lửa cần các proxy khác nhau cho mỗi dịch vụ là gì?',['Cổng giao tiếp tầng ứng dụng','Lọc gói','Cổng mức mạch vòng','IPSec'],0,'Slide 27.'],
+['Loại tường lửa chuyển tiếp 2 kết nối TCP và thường không kiểm tra nội dung là gì?',['Cổng mức mạch vòng (circuit-level gateway)','Lọc gói','Proxy ứng dụng','SSL'],0,'Slide 28.'],
+['Trong ma trận kiểm soát truy cập, phân tách theo cột thì được gì?',['Danh sách kiểm soát truy cập (ACL)','Thẻ khả năng','Bảng định tuyến','Chứng chỉ số'],0,'Slide 29: cột cho ACL, hàng cho thẻ khả năng.'],
+['IPSec cung cấp những gì?',['Xác thực, bảo mật và quản trị khóa','Chỉ nén dữ liệu','Chỉ chống virus','Chỉ định tuyến gói tin'],0,'Slide 30.'],
+['Hai mở rộng an toàn cho phần đầu trong kiến trúc IPSec là gì?',['AH và ESP','SSL và TLS','PGP và S/MIME','MD5 và SHA'],0,'Slide 30.'],
+['Liên kết an toàn (SA) trong IPSec được xác định bởi 3 tham số nào?',['Chỉ số tham số an toàn, địa chỉ IP đích, tên thủ tục an toàn','Địa chỉ MAC, cổng, giao thức','Khóa công khai, khóa riêng, chứng chỉ','Tên miền, IP nguồn, TTL'],0,'Slide 30.'],
+['Chế độ ESP mã toàn bộ gói IP, thêm phần đầu mới, phù hợp cho VPN là chế độ nào?',['Chế độ ống (tunnel)','Chế độ vận chuyển (transport)','Chế độ AH','Chế độ lọc gói'],0,'Slide 31.'],
+['SSL ban đầu được phát triển bởi ai và được chuẩn hóa thành gì?',['Netscape, chuẩn hóa thành TLS','Microsoft, chuẩn hóa thành IPSec','IBM, chuẩn hóa thành PGP','Visa, chuẩn hóa thành SET'],0,'Slide 32.'],
+['Thủ tục SSL cho phép máy chủ và máy trạm xác thực nhau, thỏa thuận thuật toán mã, MAC và khóa là gì?',['Handshake Protocol','Record Protocol','Alert Protocol','Change Cipher Spec Protocol'],0,'Slide 34.'],
+['Chữ ký kép trong thanh toán điện tử an toàn ký trên cái gì?',['Bản ghép của thông tin đơn hàng OI và thông tin trả tiền PI','Chỉ thông tin đơn hàng','Chỉ số thẻ tín dụng','Chứng chỉ của ngân hàng'],0,'Slide 36.'],
+['Trong PGP, thao tác xác thực dùng gì?',['Băm SHA-1 (160 bit) rồi ký RSA bằng khóa riêng người gửi','Mã RSA bằng khóa công khai người nhận','Mã IDEA với khóa phiên','Nén ZIP rồi gửi'],0,'Slide 41.'],
+['PGP nén mẩu tin vào thời điểm nào?',['Sau khi ký nhưng trước khi mã','Trước khi ký','Sau khi mã','Không bao giờ nén'],0,'Slide 41.'],
+['Thuật toán Radix-64 trong PGP làm gì?',['Ánh xạ 3 byte thành 4 ký tự in được','Băm thư thành 64 bit','Mã thư với khóa 64 bit','Chia thư thành 64 đoạn'],0,'Slide 41.'],
+['Trong PGP, khóa phiên được bảo vệ thế nào?',['Mã bằng RSA với khóa công khai của người nhận','Mã bằng khóa riêng người gửi','Gửi dạng rõ','Băm bằng SHA-1'],0,'Slide 41.']
+]},
+
+{id:'m4',ch:2,t:'Khái niệm mã hóa và thám mã',d:'Mã đối xứng, bản rõ/bản mã, thám mã, các kiểu tấn công, độ an toàn',sl:'Slide 45–50',src:['nkv2','btt','actvn'],
+th:`
+<h2>Bản chất mã hóa đối xứng</h2>
+<p>Dùng <b>cùng một khóa</b> cho mã hóa và giải mã (gọi là mã một khóa, mã khóa riêng, mã khóa thỏa thuận). Người gửi và người nhận <b>chia sẻ khóa chung K</b> đã trao đổi bí mật với nhau.</p>
+<p class="key"><b>Ký hiệu</b><span class="f">Y = E<sub>K</sub>(X)</span> &nbsp; <span class="f">X = D<sub>K</sub>(Y)</span>, trong đó X là bản rõ, Y là bản mã, E là hàm mã, D là hàm giải mã.</p>
+<h2>Định nghĩa thường hỏi</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Thuật ngữ</th><th>Định nghĩa</th></tr></thead><tbody>
+<tr><td>Bản rõ (plaintext)</td><td>Bản tin gốc, có thể chia nhỏ cho phù hợp.</td></tr>
+<tr><td>Bản mã (ciphertext)</td><td>Bản tin gốc đã được mã hóa. Thường xét cách mã không đổi độ dài.</td></tr>
+<tr><td>Mã</td><td>Thuật toán E chuyển bản rõ thành bản mã. Cần mạnh: kẻ thù biết thuật toán nhưng không biết khóa thì vẫn không tìm được bản rõ.</td></tr>
+<tr><td>Khóa (key)</td><td>Tham số dùng để mã, chỉ người gửi và người nhận biết, độc lập với bản rõ.</td></tr>
+<tr><td>Mã hóa (encryption)</td><td>Quá trình chuyển bản rõ thành bản mã.</td></tr>
+<tr><td>Giải mã (decryption)</td><td>Chuyển bản mã thành bản rõ, ngược lại của mã hóa.</td></tr>
+<tr><td>Mật mã (cryptography)</td><td>Chuyên ngành khoa học nghiên cứu nguyên lý và phương pháp mã hóa.</td></tr>
+<tr><td>Thám mã</td><td>Nghiên cứu nguyên lý và phương pháp giải mã <b>mà không biết khóa</b>.</td></tr>
+<tr><td>Lý thuyết mã</td><td>Gồm cả mật mã và thám mã.</td></tr></tbody></table></div>
+<h2>Yêu cầu và đặc trưng</h2>
+<ul><li>Yêu cầu: <b>thuật toán mã hóa mạnh</b> (có cơ sở toán học, công khai vẫn khó thám mã) và <b>khóa mật chỉ người gửi/nhận biết</b> (có kênh an toàn để phân phối khóa).</li>
+<li>Đặc trưng của hệ mã: kiểu thao tác mã hóa, <b>số lượng khóa</b> (1 khóa hay 2 khóa), cách xử lý bản rõ (<b>khối hay dòng</b>).</li></ul>
+<h2>Các kiểu tấn công thám mã</h2>
+<ul class="steps">
+<li><b>Chỉ dùng bản mã</b>: biết thuật toán và bản mã, dùng thống kê.</li>
+<li><b>Biết bản rõ</b>: biết thuật toán và các cặp bản rõ/bản mã, tìm khóa.</li>
+<li><b>Chọn bản rõ</b>: tự chọn bản rõ và nhận được bản mã.</li>
+<li><b>Chọn bản mã</b>: tự chọn bản mã và có được bản rõ.</li>
+<li><b>Chọn bản tin</b>: chọn được cả bản rõ hoặc bản mã.</li></ul>
+<p><b>Brute-force</b> (duyệt toàn bộ): thử mọi khóa cho đến khi được bản rõ.</p>
+<div class="key"><b>Độ an toàn</b><b>An toàn không điều kiện</b>: không phụ thuộc vào máy tính (có tài nguyên vô hạn cũng không phá được).<br><b>An toàn tính toán</b>: dựa trên việc nguồn lực máy tính và thời gian của kẻ tấn công là có hạn.</div>
+<div class="trap"><b>Đề đã hỏi</b>Encryption, decryption, cryptography là gì; bản chất của mã đối xứng hiện đại; an toàn không điều kiện và an toàn tính toán.</div>`,
+q:[
+['Mã hóa khóa đối xứng có đặc điểm gì?',['Dùng cùng một khóa cho mã hóa và giải mã','Dùng hai khóa khác nhau','Không cần khóa','Khóa giải mã được công khai'],0,'Slide 47.'],
+['Bản chất của mã hóa đối xứng là gì?',['Người gửi và người nhận chia sẻ khóa chung K đã trao đổi bí mật','Mỗi người có cặp khóa công khai/riêng','Khóa được công bố trên thư mục công cộng','Bản mã không cần khóa để giải'],0,'Slide 47.'],
+['Ký hiệu đúng của mã hóa/giải mã đối xứng là gì?',['Y = E_K(X), X = D_K(Y)','Y = D_K(X), X = E_K(Y)','Y = E(X), X = D(Y) không cần khóa','Y = H(X)'],0,'Slide 47.'],
+['Mã hóa (encryption) là gì?',['Quá trình chuyển bản rõ thành bản mã','Quá trình chuyển bản mã thành bản rõ','Nghiên cứu giải mã không cần khóa','Tạo cốt bức điện'],0,'Slide 47.'],
+['Giải mã (decryption) là gì?',['Chuyển bản mã thành bản rõ, quá trình ngược lại của mã hóa','Chuyển bản rõ thành bản mã','Thử mọi khóa','Ký lên văn bản'],0,'Slide 47.'],
+['Mật mã (cryptography) là gì?',['Chuyên ngành khoa học nghiên cứu nguyên lý và phương pháp mã hóa','Nghiên cứu phương pháp giải mã khi không biết khóa','Một thuật toán mã cụ thể','Một loại khóa'],0,'Slide 48. Phương án 2 là thám mã.'],
+['Thám mã là gì?',['Nghiên cứu nguyên lý và phương pháp giải mã mà không biết khóa','Nghiên cứu cách tạo khóa','Quá trình mã hóa','Quá trình ký số'],0,'Slide 48.'],
+['Lý thuyết mã gồm những gì?',['Cả mật mã và thám mã','Chỉ mật mã','Chỉ thám mã','Chỉ hàm băm'],0,'Slide 48.'],
+['Yêu cầu để sử dụng an toàn hệ mã hóa đối xứng là gì?',['Thuật toán mã mạnh và khóa mật chỉ người gửi, người nhận biết','Giữ bí mật thuật toán','Khóa phải công khai','Bản mã dài gấp đôi bản rõ'],0,'Slide 49.'],
+['Đặc trưng nào KHÔNG thuộc các đặc trưng của hệ mã hóa theo slide?',['Tốc độ đường truyền mạng','Kiểu thao tác mã hóa trên bản rõ','Số lượng khóa sử dụng','Cách xử lý bản rõ theo khối hay dòng'],0,'Slide 49.'],
+['Tấn công thử mọi khóa trên bản mã cho đến khi nhận được bản rõ gọi là gì?',['Brute-force (duyệt toàn bộ)','Chọn bản rõ','Ngày sinh','Phát lại'],0,'Slide 50.'],
+['Kẻ tấn công chỉ biết thuật toán và bản mã, dùng phương pháp thống kê. Đây là kiểu tấn công nào?',['Chỉ dùng bản mã','Biết bản rõ','Chọn bản rõ','Chọn bản mã'],0,'Slide 50.'],
+['Kẻ tấn công tự chọn bản rõ và nhận được bản mã tương ứng. Đây là kiểu tấn công nào?',['Chọn bản rõ','Chọn bản mã','Chỉ dùng bản mã','Brute-force'],0,'Slide 50.'],
+['An toàn không điều kiện nghĩa là gì?',['Không phụ thuộc vào máy tính (năng lực tính toán của kẻ tấn công)','Phụ thuộc vào nguồn lực máy tính có hạn','Chỉ an toàn trong mạng nội bộ','An toàn khi khóa dài 56 bit'],0,'Câu đã ra thi. Slide 50.'],
+['An toàn tính toán nghĩa là gì?',['Dựa trên việc nguồn lực máy tính và thời gian có hạn','Không phụ thuộc vào máy tính','Không bao giờ bị phá','Không cần khóa'],0,'Slide 50.'],
+['Khóa (key) có đặc điểm gì?',['Độc lập với bản rõ, chỉ người gửi và người nhận biết','Phụ thuộc vào nội dung bản rõ','Luôn được công khai','Là thuật toán mã'],0,'Slide 47.']
+]},
+
+{id:'m5',ch:2,t:'Mã hóa cổ điển',d:'Caesar, bảng chữ đơn, Playfair, Vigenère, Rail Fence, dịch chuyển dòng',sl:'Slide 51–59',src:['nkv2','wpf','cto','khan'],
+th:`
+<p>Mã cổ điển có hai phương pháp: <b>thay thế</b> (thay ký tự bằng ký tự khác) và <b>hoán vị</b> (giữ nguyên ký tự, chỉ đổi chỗ).</p>
+<h2>Mã thay thế</h2>
+<h3>Caesar</h3>
+<p>Thay mỗi chữ bằng chữ <b>thứ 3</b> tiếp theo: <span class="f">C = (P + 3) mod 26</span>, giải mã <span class="f">P = (C − 3) mod 26</span>.</p>
+<p>Ví dụ: <i>meet me after the toga party</i> mã thành <b>PHHW PH DIWHU WKH WRJD SDUWB</b>. Giải mã (thám mã) thì chỉ cần lùi lại 3 chữ.</p>
+<h3>Mã bảng chữ đơn</h3>
+<p>Mỗi chữ ánh xạ tới một chữ khác, <b>khóa là một hoán vị của bảng chữ</b>, nên có <b>26! ≈ 4×10<sup>26</sup></b> khóa. Thám mã bằng <b>thống kê tần suất</b> (A, I, E, bộ đôi, bộ ba).</p>
+<h3>Playfair</h3>
+<ul><li>Ma trận <b>5×5</b> từ từ khóa (không lặp chữ), điền các chữ còn lại theo thứ tự, <b>I và J chung một ô</b>. Với khóa MONARCHY:</li></ul>
+<div class="scroll"><table style="max-width:260px;text-align:center"><tbody>
+<tr><td>M</td><td>O</td><td>N</td><td>A</td><td>R</td></tr><tr><td>C</td><td>H</td><td>Y</td><td>B</td><td>D</td></tr><tr><td>E</td><td>F</td><td>G</td><td>I/J</td><td>K</td></tr><tr><td>L</td><td>P</td><td>Q</td><td>S</td><td>T</td></tr><tr><td>U</td><td>V</td><td>W</td><td>X</td><td>Z</td></tr></tbody></table></div>
+<ol><li>Chia thành cặp chữ. Cặp có 2 chữ giống nhau thì <b>chèn X</b>: "balloon" thành "ba lx lo on".</li>
+<li>Cùng hàng: lấy chữ <b>bên phải</b> (cuộn vòng), ví dụ "ar" thành <b>RM</b>.</li>
+<li>Cùng cột: lấy chữ <b>bên dưới</b>, ví dụ "mu" thành <b>CM</b>.</li>
+<li>Còn lại: lấy theo hình chữ nhật (chữ cùng hàng với nó, cùng cột với chữ kia), ví dụ "hs" thành <b>BP</b>, "ea" thành <b>IM</b> (hoặc JM).</li></ol>
+<h3>Vigenère</h3>
+<p>Dùng <b>nhiều mã Caesar</b> cùng lúc. Khóa có độ dài d là K<sub>1</sub>…K<sub>d</sub> (0–25). Bản rõ được <b>chia thành các khối d chữ</b>, chữ thứ i dịch K<sub>i</sub> bước. Tần suất chữ trong bản mã được dàn đều hơn. Giải mã thì lùi lại.</p>
+<div class="scroll"><table><tbody><tr><th>key</th><td><code>deceptivedeceptivedeceptive</code></td></tr><tr><th>plain</th><td><code>wearediscoveredsaveyourself</code></td></tr><tr><th>cipher</th><td><code>ZICVTWQNGRZGVTWAVZHCQYGLMGJ</code></td></tr></tbody></table></div>
+<p>w + d(3) = Z, e + e(4) = I, …</p>
+<h2>Mã hoán vị</h2>
+<h3>Rail Fence</h3>
+<p>Viết bản rõ theo đường chéo (răng cưa) trên một số dòng rồi đọc theo từng dòng. <b>Khóa là số dòng.</b> Với K = 2, "meet me after the toga party" cho ra:</p>
+<p><code>m e m a t r h t g p r y</code><br><code>&nbsp;e t e f e t e o a a t</code><br>Kết quả: <b>MEMATRHTGPRYETEFETEOAAT</b></p>
+<h3>Dịch chuyển dòng</h3>
+<p>Viết bản rõ theo dòng với số cột cố định, rồi <b>đọc từng cột theo thứ tự của dãy khóa</b>. Với khóa 4 3 1 2 5 6 7 và bản rõ "attackpostponeduntiltwoamxyz":</p>
+<div class="scroll"><table style="max-width:340px;text-align:center"><thead><tr><th>4</th><th>3</th><th>1</th><th>2</th><th>5</th><th>6</th><th>7</th></tr></thead><tbody>
+<tr><td>a</td><td>t</td><td>t</td><td>a</td><td>c</td><td>k</td><td>p</td></tr><tr><td>o</td><td>s</td><td>t</td><td>p</td><td>o</td><td>n</td><td>e</td></tr><tr><td>d</td><td>u</td><td>n</td><td>t</td><td>i</td><td>l</td><td>t</td></tr><tr><td>w</td><td>o</td><td>a</td><td>m</td><td>x</td><td>y</td><td>z</td></tr></tbody></table></div>
+<p>Đọc cột 1, 2, 3… ra: <b>TTNA APTM TSUO AODW COIX KNLY PETZ</b>.</p>
+<p><b>Điểm yếu của mã cổ điển</b>: dễ bị phá bằng thống kê tần suất; hai bên phải thống nhất cơ chế mã.</p>
+<div class="trap"><b>Đề đã hỏi</b>Mã nào là mã hoán vị (Rail Fence, dịch chuyển dòng). Số khóa 26!. Playfair thêm chữ gì (X). Vigenère chia thành các khối. Vigenère có gốc từ Caesar. Bài tính Rail Fence và dịch chuyển dòng dễ như ví dụ. Caesar: quy trình mã hóa và giải mã.<br><br>"Vigenère có khóa dài bằng bản rõ thì thành mã gì?" Slide không nói. Về lý thuyết, nếu khóa ngẫu nhiên và chỉ dùng một lần thì đó là <b>mã một lần (one-time pad / Vernam)</b>. Nếu các phương án chỉ có RSA… thì chọn "không cái nào đúng".</div>`,
+q:[
+['Mã hóa cổ điển có hai phương pháp nổi bật nào?',['Thay thế và hoán vị','Khối và dòng','Đối xứng và bất đối xứng','Băm và ký'],0,'Slide 52.'],
+['Mã Caesar mã chữ "m" thành chữ gì?',['P','N','O','Q'],0,'Dịch 3: m, n, o, p.'],
+['Mã Caesar với bản rõ "meet" cho bản mã nào?',['PHHW','NFFU','QIIX','OGGV'],0,'Slide 52.'],
+['Giải mã Caesar bản mã "KHOOR" được bản rõ nào?',['HELLO','HAPPY','JELLY','GDKKN'],0,'Lùi 3: K→H, H→E, O→L, R→O.'],
+['Mã bảng chữ đơn có bao nhiêu khóa?',['26! ≈ 4×10^26','26','25','2^26'],0,'Câu đã ra thi. Khóa là một hoán vị của 26 chữ.'],
+['Khóa của mã bảng chữ đơn là gì?',['Một hoán vị của bảng chữ cái','Một số từ 1 đến 25','Số dòng','Một ma trận 5×5'],0,'Slide 53.'],
+['Phương pháp thám mã chủ yếu cho mã bảng chữ đơn, Playfair, Vigenère là gì?',['Thống kê tần suất','Brute-force với 2^56 khóa','Tấn công ngày sinh','Logarit rời rạc'],0,'Slide 53, 55, 57.'],
+['Ma trận khóa Playfair có kích thước bao nhiêu và xử lý 26 chữ thế nào?',['5×5, gộp I và J chung một ô','6×6, thêm số 0–9','5×5, bỏ chữ Z','4×4, gộp nhiều chữ'],0,'Slide 54.'],
+['Trước khi mã Playfair, "balloon" được biến đổi thành gì?',['ba lx lo on','ba ll oo n','bal loo n','ba lo lo nx'],0,'Câu đã ra thi: chèn chữ X giữa hai chữ giống nhau.'],
+['Playfair với khóa MONARCHY: cặp "ar" (cùng hàng) mã thành gì?',['RM','AN','MO','RA'],0,'Cùng hàng thì lấy chữ bên phải (cuộn vòng): a→R, r→M.'],
+['Playfair với khóa MONARCHY: cặp "mu" (cùng cột) mã thành gì?',['CM','UM','CE','LM'],0,'Cùng cột thì lấy chữ bên dưới: m→C, u→M (cuộn vòng).'],
+['Playfair với khóa MONARCHY: cặp "hs" mã thành gì?',['BP','SH','PB','YT'],0,'Khác hàng khác cột thì lấy theo hình chữ nhật. Slide 55.'],
+['Hệ mã Vigenère là gì?',['Dùng đồng thời nhiều mã Caesar với nhiều khóa khác nhau trên bản rõ','Hoán vị các cột theo khóa','Mã từng cặp chữ bằng ma trận 5×5','Viết bản rõ theo đường răng cưa'],0,'Slide 56.'],
+['Mã Vigenère có gốc từ mã nào?',['Caesar','Playfair','Rail Fence','DES'],0,'Câu đã ra thi.'],
+['Trong Vigenère với khóa độ dài d, bản rõ được xử lý thế nào?',['Chia thành các khối d chữ, chữ thứ i dịch K_i bước','Chia thành cặp 2 chữ','Viết thành d dòng răng cưa','Chia thành khối 64 bit'],0,'Slide 56.'],
+['Vigenère với khóa "deceptive" mã 2 chữ đầu "we" thành gì?',['ZI','WE','ZH','XF'],0,'w+3=Z, e+4=I. Slide 57.'],
+['Mã nào sau đây là mã hoán vị?',['Rail Fence','Caesar','Playfair','Vigenère'],0,'Câu đã ra thi. Mã hoán vị gồm Rail Fence và dịch chuyển dòng.'],
+['Muốn giải mã Rail Fence cần biết thông tin gì?',['Số dòng (đó chính là khóa)','Từ khóa 5×5','Độ dài bước nhảy Caesar','Khóa 56 bit'],0,'Slide 58.'],
+['Rail Fence K = 2, bản rõ "attack" cho bản mã nào?',['ATCTAK','ATTACK','TAKATC','ACKTTA'],0,'Dòng 1: a t c, dòng 2: t a k, ghép lại thành ATCTAK.'],
+['Rail Fence K = 2 với "meet me after the toga party" cho bản mã nào?',['MEMATRHTGPRYETEFETEOAAT','PHHWPHDIWHUWKHWRJDSDUWB','TTNAAPTMTSUOAODW','MEETMEAFTERTHETOGAPARTY'],0,'Slide 58. Phương án thứ hai là kết quả của Caesar.'],
+['Mã dịch chuyển dòng hoạt động thế nào?',['Viết bản rõ theo dòng với số cột xác định, đổi thứ tự cột theo dãy khóa rồi đọc theo cột','Dịch mỗi chữ 3 vị trí','Dùng ma trận 5×5','XOR với dãy số ngẫu nhiên'],0,'Slide 59.'],
+['Vigenère có độ dài khóa bằng bản rõ (khóa ngẫu nhiên, dùng một lần) thì trở thành mã gì?',['Mã một lần (one-time pad / Vernam)','RSA','DES','Playfair'],0,'Câu đã ra thi nhưng slide không nói. Nếu đề không có phương án này thì chọn "không cái nào đúng".'],
+['Điểm yếu chung của mã cổ điển là gì?',['Dễ bị phá bằng thống kê tần suất xuất hiện các chữ cái','Cần máy tính lượng tử để phá','Khóa quá dài','Không giải mã được'],0,'Slide 59.']
+]},
+
+{id:'m6',ch:2,t:'Mã dòng: A5/1 và RC4',d:'Mô hình mã dòng, TinyA5/1, A5/1, TinyRC4, RC4',sl:'Slide 60–74',src:['wa5','wrc4','bttst'],
+th:`
+<h2>Mã hóa hiện đại: XOR</h2>
+<p>Bảng chữ 8 chữ A–H, mỗi chữ 3 bit (A = 000, B = 001, …, H = 111). Ví dụ "head" = 111 100 000 011, XOR với khóa 0101 lặp lại ra 1010 0101 0110 = <b>FBCG</b>. XOR thêm một lần nữa với khóa thì ra lại bản rõ.</p>
+<h2>Mã dòng (stream cipher)</h2>
+<ul class="steps"><li>Chia bản rõ thành các đơn vị k bit: P = p<sub>0</sub>p<sub>1</sub>…p<sub>n−1</sub>.</li>
+<li>Bộ sinh dùng khóa K sinh dãy ngẫu nhiên S = s<sub>0</sub>s<sub>1</sub>… cùng kích thước.</li>
+<li>Mã: <span class="f">c<sub>i</sub> = p<sub>i</sub> ⊕ s<sub>i</sub></span>. Giải mã: <span class="f">p<sub>i</sub> = c<sub>i</sub> ⊕ s<sub>i</sub></span>.</li></ul>
+<p>Ví dụ "head" ở trên <b>không phải</b> mã dòng vì s<sub>0</sub>, s<sub>1</sub>, s<sub>2</sub> lặp lại khóa K.</p>
+<h2>A5/1 (dùng trong GSM, đơn vị mã 1 bit)</h2>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>TinyA5/1</th><th>A5/1 thật</th></tr></thead><tbody>
+<tr><td>Thanh ghi X, Y, Z</td><td>6, 8, 9 bit (khóa 23 bit)</td><td><b>19, 22, 23</b> bit</td></tr>
+<tr><td>Hàm đa số</td><td>m = maj(x1, y3, z3)</td><td>maj(x8, y10, z10)</td></tr>
+<tr><td>Quay X</td><td>t = x2⊕x4⊕x5</td><td>t = x13⊕x16⊕x17⊕x18</td></tr>
+<tr><td>Quay Y</td><td>t = y6⊕y7</td><td>t = y20⊕y21</td></tr>
+<tr><td>Quay Z</td><td>t = z2⊕z7⊕z8</td><td>t = z7⊕z20⊕z21⊕z22</td></tr>
+<tr><td>Bit sinh ra</td><td>s = x5⊕y7⊕z8</td><td>s = x18⊕y21⊕z22</td></tr></tbody></table></div>
+<p><b>Quay</b> một thanh ghi: tính t, dời mọi bit sang phải 1 ô (x<sub>j</sub> = x<sub>j−1</sub>), rồi x<sub>0</sub> = t. Ví dụ X = 100101 có t = 0⊕0⊕1 = 1, quay xong thành <b>110010</b>.</p>
+<p>Mỗi bước: tính m = maj(…) (có từ 2 bit 0 trở lên thì m = 0, ngược lại m = 1). Thanh ghi nào có bit kiểm tra bằng m thì quay.</p>
+<div class="key"><b>Ví dụ slide 66: P = 111 (h), K = 100101 | 01001110 | 100110000</b>
+Bước 0: x1=0, y3=0, z3=1 nên m = 0, quay X và Y, s<sub>0</sub> = 1.<br>Bước 1: x1=1, y3=0, z3=1 nên m = 1, quay X và Z, s<sub>1</sub> = 0.<br>Bước 2: x1=1, y3=0, z3=0 nên m = 0, quay Y và Z, s<sub>2</sub> = 0.<br>Kết quả C = 111 ⊕ 100 = <b>011 (chữ D)</b>.</div>
+<p>A5/1 dễ thực hiện bằng <b>phần cứng</b>, tốc độ nhanh.</p>
+<h2>RC4 (dùng trong SSL, WEP)</h2>
+<p>RC4 là <b>mã dòng, đối xứng</b>. TinyRC4 có đơn vị mã 3 bit, mảng S và T gồm 8 số (0–7), khóa gồm N số 3 bit (N = 1..8).</p>
+<div class="scroll"><table><thead><tr><th>Giai đoạn khởi tạo (KSA)</th><th>Giai đoạn sinh số (PRGA)</th></tr></thead><tbody><tr><td><code>for i=0..7: S[i]=i; T[i]=K[i mod N]<br>j=0<br>for i=0..7:<br>&nbsp; j=(j+S[i]+T[i]) mod 8<br>&nbsp; Swap(S[i],S[j])</code></td><td><code>i=j=0<br>lặp:<br>&nbsp; i=(i+1) mod 8<br>&nbsp; j=(j+S[i]) mod 8<br>&nbsp; Swap(S[i],S[j])<br>&nbsp; t=(S[i]+S[j]) mod 8<br>&nbsp; k=S[t]</code></td></tr></tbody></table></div>
+<p><b>RC4 tổng quát</b>: đơn vị mã là <b>1 byte (8 bit)</b>; S, T có <b>256 phần tử (0–255)</b>; khóa gồm N byte với N = 1..256; mọi phép tính mod 256. Tối ưu cho <b>phần mềm</b>.</p>
+<div class="key"><b>Câu tự luận lặp lại: TinyRC4, K = (2, 1, 3), P = "bag" = 001 000 110</b>
+T = 2 1 3 2 1 3 2 1. Khởi tạo:
+<div class="scroll"><table><thead><tr><th>i</th><th>j</th><th>S sau swap</th></tr></thead><tbody>
+<tr><td>0</td><td>2</td><td>2 1 0 3 4 5 6 7</td></tr><tr><td>1</td><td>4</td><td>2 4 0 3 1 5 6 7</td></tr><tr><td>2</td><td>7</td><td>2 4 7 3 1 5 6 0</td></tr><tr><td>3</td><td>4</td><td>2 4 7 1 3 5 6 0</td></tr><tr><td>4</td><td>0</td><td>3 4 7 1 2 5 6 0</td></tr><tr><td>5</td><td>0</td><td>5 4 7 1 2 3 6 0</td></tr><tr><td>6</td><td>0</td><td>6 4 7 1 2 3 5 0</td></tr><tr><td>7</td><td>1</td><td><b>6 0 7 1 2 3 5 4</b></td></tr></tbody></table></div>
+Sinh số:
+<div class="scroll"><table><thead><tr><th>i</th><th>j</th><th>S sau swap</th><th>t</th><th>k</th></tr></thead><tbody>
+<tr><td>1</td><td>0</td><td>0 6 7 1 2 3 5 4</td><td>6</td><td><b>5</b></td></tr><tr><td>2</td><td>7</td><td>0 6 4 1 2 3 5 7</td><td>3</td><td><b>1</b></td></tr><tr><td>3</td><td>0</td><td>1 6 4 0 2 3 5 7</td><td>1</td><td><b>6</b></td></tr></tbody></table></div>
+C = 001 000 110 ⊕ 101 001 110 = <b>100 001 000 = EBA</b>.</div>
+<div class="trap"><b>Lỗi trong slide 73</b>Ở bước sinh số thứ 3, slide tính ra k = 7 và bản mã EBB. Tính đúng thì j = (7 + S[3]) mod 8 = (7+1) mod 8 = 0, swap S[3] với S[0], t = 0 + 1 = 1, k = S[1] = <b>6</b>, nên bản mã là <b>EBA</b>. Đáp án viết tay trong file ôn đề cũng ra EBA.</div>
+<div class="trap"><b>Đề đã hỏi</b>RC4 thuộc hệ mã gì (dòng, đối xứng). RC4 tổng quát có S từ 0–255. Kích thước thanh ghi Y của A5/1 là <b>22</b>. Tính khóa A5/1. Mã hóa dòng là gì.</div>`,
+q:[
+['Trong mã dòng, bản mã được tạo thế nào?',['c_i = p_i ⊕ s_i, với s_i là số ngẫu nhiên sinh từ khóa K','c_i = p_i + 3 mod 26','Chia bản rõ thành khối 64 bit qua 16 vòng','c_i = p_i^e mod N'],0,'Slide 62.'],
+['Vì sao ví dụ "head" XOR với khóa 0101 lặp lại không phải mã dòng?',['Vì s0, s1, s2 lặp lại chính khóa K, không phải dãy ngẫu nhiên','Vì đơn vị mã là 3 bit','Vì dùng phép cộng thay cho XOR','Vì không giải mã được'],0,'Slide 62.'],
+['Bản rõ "head" = 1111 0000 0011 XOR với khóa 0101 0101 0101 cho bản mã nào?',['1010 0101 0110 (FBCG)','0101 1010 1001','1111 0101 0110','1010 0000 0011'],0,'Slide 61.'],
+['Đơn vị mã hóa của A5/1 là bao nhiêu?',['1 bit','3 bit','8 bit','64 bit'],0,'Slide 63.'],
+['A5/1 được dùng ở đâu?',['Mạng điện thoại GSM','Giao thức SSL','Mạng WEP','Thư điện tử PGP'],0,'Slide 63.'],
+['Kích thước thanh ghi X, Y, Z của A5/1 (tổng quát) là bao nhiêu?',['19, 22, 23 bit','6, 8, 9 bit','8, 8, 8 bit','16, 32, 64 bit'],0,'Slide 67.'],
+['Kích thước thanh ghi Y của A5/1 (không phải Tiny) là bao nhiêu?',['22','8','19','23'],0,'Câu đã ra thi.'],
+['TinyA5/1 có các thanh ghi và khóa thế nào?',['X 6 bit, Y 8 bit, Z 9 bit, khóa 23 bit','X 19, Y 22, Z 23 bit, khóa 64 bit','X 8, Y 8, Z 8 bit, khóa 24 bit','X 6, Y 6, Z 6 bit, khóa 18 bit'],0,'Slide 63.'],
+['Trong TinyA5/1, hàm chiếm đa số được tính trên những bit nào?',['x1, y3, z3','x8, y10, z10','x5, y7, z8','x0, y0, z0'],0,'Slide 65. Phương án x8, y10, z10 là của A5/1 thật.'],
+['Bit sinh ra của TinyA5/1 là gì?',['s = x5 ⊕ y7 ⊕ z8','s = x18 ⊕ y21 ⊕ z22','s = x1 ⊕ y3 ⊕ z3','s = maj(x,y,z)'],0,'Slide 65.'],
+['Giá trị maj(0, 0, 1) là bao nhiêu?',['0','1','Không xác định','2'],0,'Có từ 2 bit 0 trở lên nên trả về 0.'],
+['TinyA5/1: X = 100101, quay X (t = x2⊕x4⊕x5) được kết quả nào?',['110010','010010','100101','001011'],0,'t = 0⊕0⊕1 = 1. Dời phải, x0 = t, được 110010. Slide 64.'],
+['Ví dụ TinyA5/1 slide 66 (P = 111) cho bản mã nào?',['011 (chữ D)','100 (chữ E)','111 (chữ H)','001 (chữ B)'],0,'Dãy khóa 1, 0, 0 nên C = 111 ⊕ 100 = 011.'],
+['RC4 thuộc loại mã nào?',['Mã dòng, đối xứng','Mã khối, bất đối xứng','Mã khối, đối xứng','Hàm băm'],0,'Câu đã ra thi.'],
+['RC4 được dùng trong đâu?',['Giao thức SSL và mã hóa WEP','Mạng GSM','Chữ ký DSS','Hàm băm MD5'],0,'Slide 69.'],
+['RC4 tổng quát có đặc điểm nào?',['Đơn vị mã 1 byte; S, T có 256 phần tử (0–255); khóa 1–256 byte','Đơn vị mã 3 bit; S, T có 8 phần tử','Đơn vị mã 1 bit; 3 thanh ghi','Khối 64 bit, 16 vòng'],0,'Câu đã ra thi. Slide 74.'],
+['TinyRC4: khởi tạo mảng T với khóa K = (2, 1, 3) được gì?',['T = 2 1 3 2 1 3 2 1','T = 0 1 2 3 4 5 6 7','T = 2 1 3 0 0 0 0 0','T = 3 1 2 3 1 2 3 1'],0,'T[i] = K[i mod N].'],
+['Công thức tính j trong giai đoạn khởi tạo TinyRC4 là gì?',['j = (j + S[i] + T[i]) mod 8','j = (j + S[i]) mod 8','j = (i + 1) mod 8','j = (S[i] + S[j]) mod 8'],0,'Slide 70. Công thức (j + S[i]) mod 8 là của giai đoạn sinh số.'],
+['Trong giai đoạn sinh số TinyRC4, số k dùng để XOR được tính thế nào?',['t = (S[i] + S[j]) mod 8, k = S[t]','k = S[i] ⊕ S[j]','k = T[i]','k = (i + j) mod 8'],0,'Slide 71.'],
+['TinyRC4 với K = (2, 1, 3): sau giai đoạn khởi tạo, S bằng bao nhiêu?',['6 0 7 1 2 3 5 4','0 1 2 3 4 5 6 7','2 1 3 2 1 3 2 1','0 6 4 1 2 3 5 7'],0,'Slide 72.'],
+['TinyRC4, K = (2, 1, 3), P = "bag": dãy khóa và bản mã đúng là gì?',['5, 1, 6 cho bản mã EBA','5, 1, 7 cho bản mã EBB','6, 0, 7 cho bản mã HAH','2, 1, 3 cho bản mã DBF'],0,'Câu tự luận lặp lại. Slide 73 ghi 5, 1, 7 / EBB là sai, tính đúng là 5, 1, 6 / EBA.'],
+['Hệ mã nào tối ưu cho phần mềm vì làm việc hoàn toàn trên các số nguyên 1 byte?',['RC4','A5/1','DES','Playfair'],0,'Slide 74. A5/1 tối ưu cho phần cứng.']
+]},
+
+{id:'m7',ch:2,t:'Mã khối: Feistel, TinyDES, DES, AES',d:'Mã khối lý tưởng, SPN, Feistel, TinyDES, DES, 2DES/3DES, AES',sl:'Slide 75–95',src:['nkvdes','wfei','nkv2'],
+th:`
+<h2>Từ XOR đến mã khối lý tưởng</h2>
+<p>Hạn chế của XOR: biết <b>một cặp bản rõ/bản mã</b> là suy ra được khóa (known-plaintext). Mã khối lý tưởng làm P và C không có liên hệ toán học. Với khối 64 bit, bảng khóa có 2<sup>64</sup> dòng nên kẻ phá mã không thể nắm hết.</p>
+<p><b>Mạng SPN</b>: kết hợp nhiều mã đơn giản thành mã tổng (product cipher), gồm <b>S-box (thay thế)</b> và <b>P-box (hoán vị)</b>.</p>
+<h2>Mô hình Feistel</h2>
+<p>Do <b>Horst Feistel</b> đề xuất, kết hợp thay thế và hoán vị. Bản rõ chia thành hai nửa (L<sub>0</sub>, R<sub>0</sub>).</p>
+<div class="key"><b>Công thức vòng i</b>Mã hóa: <span class="f">L<sub>i</sub> = R<sub>i−1</sub></span> &nbsp; <span class="f">R<sub>i</sub> = L<sub>i−1</sub> ⊕ F(R<sub>i−1</sub>, K<sub>i</sub>)</span><br>Giải mã (đi ngược từ L<sub>n</sub>, R<sub>n</sub>): <span class="f">R<sub>i−1</sub> = L<sub>i</sub></span> &nbsp; <span class="f">L<sub>i−1</sub> = R<sub>i</sub> ⊕ F(L<sub>i</sub>, K<sub>i</sub>)</span>, cuối cùng được P = (L<sub>0</sub>, R<sub>0</sub>).</div>
+<h2>TinyDES</h2>
+<p>Feistel <b>3 vòng</b>, khối <b>8 bit</b>, khóa <b>8 bit</b>, khóa con <b>6 bit</b>. Gồm 2 phần: các vòng Feistel và thuật toán sinh khóa con.</p>
+<ul><li><b>Hàm F</b> = P-box( S-box( Expand(R<sub>i−1</sub>) ⊕ K<sub>i</sub> ) ), sau đó R<sub>i</sub> = L<sub>i−1</sub> ⊕ F.</li>
+<li><b>Expand</b>(b0b1b2b3) = <b>b2 b3 b1 b2 b1 b0</b> (4 bit thành 6 bit). Ví dụ: Expand(0110) = 101110.</li>
+<li><b>S-box</b>: 6 bit thành 4 bit. Hai bit <b>b0b5 chọn hàng</b>, bốn bit <b>b1b2b3b4 chọn cột</b>.</li>
+<li><b>P-box</b>(b0b1b2b3) = <b>b2 b0 b3 b1</b>.</li>
+<li><b>Sinh khóa con</b>: K chia thành KL<sub>0</sub>, KR<sub>0</sub> (mỗi nửa 4 bit). Dịch vòng trái <b>1, 2, 1</b> bit ở vòng 1, 2, 3. Nén: K<sub>i</sub> = <b>k5 k1 k3 k2 k7 k0</b> của KL<sub>i</sub>KR<sub>i</sub>.</li></ul>
+<div class="scroll"><table style="font-size:14px;text-align:center"><thead><tr><th>b0b5 \\ cột</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr></thead><tbody>
+<tr><th>0</th><td>E</td><td>4</td><td>D</td><td>1</td><td>2</td><td>F</td><td>B</td><td>8</td><td>3</td><td>A</td><td>6</td><td>C</td><td>5</td><td>9</td><td>0</td><td>7</td></tr>
+<tr><th>1</th><td>0</td><td>F</td><td>7</td><td>4</td><td>E</td><td>2</td><td>D</td><td>1</td><td>A</td><td>6</td><td>C</td><td>B</td><td>9</td><td>5</td><td>3</td><td>8</td></tr>
+<tr><th>2</th><td>4</td><td>1</td><td>E</td><td>8</td><td>D</td><td>6</td><td>2</td><td>B</td><td>F</td><td>C</td><td>9</td><td>7</td><td>3</td><td>A</td><td>5</td><td>0</td></tr>
+<tr><th>3</th><td>F</td><td>C</td><td>8</td><td>2</td><td>4</td><td>9</td><td>1</td><td>7</td><td>5</td><td>B</td><td>3</td><td>E</td><td>A</td><td>0</td><td>6</td><td>D</td></tr></tbody></table></div>
+<p style="font-size:14px">Bảng S-box (hệ 16). Ví dụ X = 100101: hàng b0b5 = 11 = 3, cột b1..b4 = 0010 = 2, tra ra 8 = <b>1000</b>.</p>
+<div class="key"><b>Câu tự luận lặp lại: P = 01011100, K = 10011010</b>
+L0 = 0101, R0 = 1100, KL0 = 1001, KR0 = 1010.
+<div class="scroll"><table><thead><tr><th>Vòng</th><th>K<sub>i</sub></th><th>Expand(R)</th><th>⊕K</th><th>S-box</th><th>F</th><th>L R</th></tr></thead><tbody>
+<tr><td>1</td><td>101110</td><td>001011</td><td>100101</td><td>1000</td><td>0100</td><td><b>1100 0001</b></td></tr>
+<tr><td>2</td><td>110011</td><td>010000</td><td>100011</td><td>1100</td><td>0101</td><td>0001 1001</td></tr>
+<tr><td>3</td><td>001001</td><td>010001</td><td>011000</td><td>0101</td><td>0011</td><td><b>1001 0010</b></td></tr></tbody></table></div>
+Bản mã C = 1001 0010 = <b>92</b> (hệ 16). Khóa: KL1 = 0011, KR1 = 0101; KL2 = 1100, KR2 = 0101; KL3 = 1001, KR3 = 1010.</div>
+<h2>DES (tổng quát)</h2>
+<ul><li>Feistel <b>16 vòng</b>, khối <b>64 bit</b>, khóa <b>56 bit</b> (lấy từ 64 bit ban đầu), khóa con <b>48 bit</b>.</li>
+<li>Có thêm <b>hoán vị khởi tạo</b> (trước vòng 1) và <b>hoán vị kết thúc</b> (sau vòng 16). Gồm 3 phần: hai hoán vị, các vòng Feistel, sinh khóa con.</li>
+<li>F: Expand <b>32 lên 48</b> bit; S-boxes <b>48 xuống 32</b> bit (8 hộp, mỗi hộp 6 bit thành 4 bit; hộp S1 giống TinyDES); P-box hoán vị 32 bit.</li>
+<li>Ví dụ "meetmeafterthetogaparty" được mã làm <b>3 lần</b> (3 khối 64 bit).</li>
+<li>Sinh khóa: 56 bit chia thành KL<sub>0</sub>, KR<sub>0</sub> (mỗi nửa 28 bit). Vòng i dịch trái r<sub>i</sub> bit: <b>r<sub>i</sub> = 1 nếu i ∈ {1, 2, 9, 16}</b>, còn lại bằng 2. Tổng số bit dịch là 4·1 + 12·2 = <b>28</b>. Sau đó nén 56 bit thành 48 bit.</li></ul>
+<h2>Các mã khối khác</h2>
+<ul><li><b>Double DES</b>: dùng DES 2 lần với 2 khóa: C = DES<sub>K2</sub>(DES<sub>K1</sub>(M)).</li>
+<li><b>Triple DES</b>: dùng DES 3 lần với <b>2 khóa</b>: C = DES<sub>K1</sub>(DES<sup>−1</sup><sub>K2</sub>(DES<sub>K1</sub>(M))).</li>
+<li><b>AES (Rijndael)</b>, do Rijmen và Daemen (Bỉ) thiết kế: khối <b>128 bit</b>, khóa <b>128/192/256 bit</b>, xử lý 4×4 byte, khóa mở rộng thành <b>44 từ 32 bit</b>, có <b>tùy chọn 9/11/13 vòng</b>. Mỗi vòng gồm: thế byte (S-box), dịch hàng, trộn cột, cộng khóa vòng (XOR).</li>
+<li>Các mô hình ứng dụng: ECB, CTR, CBC, OFB, CFB.</li></ul>
+<div class="trap"><b>Bẫy đề thi</b>File ôn ghi "Mã DES hỏi vòng đầy đủ: 9/11/13". <b>9/11/13 vòng là của AES</b> theo slide. DES có 16 vòng, TinyDES có 3 vòng. Ngoài slide: chuẩn AES thật có 10/12/14 vòng, nhưng thi theo slide thì chọn 9/11/13.<br><br>Câu đếm dịch khóa DES: số vòng dịch 1 bit là 4, tổng số bit dịch là 28. Phép F trong TinyDES là hàm của nửa phải cũ R<sub>i−1</sub> và khóa con K<sub>i</sub>.</div>`,
+q:[
+['Hạn chế của mã hóa bằng phép XOR đơn thuần là gì?',['Biết một cặp bản rõ/bản mã là suy ra được khóa (known-plaintext attack)','Không giải mã được','Bản mã dài gấp đôi bản rõ','Cần hai khóa khác nhau'],0,'Slide 75.'],
+['Với khối 64 bit, bảng khóa của mã khối an toàn lý tưởng có bao nhiêu dòng?',['2^64','64','2^56','64!'],0,'Slide 75.'],
+['Mạng SPN là kết hợp của những gì?',['Các S-box (thay thế) và P-box (hoán vị)','Các thanh ghi dịch','Hàm băm và chữ ký','Khóa công khai và khóa riêng'],0,'Slide 76.'],
+['Mô hình Feistel do ai đề xuất?',['Horst Feistel','Rivest, Shamir, Adleman','Diffie và Hellman','Rijmen và Daemen'],0,'Slide 77.'],
+['Công thức mã hóa vòng i của Feistel là gì?',['L_i = R_{i-1}; R_i = L_{i-1} ⊕ F(R_{i-1}, K_i)','L_i = L_{i-1} ⊕ K_i; R_i = R_{i-1}','L_i = R_{i-1} ⊕ F(L_{i-1}, K_i); R_i = L_{i-1}','L_i = F(R_i); R_i = F(L_i)'],0,'Câu đã ra thi (nửa trái, nửa phải). Slide 77–78.'],
+['Công thức giải mã Feistel là gì?',['R_{i-1} = L_i; L_{i-1} = R_i ⊕ F(L_i, K_i)','L_{i-1} = R_i; R_{i-1} = L_i ⊕ F(R_i, K_i)','L_{i-1} = L_i ⊕ K_i','R_{i-1} = R_i'],0,'Slide 78.'],
+['Tính chất của TinyDES là gì?',['Feistel 3 vòng, khối 8 bit, khóa 8 bit, khóa con 6 bit','Feistel 16 vòng, khối 64 bit, khóa 56 bit','3 vòng, khối 16 bit, khóa 16 bit','SPN 10 vòng, khối 128 bit'],0,'Slide 79.'],
+['Phép F trong một vòng TinyDES là gì?',['F = P-box(S-box(Expand(R_{i-1}) ⊕ K_i)), tác động lên nửa phải cũ và khóa con','F = L_{i-1} ⊕ K_i','F = Expand(L_{i-1})','F = S-box(K_i)'],0,'Câu đã ra thi. Slide 80–81.'],
+['Hàm Expand của TinyDES với đầu vào b0b1b2b3 cho ra gì?',['b2 b3 b1 b2 b1 b0','b0 b1 b2 b3 b0 b1','b2 b0 b3 b1','b3 b2 b1 b0 b3 b2'],0,'Slide 81.'],
+['Expand(1100) trong TinyDES bằng bao nhiêu?',['001011','101110','110011','010000'],0,'b2 b3 b1 b2 b1 b0 = 0 0 1 0 1 1.'],
+['Trong S-box TinyDES (đầu vào b0..b5), bit nào chọn hàng và bit nào chọn cột?',['Hàng là b0b5, cột là b1b2b3b4','Hàng là b0b1, cột là b2..b5','Hàng là b4b5, cột là b0..b3','Hàng là b1b2, cột là b0b3b4b5'],0,'Slide 81.'],
+['P-box của TinyDES với đầu vào b0b1b2b3 cho ra gì?',['b2 b0 b3 b1','b2 b3 b1 b2 b1 b0','b3 b2 b1 b0','b1 b0 b3 b2'],0,'Slide 81.'],
+['Lịch dịch vòng trái khóa của TinyDES qua 3 vòng là gì?',['1, 2, 1 bit','1, 1, 1 bit','2, 2, 2 bit','1, 2, 2 bit'],0,'Slide 82.'],
+['Hàm Compress của TinyDES lấy những bit nào của k0..k7?',['k5 k1 k3 k2 k7 k0','k0 k1 k2 k3 k4 k5','k7 k6 k5 k4 k3 k2','k1 k3 k5 k7 k0 k2'],0,'Slide 82.'],
+['TinyDES P = 01011100, K = 10011010: kết quả sau vòng 1 là gì?',['1100 0001','1001 0010','0001 1001','0101 1100'],0,'Câu tự luận lặp lại.'],
+['TinyDES P = 01011100, K = 10011010: kết quả sau 3 vòng (bản mã) là gì?',['1001 0010 (92 hệ 16)','1100 0001','0001 1001','0101 0100'],0,'Câu tự luận lặp lại.'],
+['Trong ví dụ TinyDES trên, khóa con K1 là gì?',['101110','110011','001001','100101'],0,'KL1 = 0011, KR1 = 0101, nén theo k5 k1 k3 k2 k7 k0 được 101110.'],
+['Tính chất của DES là gì?',['Feistel 16 vòng, khối 64 bit, khóa 56 bit, khóa con 48 bit','Feistel 3 vòng, khối 8 bit','Khối 128 bit, khóa 128/192/256 bit','Mã dòng 1 bit'],0,'Slide 84.'],
+['Số vòng của DES là bao nhiêu?',['16','9/11/13','3','10'],0,'Bẫy: 9/11/13 là của AES (theo slide), 3 là của TinyDES.'],
+['Trong DES, hàm Expand, S-boxes và P-box làm gì?',['Expand 32 lên 48 bit; S-boxes nén 48 xuống 32 bit; P-box hoán vị 32 bit','Expand 4 lên 6 bit; S-box 6 xuống 4 bit','Expand 64 lên 128 bit','Cả ba đều giữ nguyên 64 bit'],0,'Slide 87.'],
+['Ngoài các vòng Feistel, DES có thêm gì?',['Hoán vị khởi tạo trước vòng 1 và hoán vị kết thúc sau vòng 16','Một vòng băm SHA','Bước nén ZIP','Bước ký số'],0,'Slide 84.'],
+['Trong DES, r_i = 1 khi nào, và tổng số bit dịch qua 16 vòng là bao nhiêu?',['Khi i ∈ {1, 2, 9, 16}; tổng = 1·4 + 2·12 = 28','Khi i lẻ; tổng = 24','Khi i ∈ {1, 16}; tổng = 30','Luôn bằng 1; tổng = 16'],0,'Câu đã ra thi. Slide 90.'],
+['DES mã bản rõ "meetmeafterthetogaparty" làm mấy lần?',['3 lần (mỗi lần 64 bit = 8 chữ)','1 lần','23 lần','8 lần'],0,'Slide 84.'],
+['Triple DES (TDES) theo slide dùng gì?',['DES 3 lần với 2 khóa K1, K2','DES 3 lần với 3 khóa','DES 2 lần với 2 khóa','AES 3 lần'],0,'Slide 94.'],
+['Đặc điểm của AES là gì?',['Khối 128 bit, khóa 128/192/256 bit','Khối 64 bit, khóa 56 bit','Khối 8 bit, khóa 8 bit','Mã dòng 1 byte'],0,'Slide 95.'],
+['Theo slide, AES có tùy chọn bao nhiêu vòng?',['9/11/13 vòng','16 vòng','3 vòng','32 vòng'],0,'Slide 95 (chuẩn thật là 10/12/14).'],
+['Mỗi vòng AES gồm những phép nào?',['Thế byte, dịch hàng, trộn cột, cộng khóa vòng','Expand, S-box, P-box, XOR','Quay X, Y, Z','Bình phương và nhân'],0,'Slide 95.'],
+['Mã nào đặc trưng cho mã hóa khóa đối xứng?',['AES (khóa 128/256 bit)','RSA','DSS','Hàm băm SHA'],0,'RSA và DSS dùng khóa công khai; hàm băm không phải mã hóa.']
+]},
+
+{id:'m8',ch:2,t:'Chứng thực và trung tâm phân phối khóa',d:'Mạo danh, sửa đổi, phát lại, MAC, không từ chối, KDC',sl:'Slide 96–97',src:['nkv2','btt'],
+th:`
+<h2>Tính chứng thực</h2>
+<p>Mã đối xứng có thể chống lại:</p>
+<ul><li><b>Mạo danh</b>: A gửi thông điệp cho B nhưng B nghĩ là do C gửi.</li>
+<li><b>Sửa đổi nội dung</b>: bản mã bị sửa thì xác suất bản rõ còn có nghĩa rất nhỏ nên phát hiện được.</li>
+<li><b>Phát lại (replay)</b>: C chặn bản mã của A rồi gửi lại cho B, B nhận cùng bản rõ 2 lần mà không biết A có gửi lại thật không.</li></ul>
+<p>Để đảm bảo chứng thực thì dùng <b>mã chứng thực thông điệp (MAC)</b>.</p>
+<h2>Tính không từ chối</h2>
+<p>Mã đối xứng <b>không</b> đảm bảo được tính không từ chối, vì khóa K do <b>hai người cùng biết</b>. Khi K bị lộ thì không quy được trách nhiệm cho A hay B, và A có thể chối là đã gửi. Cách khắc phục là dùng <b>hệ mã khóa công khai</b>.</p>
+<h2>Trung tâm phân phối khóa (KDC)</h2>
+<p>N người dùng trao đổi bằng mã đối xứng thì cần <b>N(N−1)/2</b> khóa, mỗi người phải giữ N−1 khóa. Với KDC, mỗi người chỉ cần <b>một khóa bí mật với KDC</b>.</p>
+<ul class="steps"><li>A gửi yêu cầu muốn trao đổi dữ liệu với B cho KDC.</li>
+<li>KDC tạo khóa bí mật <b>K<sub>AB</sub></b>, mã thành 2 bản: <span class="f">E(K<sub>AB</sub>, K<sub>A</sub>)</span> và <span class="f">E(K<sub>AB</sub>, K<sub>B</sub>)</span>.</li>
+<li>A giải mã E(K<sub>AB</sub>, K<sub>A</sub>) để có K<sub>AB</sub>.</li>
+<li>KDC gửi E(K<sub>AB</sub>, K<sub>B</sub>) cho B, B giải mã để có K<sub>AB</sub>.</li>
+<li>A và B trao đổi dữ liệu bằng K<sub>AB</sub>. Kết thúc thì <b>hủy K<sub>AB</sub></b>.</li></ul>
+<p>K<sub>AB</sub> chỉ có KDC, A và B biết, và KDC có trách nhiệm giữ bí mật khóa này.</p>
+<div class="trap"><b>Đề đã hỏi</b>Câu về khóa của trung tâm phân phối (khóa K<sub>AB</sub>). Đề hỏi rất nhiều về khóa đối xứng, khóa bất đối xứng và khóa trong các hệ mã.</div>`,
+q:[
+['Mã hóa đối xứng có thể chống lại các hình thức tấn công nào?',['Mạo danh, sửa đổi nội dung, phát lại thông điệp','Chỉ nghe trộm','Từ chối dịch vụ','Tràn bộ đệm'],0,'Slide 96.'],
+['Để đảm bảo tính chứng thực, người ta dùng gì?',['Mã chứng thực thông điệp (MAC)','Tường lửa','Nén dữ liệu','Mã Caesar'],0,'Slide 96.'],
+['C chặn được bản mã của A rồi mạo danh A gửi lại cho B. Đây là tấn công gì?',['Phát lại (replay attack)','Mạo danh','Brute-force','Ngày sinh'],0,'Slide 96.'],
+['Mã hóa đối xứng KHÔNG thực hiện được tính chất nào?',['Tính không từ chối (non-repudiation)','Tính bí mật','Chống sửa đổi','Chống mạo danh'],0,'Slide 96.'],
+['Vì sao mã đối xứng không đảm bảo tính không từ chối?',['Vì khóa K bí mật do cả hai người biết, lộ khóa thì không quy được trách nhiệm','Vì thuật toán công khai','Vì bản mã quá ngắn','Vì không có MAC'],0,'Slide 96.'],
+['Để khắc phục việc mã đối xứng không đảm bảo tính không từ chối, người ta làm gì?',['Phát triển hệ mã hóa khóa công khai','Tăng độ dài khóa đối xứng','Dùng mã Caesar','Dùng tường lửa'],0,'Slide 96.'],
+['N người trao đổi bằng mã đối xứng, mỗi cặp một khóa riêng, thì cần bao nhiêu khóa?',['N(N−1)/2','N','2N','N²'],0,'Slide 97.'],
+['Với 10 người dùng, mỗi cặp một khóa đối xứng riêng, cần bao nhiêu khóa?',['45','10','90','100'],0,'10·9/2 = 45.'],
+['Trong mô hình KDC, mỗi người dùng cần bao nhiêu khóa bí mật?',['Một khóa bí mật với KDC','N−1 khóa','N(N−1)/2 khóa','Không cần khóa'],0,'Slide 97.'],
+['Ở bước 2, KDC tạo K_AB và mã thành những gì?',['E(K_AB, K_A) và E(K_AB, K_B)','E(K_A, K_B)','Chỉ E(K_AB, K_A)','H(K_AB)'],0,'Slide 97.'],
+['Khóa K_AB do ai biết?',['Chỉ KDC, A và B','Mọi người','Chỉ A','Chỉ KDC'],0,'Slide 97.'],
+['Khi kết thúc quá trình trao đổi, khóa K_AB thế nào?',['Bị hủy','Được công khai','Được dùng lại mãi','Chuyển cho người khác'],0,'Slide 97.'],
+['Trao đổi khóa hỗn hợp là gì?',['Dùng KDC phân phối khóa phiên; KDC chia sẻ khóa chính (master key) với mỗi người','Chỉ dùng Diffie-Hellman','Dùng RSA để ký','Gửi khóa qua email dạng rõ'],0,'Slide 129 (đã ra thi).']
+]},
+
+{id:'m9',ch:3,t:'Cơ sở toán học',d:'Modulo, Euclid, nghịch đảo, bình phương và nhân, Fermat, Euler, định lý Trung Hoa',sl:'Slide 104–116',src:['mit','khan','wcrt'],
+th:`
+<h2>Số học modulo</h2>
+<ul><li><b>a mod n</b> là phần dư dương khi chia a cho n. a ≡ b (mod n) khi a và b có cùng phần dư. Ví dụ: 100 mod 11 = 34 mod 11 = 1.</li>
+<li><span class="f">(a+b) mod n = [a mod n + b mod n] mod n</span>, <span class="f">(a·b) mod n = [a mod n · b mod n] mod n</span>.</li>
+<li>Nếu a+b ≡ a+c thì b ≡ c. Nếu a·b ≡ a·c thì b ≡ c <b>chỉ khi gcd(a, n) = 1</b>.</li>
+<li>Ví dụ: (11·19 + 10<sup>17</sup>) mod 7 = <b>4</b>.</li></ul>
+<h2>Euclid và Euclid mở rộng</h2>
+<p><b>Chức năng</b>: Euclid tìm <b>GCD(a, b)</b>. Euclid mở rộng tìm thêm x, y sao cho <span class="f">a·x + b·y = d</span> và được dùng để <b>tính số nghịch đảo</b>.</p>
+<p>GCD(4864, 3458): 4864 = 1·3458 + 1406; 3458 = 2·1406 + 646; 1406 = 2·646 + 114; 646 = 5·114 + 76; 114 = 1·76 + 38; 76 = 2·38 + 0, nên GCD = <b>38</b>. Thêm nữa, 4864·32 + 3458·(−45) = 38.</p>
+<h2>Tìm nghịch đảo a<sup>−1</sup> mod n</h2>
+<p>a<sup>−1</sup> là x sao cho a·x ≡ 1 (mod n). Nghịch đảo <b>tồn tại khi và chỉ khi gcd(a, n) = 1</b>.</p>
+<p>Bảng 6 cột (r0, r1, r2, q, t0, t1). Dòng 0: r0 = n, r1 = a, t0 = 0, t1 = 1. Mỗi dòng: r2 = r0 mod r1, q = ⌊r0/r1⌋, t1 mới = (t0 − q·t1 cũ) mod n. Chép r1 sang r0, r2 sang r1, t1 sang t0. Dừng khi r2 = 0: nếu r1 = 1 thì t1 là đáp án.</p>
+<div class="scroll"><table><thead><tr><th>Dòng</th><th>r0</th><th>r1</th><th>r2</th><th>q</th><th>t0</th><th>t1</th></tr></thead><tbody>
+<tr><td>0</td><td>101</td><td>25</td><td>1</td><td>4</td><td>0</td><td>1</td></tr><tr><td>1</td><td>25</td><td>1</td><td>0</td><td>25</td><td>1</td><td><b>97</b></td></tr></tbody></table></div>
+<p>Vậy 25<sup>−1</sup> mod 101 = <b>97</b>. Tương tự 173<sup>−1</sup> mod 1024 = <b>805</b>, 50<sup>−1</sup> mod 101 = <b>99</b>, 7<sup>−1</sup> mod 11 = 8.</p>
+<h2>Tính a<sup>k</sup> mod n: bình phương và nhân</h2>
+<p>Viết k ở dạng nhị phân, đi từ bit cao xuống: mỗi bit thì f = f² mod n, nếu bit bằng 1 thì thêm f = f·a mod n. Ví dụ 7<sup>560</sup> mod 561 (560 = 1000110000) = <b>1</b>.</p>
+<h2>Lý thuyết số</h2>
+<ul><li><b>Fermat nhỏ</b>: <span class="f">a<sup>p−1</sup> mod p = 1</span> khi p nguyên tố và a không là bội của p. Ví dụ 2<sup>6</sup> mod 7 = 1.</li>
+<li><b>Hàm Euler φ(n)</b>: số các số trong 1..n nguyên tố cùng nhau với n. Ví dụ φ(10) = 4 ({1, 3, 7, 9}).
+<ul><li>p nguyên tố: φ(p) = p − 1, ví dụ φ(37) = 36.</li><li>p, q nguyên tố khác nhau: φ(p·q) = (p−1)(q−1), ví dụ φ(21) = 12.</li><li>φ(p<sup>n</sup>) = p<sup>n</sup> − p<sup>n−1</sup>; φ(s·t) = φ(s)·φ(t) nếu gcd(s, t) = 1, ví dụ φ(72) = φ(8)·φ(9) = 4·6 = 24.</li></ul></li>
+<li><b>Định lý Euler</b> (tổng quát của Fermat): <span class="f">a<sup>φ(n)</sup> mod n = 1</span> khi gcd(a, n) = 1. Ví dụ 3<sup>4</sup> mod 10 = 1. Đây là <b>cơ sở của RSA</b>.</li>
+<li>Kiểm tra số nguyên tố bằng thuật toán <b>Miller–Rabin</b>.</li></ul>
+<h2>Định lý phần dư Trung Hoa (CRT)</h2>
+<p>Cần M = m<sub>1</sub>·m<sub>2</sub>·…·m<sub>k</sub> với các m<sub>i</sub> <b>đôi một nguyên tố cùng nhau</b>. Đặt M<sub>i</sub> = M/m<sub>i</sub>, a<sub>i</sub> = A mod m<sub>i</sub>, c<sub>i</sub> = M<sub>i</sub>·(M<sub>i</sub><sup>−1</sup> mod m<sub>i</sub>), khi đó <span class="f">A = (Σ a<sub>i</sub>·c<sub>i</sub>) mod M</span>.</p>
+<ul><li>17<sup>8</sup> mod 77: m1 = 7, m2 = 11, c1 = 11·2 = 22, c2 = 7·8 = 56, a1 = 2, a2 = 4, nên A = (2·22 + 4·56) mod 77 = <b>37</b>.</li>
+<li>x ≡ 5 (mod 7), x ≡ 6 (mod 11): x = (5·2·11 + 6·8·7) mod 77 = <b>61</b>.</li></ul>
+<div class="key"><b>Máy tính nhanh để tự kiểm tra bài</b>
+<div class="calc"><label>a<input id="ca" inputmode="numeric" value="50"></label><label>k<input id="ck" inputmode="numeric" value="-1"></label><label>n<input id="cn" inputmode="numeric" value="101"></label></div>
+<div class="row" style="margin-top:10px"><button class="btn" data-act="pow">a^k mod n</button><button class="btn ghost" data-act="inv">a⁻¹ mod n</button><button class="btn ghost" data-act="gcd">gcd(a, n)</button><button class="btn ghost" data-act="phi">φ(n)</button></div>
+<div id="cout" aria-live="polite"></div></div>
+<div class="trap"><b>Đề đã hỏi</b>Chức năng của Euclid. Các điều kiện như số nguyên tố hay gcd = 1. Hỏi về Euler, kiểu "an toàn vì sao". Bài tập đa số là tính mod, có câu nghịch đảo số nhỏ bấm máy được.</div>`,
+q:[
+['100 mod 11 bằng bao nhiêu?',['1','9','10','0'],0,'100 = 9·11 + 1.'],
+['(11·19 + 10^17) mod 7 bằng bao nhiêu?',['4','1','5','0'],0,'Slide 106.'],
+['a·b ≡ a·c (mod n) suy ra b ≡ c (mod n) khi nào?',['Chỉ khi a nguyên tố cùng nhau với n','Luôn luôn','Chỉ khi n chẵn','Chỉ khi a = 1'],0,'Slide 106.'],
+['Chức năng của thuật toán Euclid là gì?',['Tìm ước số chung lớn nhất GCD(a, b)','Tìm số nguyên tố','Tính lũy thừa modulo','Phân tích ra thừa số'],0,'Câu đã ra thi.'],
+['Thuật toán Euclid mở rộng dùng để làm gì?',['Tìm x, y thỏa a·x + b·y = gcd(a, b), từ đó tính số nghịch đảo','Tính a^k mod n','Kiểm tra số nguyên tố','Tính hàm Euler'],0,'Slide 108–109.'],
+['GCD(4864, 3458) bằng bao nhiêu?',['38','76','114','2'],0,'Slide 107.'],
+['25^(−1) mod 101 bằng bao nhiêu?',['97','4','25','76'],0,'Slide 111. Thử lại: 25·97 = 2425 = 24·101 + 1.'],
+['173^(−1) mod 1024 bằng bao nhiêu?',['805','173','851','219'],0,'Slide 111.'],
+['50^(−1) mod 101 bằng bao nhiêu?',['99','2','51','50'],0,'Câu đã ra thi (đề DSS). Thử lại: 50·99 = 4950 = 49·101 + 1.'],
+['Phần tử nghịch đảo a^(−1) mod n tồn tại khi nào?',['gcd(a, n) = 1','n là số chẵn','a > n','a là số nguyên tố'],0,'Slide 109–110.'],
+['Thuật toán hiệu quả để tính a^k mod n là gì?',['Bình phương và nhân','Euclid mở rộng','Miller–Rabin','Định lý Trung Hoa'],0,'Slide 112.'],
+['7^560 mod 561 bằng bao nhiêu?',['1','7','560','0'],0,'Slide 112.'],
+['Định lý Fermat nhỏ phát biểu thế nào?',['a^(p−1) mod p = 1, với p nguyên tố và a không là bội của p','a^φ(n) mod n = 0','a^p mod p = 0','a^(p+1) mod p = 1'],0,'Slide 113.'],
+['φ(10) bằng bao nhiêu?',['4','9','5','10'],0,'Tập {1, 3, 7, 9}.'],
+['φ(37) bằng bao nhiêu?',['36','37','18','1'],0,'37 nguyên tố nên φ = 36.'],
+['φ(21) bằng bao nhiêu?',['12','20','10','14'],0,'(3−1)(7−1) = 12.'],
+['φ(72) bằng bao nhiêu?',['24','71','36','12'],0,'φ(8)·φ(9) = 4·6 = 24.'],
+['Với p nguyên tố, φ(p^n) bằng bao nhiêu?',['p^n − p^(n−1)','p^n − 1','(p−1)^n','n(p−1)'],0,'Slide 114.'],
+['Định lý Euler: a^φ(n) mod n = 1 với điều kiện gì?',['gcd(a, n) = 1','n nguyên tố','a chẵn','a < n/2'],0,'Slide 114.'],
+['Định lý nào là cơ sở toán học của RSA?',['Định lý Euler','Định lý Pytago','Nghịch lý ngày sinh','Bài toán xếp ba lô'],0,'Slide 126.'],
+['17^8 mod 77 bằng bao nhiêu (áp dụng CRT)?',['37','2','4','17'],0,'Slide 116.'],
+['Giải x ≡ 5 (mod 7), x ≡ 6 (mod 11), được x bằng bao nhiêu?',['61','12','39','72'],0,'Slide 116. Thử lại: 61 = 8·7 + 5 = 5·11 + 6.'],
+['Định lý phần dư Trung Hoa yêu cầu điều kiện gì với các m_i?',['Đôi một nguyên tố cùng nhau','Đều là số chẵn','Đều bằng nhau','Đều lớn hơn 100'],0,'Slide 116.'],
+['Thuật toán kiểm tra tính nguyên tố được nhắc trong slide là gì?',['Miller–Rabin','Euclid','Bình phương và nhân','Diffie–Hellman'],0,'Slide 115.'],
+['7^(−1) mod 11 bằng bao nhiêu?',['8','7','4','2'],0,'7·8 = 56 = 5·11 + 1.']
+]},
+
+{id:'m10',ch:3,t:'Mã khóa công khai: ba lô (MHK) và RSA',d:'Khái quát khóa công khai, hệ mã ba lô MHK, RSA',sl:'Slide 101–128',src:['nkvpk','uw','wmh','khan'],
+th:`
+<h2>Khái quát</h2>
+<ul><li>Ra đời đầu những năm 1970, dùng <b>2 khóa khác nhau</b>: <b>khóa công khai</b> (ai cũng biết, dùng để <b>mã hóa và kiểm chứng chữ ký</b>) và <b>khóa riêng</b> (chỉ chủ sở hữu biết, dùng để <b>giải mã và tạo chữ ký</b>).</li>
+<li><b>Hỗ trợ</b>, chứ không thay thế, mã đối xứng.</li>
+<li>Ra đời để giải 2 vấn đề: <b>phân phối khóa</b> (không cần KDC tin cậy) và <b>chữ ký điện tử</b>.</li>
+<li>Đặc trưng: biết thuật toán và khóa mã thì vẫn không tính được khóa giải mã. Một khóa dùng để mã thì khóa kia dùng để giải.</li>
+<li>An toàn vì bài toán thám mã thuộc lớp <b>NP-hard</b>.</li></ul>
+<h2>Hệ mã ba lô MHK (Merkle–Hellman, 1978)</h2>
+<p><b>Dãy siêu tăng</b>: mỗi phần tử lớn hơn tổng tất cả phần tử đứng trước, ví dụ (2, 3, 8, 15, 32, 70). Bài toán ba lô tổng quát là NP, có độ phức tạp O(2<sup>N</sup>). Với dãy siêu tăng thì giải được nhanh bằng thuật toán tham lam: đi từ phần tử lớn nhất, nếu C ≥ a<sub>i</sub> thì x<sub>i</sub> = 1 và C = C − a<sub>i</sub>.</p>
+<p>Ví dụ: A = (3, 5, 10, 20, 45), M = 60. Ta có 60 ≥ 45 nên x5 = 1, còn 15; 15 &lt; 20 nên x4 = 0; 15 ≥ 10 nên x3 = 1, còn 5; 5 ≥ 5 nên x2 = 1, còn 0; x1 = 0. Kết quả X = <b>01101</b>.</p>
+<ol class="steps"><li>Chọn vector siêu tăng A′ = (a′<sub>1</sub>…a′<sub>N</sub>).</li><li>Chọn <b>M &gt; 2·a′<sub>N</sub></b> và u &lt; M với <b>gcd(u, M) = 1</b>.</li><li>Tính <span class="f">s<sub>i</sub> = a′<sub>i</sub>·u mod M</span>.</li><li>Khóa công khai <b>K<sub>P</sub> = (S, M)</b>, khóa bí mật <b>K<sub>S</sub> = (u, u<sup>−1</sup>)</b>.</li><li>Mã hóa: <span class="f">C = (Σ s<sub>i</sub>·x<sub>i</sub>) mod M</span>.</li><li>Giải mã: <span class="f">C′ = C·u<sup>−1</sup> mod M</span>, rồi giải bài toán ba lô 0/1 với A′ và C′.</li></ol>
+<div class="key"><b>Ví dụ: A′ = (2, 3, 6, 12, 25), M = 53, u = 46</b>S = (92, 138, 276, 552, 1150) mod 53 = <b>(39, 32, 11, 22, 37)</b>, u<sup>−1</sup> = <b>15</b>.<br>P = 01001 cho C = 32 + 37 = 69 mod 53 = <b>16</b>. Giải mã: C′ = 16·15 mod 53 = <b>28</b> = 3 + 25, ra lại 01001.</div>
+<h2>RSA (Rivest, Shamir, Adleman, 1977)</h2>
+<ol class="steps"><li>Chọn 2 số nguyên tố lớn p, q. Tính <b>N = p·q</b> và <b>φ(N) = (p−1)(q−1)</b>.</li>
+<li>Chọn e: <b>1 &lt; e &lt; φ(N), gcd(e, φ(N)) = 1</b>.</li>
+<li>Tìm d: <b>e·d ≡ 1 (mod φ(N))</b>, dùng Euclid mở rộng.</li>
+<li>Khóa công khai <b>KU = {e, N}</b>, khóa riêng <b>KR = {d, p, q}</b>.</li></ol>
+<p class="key"><b>Mã hóa và giải mã</b><span class="f">C = M<sup>e</sup> mod N</span> (0 ≤ M &lt; N, nếu lớn hơn thì chia khối) &nbsp;&nbsp; <span class="f">M = C<sup>d</sup> mod N</span></p>
+<p>Ví dụ: p = 17, q = 11 cho N = 187, φ = 160; chọn e = 7 thì d = 23 (vì 7·23 = 161). Khóa KU = {7, 187}, KR = {23, 17, 11}. M = 88 mã thành C = 88<sup>7</sup> mod 187 = <b>11</b>, giải mã 11<sup>23</sup> mod 187 = 88.</p>
+<p><b>Tăng tốc bằng định lý Trung Hoa</b>: tính 11<sup>23</sup> mod 11 = 0 và mod 17 = 3, rồi ghép lại: M = 3·154 mod 187 = 88.</p>
+<div class="key"><b>Bẻ RSA</b>Muốn tìm d cần φ(N), mà muốn có φ(N) thì phải <b>phân tích N ra p, q</b> (bài toán khó với số lớn). Ngược lại, <b>biết N và φ(N) thì tính được p, q</b>: p + q = N − φ(N) + 1, rồi p, q là nghiệm của t² − (p+q)·t + N = 0. Ví dụ N = 187, φ = 160 cho p + q = 28, nên t² − 28t + 187 = 0 có nghiệm 11 và 17. <i>(Cách giải này mình bổ sung, slide không có.)</i></div>
+<div class="trap"><b>Đề đã hỏi</b>Cái gì giúp RSA nhanh hơn (định lý phần dư Trung Hoa). Điều kiện của e. Công thức mã hóa, giải mã RSA. Công thức khóa công khai RSA. Biết N, φ(N) thì tính được p, q. Kẻ tấn công cần thu thập thông tin nào (p, q). Có 1 câu tính hệ mã ba lô. Khóa công khai MHK là (S, M).</div>`,
+q:[
+['Trong mã khóa công khai, khóa công khai dùng để làm gì?',['Mã hóa mẩu tin và kiểm chứng chữ ký','Giải mã và tạo chữ ký','Chỉ để giải mã','Chỉ để tạo chữ ký'],0,'Slide 102.'],
+['Khóa riêng (khóa bí mật) dùng để làm gì?',['Giải mã bản tin và tạo chữ ký','Mã hóa và kiểm chứng chữ ký','Phân phối công khai','Băm thông điệp'],0,'Slide 102.'],
+['Mã hóa khóa công khai ra đời để giải quyết 2 vấn đề nào?',['Phân phối khóa và chữ ký điện tử','Nén dữ liệu và tăng tốc','Chống virus và DDoS','Lưu mật khẩu và băm'],0,'Slide 103.'],
+['Mã hóa khóa công khai có thay thế hoàn toàn mã đối xứng không?',['Không, nó hỗ trợ giải quyết một số bài toán an toàn','Có, thay thế hoàn toàn','Có, vì nhanh hơn','Không, vì kém an toàn hơn'],0,'Slide 102.'],
+['Tính an toàn của mã khóa công khai dựa trên điều gì?',['Bài toán thám mã thuộc lớp bài toán khó NP-hard','Thuật toán được giữ bí mật','Khóa ngắn','Dùng XOR'],0,'Slide 103.'],
+['Hệ mã ba lô do ai đề xuất và tên viết tắt là gì?',['Merkle và Hellman (1978), gọi là MHK','Rivest, Shamir, Adleman, gọi là RSA','Diffie và Hellman, gọi là DH','ElGamal, gọi là DSA'],0,'Slide 118.'],
+['Dãy siêu tăng là gì?',['Mỗi phần tử lớn hơn tổng tất cả các phần tử đứng trước nó','Mỗi phần tử gấp đôi phần tử trước','Dãy các số nguyên tố','Dãy tăng dần bất kỳ'],0,'Slide 118.'],
+['Dãy nào sau đây là siêu tăng?',['(2, 3, 8, 15, 32, 70)','(2, 3, 5, 9, 20)','(1, 2, 4, 7, 15)','(3, 5, 9, 16, 30)'],0,'Kiểm tra: 2+3 = 5 không lớn hơn 5; 1+2+4 = 7 không lớn hơn 7; 3+5+9+16 = 33 > 30.'],
+['Giải bài toán ba lô A = (3, 5, 10, 20, 45), M = 60, được X bằng gì?',['01101','10101','01110','11001'],0,'Slide 121: 45 + 10 + 5 = 60.'],
+['Trong sơ đồ MHK, M và u phải thỏa điều kiện gì?',['M > 2·a′_N, u < M và gcd(u, M) = 1','M < a′_1','u chia hết cho M','M là số chẵn'],0,'Slide 122.'],
+['Khóa công khai và khóa bí mật của hệ mã MHK là gì?',['K_P = (S, M); K_S = (u, u^(−1))','K_P = (e, N); K_S = (d, p, q)','K_P = (u, M); K_S = (S)','K_P = (A′); K_S = (S, M)'],0,'Câu đã ra thi. Phương án thứ hai là khóa của RSA.'],
+['MHK với A′ = (2, 3, 6, 12, 25), M = 53, u = 46, vector S bằng gì?',['(39, 32, 11, 22, 37)','(2, 3, 6, 12, 25)','(46, 15, 53, 2, 3)','(39, 32, 11, 22, 38)'],0,'s_i = a′_i·46 mod 53.'],
+['Trong ví dụ MHK trên (u = 46, M = 53), u^(−1) bằng bao nhiêu?',['15','46','7','53'],0,'46·15 = 690 = 13·53 + 1.'],
+['Mã hóa trong MHK được tính thế nào?',['C = (Σ s_i·x_i) mod M','C = M^e mod N','C = P ⊕ K','C = Σ a′_i·x_i'],0,'Slide 122.'],
+['RSA do ai đề xuất, năm nào?',['Rivest, Shamir, Adleman (1977)','Merkle, Hellman (1978)','Diffie, Hellman (1976)','NIST (1991)'],0,'Slide 125.'],
+['Điều kiện chọn khóa mã hóa e trong RSA là gì?',['1 < e < φ(N) và gcd(e, φ(N)) = 1','e là số chẵn','e > N','e = p + q'],0,'Câu đã ra thi.'],
+['Khóa giải mã d trong RSA thỏa điều kiện gì?',['e·d ≡ 1 (mod φ(N))','e·d ≡ 1 (mod N)','d = e − 1','d = p·q'],0,'Slide 125.'],
+['Khóa công khai và khóa riêng của RSA là gì?',['KU = {e, N}; KR = {d, p, q}','KU = {d, N}; KR = {e, p, q}','KU = {p, q}; KR = {e, d}','KU = {S, M}; KR = {u, u^(−1)}'],0,'Câu đã ra thi.'],
+['Công thức mã hóa và giải mã RSA là gì?',['C = M^e mod N; M = C^d mod N','C = M^d mod N; M = C^e mod N','C = M·e mod N; M = C·d mod N','C = M ⊕ e; M = C ⊕ d'],0,'Câu đã ra thi.'],
+['RSA với p = 17, q = 11: N và φ(N) bằng bao nhiêu?',['N = 187, φ = 160','N = 28, φ = 160','N = 187, φ = 186','N = 160, φ = 187'],0,'Slide 127.'],
+['RSA với p = 17, q = 11, e = 7: d bằng bao nhiêu?',['23','7','160','161'],0,'7·23 = 161 ≡ 1 (mod 160).'],
+['RSA với KU = {7, 187}, M = 88: bản mã C bằng bao nhiêu?',['11','88','23','154'],0,'Slide 128.'],
+['Cái gì giúp RSA (đặc biệt là giải mã) nhanh hơn?',['Định lý phần dư Trung Hoa','Mã Caesar','Bài toán xếp ba lô','Nghịch lý ngày sinh'],0,'Câu đã ra thi. Slide 125, 128.'],
+['Biết N và φ(N) của RSA thì có tính được p và q không?',['Có: p + q = N − φ(N) + 1, rồi giải phương trình bậc 2','Không bao giờ','Chỉ khi biết thêm d','Chỉ khi e = 3'],0,'Câu đã ra thi.'],
+['RSA có N = 187, φ(N) = 160. Tìm p, q.',['11 và 17','13 và 15','7 và 27','3 và 61'],0,'p + q = 28, p·q = 187.'],
+['Kẻ tấn công muốn phá RSA (tìm d) cần biết thông tin nào?',['p và q (phân tích được N)','e và N','Chỉ e','Chỉ bản mã C'],0,'Câu đã ra thi. Có p, q thì tính được φ rồi tính được d.'],
+['Trong RSA, bản rõ M phải thỏa điều kiện gì?',['0 ≤ M < N, nếu lớn hơn thì chia khối','M > N','M là số nguyên tố','M chẵn'],0,'Slide 126.']
+]},
+
+{id:'m11',ch:3,t:'Quản lý khóa, PKI, Diffie–Hellman',d:'Phân phối khóa, trao đổi khóa hỗn hợp, PKI, trao đổi khóa Diffie–Hellman',sl:'Slide 129–134',src:['wpki','wdh','khan'],
+th:`
+<h2>Quản lý khóa</h2>
+<ul><li><b>Phân phối khóa</b>: phân phối công khai nhưng vẫn đảm bảo bí mật. Dùng <b>mã khóa công khai để phân phối khóa mật</b>, còn khóa mật dùng để mã thông tin.</li>
+<li><b>Phân phối khóa công khai</b>: thông báo công khai, thư mục truy cập công cộng, chủ quyền khóa, <b>chứng nhận khóa công khai</b>.</li>
+<li><b>Phân phối công khai các khóa mật (Merkle, 1979)</b>: A tạo cặp khóa tạm thời, gửi khóa công khai và định danh cho B. B tạo khóa phiên, mã bằng khóa công khai đó rồi gửi A. A giải mã, sau đó cả hai dùng chung khóa phiên.</li>
+<li><b>Trao đổi khóa hỗn hợp</b>: dùng <b>KDC</b> để phân phối <b>khóa phiên</b>. KDC chia sẻ <b>khóa chính (master key)</b> với mỗi người dùng và phân phối khóa phiên bằng khóa chính đó.</li></ul>
+<h2>Hạ tầng khóa công khai (PKI)</h2>
+<p><b>PKI</b> là tập hợp các công nghệ mật mã, phần mềm, phần cứng chuyên dụng, các dịch vụ và xác thực người dùng, cho phép người dùng đảm bảo an toàn thông tin liên lạc.</p>
+<ul><li>Thành phần: <b>chứng chỉ khóa công khai</b> (gồm định danh người sở hữu, khóa công khai, chữ ký điện tử xác nhận) và <b>hệ thống phân phối khóa tin cậy</b>.</li>
+<li>Mục tiêu: liên kết khóa với người dùng; cho phép xác thực lẫn nhau; giao dịch bí mật, toàn vẹn, xác thực mà không cần trao đổi thông tin bảo mật từ trước.</li>
+<li>Chức năng: sinh cặp khóa cho PKI client, tạo và xác nhận chữ ký, cấp chứng nhận, theo dõi khóa đã cấp, hủy đăng ký sai hoặc hết hạn, xác nhận client.</li></ul>
+<h2>Trao đổi khóa Diffie–Hellman (1976)</h2>
+<ul><li>Dùng để <b>thiết lập khóa chung</b>, <b>không dùng để trao đổi mẩu tin</b>. Chỉ hai đối tác biết khóa.</li>
+<li>An toàn dựa trên độ khó của bài toán <b>logarit rời rạc</b>.</li></ul>
+<ol class="steps"><li>Thỏa thuận tham số chung: số nguyên tố q và α là căn nguyên thủy mod q.</li>
+<li>A chọn x<sub>A</sub> &lt; q bí mật, công bố <span class="f">y<sub>A</sub> = α<sup>x<sub>A</sub></sup> mod q</span>. B làm tương tự.</li>
+<li>Khóa chung: <span class="f">K<sub>AB</sub> = y<sub>B</sub><sup>x<sub>A</sub></sup> mod q = y<sub>A</sub><sup>x<sub>B</sub></sup> mod q = α<sup>x<sub>A</sub>x<sub>B</sub></sup> mod q</span>.</li></ol>
+<div class="key"><b>Ví dụ: q = 353, α = 3, x<sub>A</sub> = 97, x<sub>B</sub> = 233</b>y<sub>A</sub> = 3<sup>97</sup> mod 353 = <b>40</b>; y<sub>B</sub> = 3<sup>233</sup> mod 353 = <b>248</b>; K = 248<sup>97</sup> mod 353 = 40<sup>233</sup> mod 353 = <b>160</b>.</div>
+<div class="trap"><b>Đề đã hỏi</b>Định nghĩa PKI và trao đổi khóa hỗn hợp (chép nguyên văn ở trên). Đề hỏi nhiều về khóa công khai và khóa riêng tư.</div>`,
+q:[
+['Trong quản lý khóa, mã khóa công khai thường được dùng để làm gì?',['Phân phối khóa mật (khóa mật dùng để mã thông tin)','Mã hóa toàn bộ dữ liệu lớn','Thay thế hoàn toàn khóa mật','Nén dữ liệu'],0,'Slide 129.'],
+['Phương pháp phân phối công khai các khóa mật bằng cặp khóa tạm thời do ai đề xuất?',['Merkle (1979)','Diffie (1976)','Rivest (1977)','Feistel'],0,'Slide 129.'],
+['Trao đổi khóa hỗn hợp là gì?',['Dùng KDC phân phối khóa phiên; KDC chia sẻ khóa chính (master key) với mỗi người dùng','Dùng RSA mã toàn bộ dữ liệu','Gửi khóa qua 2 kênh','Kết hợp Caesar và Vigenère'],0,'Câu đã ra thi. Slide 129.'],
+['PKI là gì?',['Tập hợp các công nghệ mật mã, phần mềm, phần cứng chuyên dụng, dịch vụ và xác thực người dùng để đảm bảo an toàn thông tin liên lạc','Một thuật toán mã khối','Một hàm băm','Một loại tường lửa'],0,'Câu đã ra thi. Slide 130.'],
+['Các thành phần của PKI là gì?',['Chứng chỉ khóa công khai và hệ thống phân phối khóa tin cậy','S-box và P-box','Thanh ghi X, Y, Z','Tường lửa và proxy'],0,'Slide 130.'],
+['Chứng chỉ khóa công khai gồm những gì?',['Định danh người sở hữu, khóa công khai và chữ ký điện tử xác nhận tính hợp lệ','Khóa riêng của người dùng','Mật khẩu người dùng','Bản rõ và bản mã'],0,'Slide 130.'],
+['Chức năng nào KHÔNG phải chức năng chủ yếu của PKI?',['Nén dữ liệu trước khi truyền','Phát sinh cặp khóa riêng và khóa chung cho client','Cấp phát chứng nhận người dùng','Hủy bỏ đăng ký sai và hết hạn'],0,'Slide 131.'],
+['Trao đổi khóa Diffie–Hellman được đưa ra năm nào?',['1976','1977','1978','1991'],0,'Slide 132.'],
+['Diffie–Hellman KHÔNG thể dùng để làm gì?',['Trao đổi mẩu tin','Thiết lập khóa chung','Tạo khóa phiên','Thỏa thuận khóa giữa 2 bên'],0,'Slide 132.'],
+['Độ an toàn của Diffie–Hellman dựa trên bài toán nào?',['Logarit rời rạc','Xếp ba lô','Tần suất chữ cái','Ngày sinh'],0,'Slide 132.'],
+['Trong Diffie–Hellman, khóa công khai của A được tính thế nào?',['y_A = α^(x_A) mod q','y_A = x_A^α mod q','y_A = α·x_A mod q','y_A = x_A mod q'],0,'Slide 133.'],
+['Khóa phiên chung K_AB trong Diffie–Hellman được tính thế nào?',['K_AB = y_B^(x_A) mod q = y_A^(x_B) mod q','K_AB = y_A·y_B mod q','K_AB = x_A + x_B','K_AB = y_A ⊕ y_B'],0,'Slide 133.'],
+['Diffie–Hellman với q = 353, α = 3, x_A = 97: y_A bằng bao nhiêu?',['40','248','160','97'],0,'Slide 134.'],
+['Diffie–Hellman với q = 353, α = 3, x_A = 97, x_B = 233: khóa chung bằng bao nhiêu?',['160','40','248','353'],0,'Slide 134.']
+]},
+
+{id:'m12',ch:4,t:'Hàm băm',d:'Khái niệm, tính chất, tấn công ngày sinh, MD5, SHA, ứng dụng',sl:'Slide 138–145',src:['wbd','btt','actvn'],
+th:`
+<h2>Khái niệm</h2>
+<p>Hàm băm H nhận đầu vào X có <b>kích thước biến thiên</b> và sinh ra chuỗi có <b>độ dài cố định</b>, gọi là <b>cốt bức điện (message digest)</b>.</p>
+<p>Ứng dụng trong ký: B tính <span class="f">z = h(x)</span> rồi ký <span class="f">y = sig<sub>K</sub>(z)</span>, sau đó gửi (x, y). Người nhận tính lại z = h(x) và kiểm tra ver<sub>K</sub>(z, y) = TRUE.</p>
+<h2>Ba tính chất</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Tính chất</th><th>Nghĩa</th></tr></thead><tbody>
+<tr><td>Không đụng độ yếu (slide gọi là "không đụng độ cao")</td><td>Cho trước x, không tìm được x′ ≠ x mà h(x′) = h(x).</td></tr>
+<tr><td>Không đụng độ mạnh (slide gọi là "đụng độ cao")</td><td>Không thể tìm được <b>bất kỳ cặp</b> x, x′ với x′ ≠ x mà h(x′) = h(x).</td></tr>
+<tr><td>Một chiều</td><td>Cho z, không tìm được x mà h(x) = z.</td></tr></tbody></table></div>
+<p><b>Vi phạm tính đụng độ cao</b> nghĩa là tìm được một cặp x ≠ x′ có h(x) = h(x′).</p>
+<h2>Tấn công nghịch lý ngày sinh</h2>
+<p>Trong nhóm <b>23 người</b>, xác suất có 2 người trùng ngày sinh ≥ <b>½</b>. Nghịch lý này cho chặn dưới số phép thử để tìm đụng độ. Hàm băm <b>40 bit</b> là không an toàn vì chỉ cần khoảng <b>2<sup>20</sup></b> (cỡ 1 triệu) phép thử đã có xác suất đụng độ 50%.</p>
+<h2>MD5 và SHA</h2>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>MD5</th><th>SHA</th></tr></thead><tbody>
+<tr><td>Tác giả</td><td>Ronald Rivest (1991)</td><td>NIST và NSA (1995)</td></tr>
+<tr><td>Đầu ra</td><td><b>128 bit</b></td><td><b>160 bit</b></td></tr>
+<tr><td>Thanh ghi</td><td>4 (A, B, C, D)</td><td>5 (A, B, C, D, E)</td></tr>
+<tr><td>Vòng</td><td>4 vòng × 16 bước</td><td>4 vòng × 20 bước</td></tr>
+<tr><td>Khối vào</td><td colspan="2">512 bit (16 từ 32 bit). Đệm: thêm bit "1" rồi các bit "0" cho chia hết 512.</td></tr></tbody></table></div>
+<p>MD5 tăng bảo mật bằng: thêm vòng 4, cộng hằng số mỗi bước, cộng kết quả bước trước, số bit dịch tối ưu. SHA dùng hàm phi tuyến của MD4 và thêm thanh ghi thứ 5.</p>
+<h2>Ứng dụng</h2>
+<p>Chữ ký điện tử, xác thực thông điệp và người dùng; kiểm tra tính nguyên vẹn; <b>lưu mật khẩu</b>; bảo mật giao dịch thương mại điện tử.</p>
+<div class="trap"><b>Đề đã hỏi</b>Hàm băm để làm gì. Thuật toán hàm băm. Vi phạm tính đụng độ cao là gì. Một câu về x và h(x).</div>`,
+q:[
+['Hàm băm có đặc điểm gì?',['Nhận đầu vào kích thước biến thiên, sinh chuỗi độ dài cố định (cốt bức điện)','Đầu ra dài bằng đầu vào','Có thể giải ngược để lấy lại đầu vào','Cần hai khóa'],0,'Slide 139.'],
+['Kết quả của hàm băm được gọi là gì?',['Cốt bức điện (message digest)','Bản mã','Chữ ký','Khóa phiên'],0,'Slide 139.'],
+['Hàm băm dùng để làm gì trong chữ ký điện tử?',['Tạo cốt bức điện độ dài cố định z = h(x) rồi ký trên z','Mã hóa bức điện','Phân phối khóa','Tạo khóa riêng'],0,'Câu đã ra thi. Slide 139.'],
+['Tính một chiều của hàm băm là gì?',['Cho cốt z, không tìm được x để h(x) = z','Cho x, không tìm được x′ ≠ x với h(x′) = h(x)','Không tìm được bất kỳ cặp x ≠ x′ trùng băm','Hàm chỉ chạy một lần'],0,'Slide 140.'],
+['Theo slide, "tính không đụng độ cao" là gì?',['Với x cho trước, không tìm ra x′ ≠ x sao cho h(x′) = h(x)','Không tìm ra bất kỳ cặp x, x′ nào trùng băm','Cho z, không tìm được x','Đầu ra cố định 128 bit'],0,'Slide 140 (thường gọi là kháng đụng độ yếu).'],
+['Theo slide, hàm băm có "tính đụng độ cao" khi nào?',['Không thể tìm ra những bức điện x và x′ (x′ ≠ x) sao cho h(x′) = h(x)','Dễ tìm cặp trùng băm','Cho z thì tìm được x','Băm hai lần ra cùng kết quả'],0,'Slide 140.'],
+['Vi phạm tính đụng độ cao nghĩa là gì?',['Tìm được một cặp x ≠ x′ có h(x) = h(x′)','Tìm được khóa riêng','Tính được h(x) quá nhanh','Đầu ra có độ dài thay đổi'],0,'Câu đã ra thi.'],
+['Nghịch lý ngày sinh nói gì?',['Trong 23 người bất kỳ, xác suất có 2 người trùng ngày sinh ít nhất là ½','Trong 365 người chắc chắn có 2 người trùng','Trong 50 người xác suất là 0,1','Trong 23 người xác suất là 1/23'],0,'Slide 140.'],
+['Vì sao hàm băm 40 bit không an toàn?',['Chỉ cần khoảng 2^20 phép thử đã có xác suất đụng độ 50%','Vì cần 2^40 phép thử','Vì đầu ra quá dài','Vì dùng khóa ngắn'],0,'Slide 140.'],
+['Hàm băm MD5 do ai phát minh và đầu ra bao nhiêu bit?',['Ronald Rivest (1991), 128 bit','NIST (1995), 160 bit','Merkle, 64 bit','Feistel, 256 bit'],0,'Slide 141.'],
+['MD5 xử lý dữ liệu thế nào?',['Khối 512 bit chia thành 16 khối con 32 bit, 4 vòng mỗi vòng 16 bước','Khối 64 bit qua 16 vòng Feistel','Khối 128 bit qua 10 vòng','Từng bit một'],0,'Slide 141.'],
+['MD5 dùng mấy thanh ghi 32 bit?',['4 (A, B, C, D)','5','2','8'],0,'Slide 141.'],
+['Hàm băm SHA tạo ra giá trị băm bao nhiêu bit?',['160 bit','128 bit','64 bit','512 bit'],0,'Slide 144.'],
+['SHA do ai thiết kế và dùng mấy thanh ghi?',['NIST cùng NSA, 5 thanh ghi','Rivest, 4 thanh ghi','Merkle, 3 thanh ghi','IBM, 6 thanh ghi'],0,'Slide 144.'],
+['MD5 và SHA đệm bức điện thế nào?',['Thêm một bit "1" rồi các bit "0" cho đến khi chia hết cho 512','Thêm các bit "0" cho chia hết 64','Không đệm','Lặp lại bức điện'],0,'Slide 141, 144.'],
+['Ứng dụng nào là ứng dụng của hàm băm?',['Lưu mật khẩu người dùng','Xác thực tính nguyên vẹn thông điệp','Hệ chữ ký điện tử','Tất cả các ứng dụng trên'],3,'Slide 145.']
+]},
+
+{id:'m13',ch:4,t:'Chữ ký điện tử: RSA và DSS',d:'Sơ đồ chữ ký, chữ ký RSA, chuẩn chữ ký DSS/DSA',sl:'Slide 146–153',src:['wdsa','nkvpk'],
+th:`
+<h2>Khái niệm</h2>
+<ul><li>Khác chữ ký tay ở: cách ký, cách kiểm tra, và <b>bản sao giống hệt bản gốc</b>.</li>
+<li>Sơ đồ chữ ký gồm <b>thuật toán ký sig()</b> và <b>thuật toán xác minh ver()</b>. Với cặp (x, y), ver trả về TRUE hoặc FALSE.</li>
+<li>Định nghĩa: bộ 5 <b>(P, A, K, S, V)</b>, gồm tập bức điện, tập chữ ký, không gian khóa, thuật toán ký, thuật toán xác minh. <b>ver công khai, sig bí mật</b>.</li></ul>
+<h2>Chữ ký RSA</h2>
+<p>Chỉ cần <b>đảo ngược</b> hàm mã hóa và giải mã của RSA. n = p·q, a·b ≡ 1 (mod φ(n)); <b>n, b công khai</b>, <b>p, q, a bí mật</b>.</p>
+<div class="key"><b>Công thức</b><span class="f">sig<sub>K</sub>(x) = x<sup>a</sup> mod n</span> &nbsp;&nbsp; <span class="f">ver<sub>K</sub>(x, y) = TRUE ⇔ x ≡ y<sup>b</sup> (mod n)</span></div>
+<p><b>Ký kết hợp mã</b>: A tính y = sig<sub>A</sub>(x), mã cả (x, y) bằng <b>khóa công khai e<sub>B</sub> của B</b> được z. B giải mã bằng d<sub>B</sub> để có (x, y), rồi dùng ver<sub>A</sub> công khai để kiểm tra.</p>
+<h2>Chuẩn chữ ký DSS (thuật toán DSA)</h2>
+<p>Do <b>NIST (1991)</b> đưa ra, là <b>biến thể của ElGamal</b>.</p>
+<ol class="steps"><li>Chọn q nguyên tố 160 bit (2<sup>159</sup> &lt; q &lt; 2<sup>160</sup>) và p nguyên tố 512 bit sao cho <b>q chia hết (p − 1)</b>.</li>
+<li>Chọn g, tính <span class="f">α = g<sup>(p−1)/q</sup> mod p</span>. Nếu α = 1 thì chọn lại g.</li>
+<li>Chọn a bí mật (1 ≤ a ≤ q−1), tính <span class="f">β = α<sup>a</sup> mod p</span>. (p, q, α, β) công khai, a bí mật.</li>
+<li><b>Ký</b>: chọn k ngẫu nhiên, tính <span class="f">γ = (α<sup>k</sup> mod p) mod q</span> và <span class="f">δ = (x + a·γ)·k<sup>−1</sup> mod q</span>. Chữ ký là (γ, δ).</li>
+<li><b>Xác minh</b>: <span class="f">e1 = x·δ<sup>−1</sup> mod q</span>, <span class="f">e2 = γ·δ<sup>−1</sup> mod q</span>. Chữ ký đúng ⇔ <span class="f">(α<sup>e1</sup>·β<sup>e2</sup> mod p) mod q = γ</span>.</li></ol>
+<div class="key"><b>Câu tự luận lặp lại: q = 101, p = 78·101 + 1 = 7879, g = 3, a = 75, x = 1234, k = 50</b>
+α = 3<sup>78</sup> mod 7879 = <b>170</b> &nbsp;·&nbsp; β = 170<sup>75</sup> mod 7879 = <b>4567</b><br>
+k<sup>−1</sup> = 50<sup>−1</sup> mod 101 = <b>99</b><br>
+γ = (170<sup>50</sup> mod 7879) mod 101 = 2518 mod 101 = <b>94</b><br>
+δ = (1234 + 75·94)·99 mod 101 = <b>97</b>, nên chữ ký là <b>(94, 97)</b><br>
+Xác minh: δ<sup>−1</sup> = 25, e1 = 1234·25 mod 101 = 45, e2 = 94·25 mod 101 = 27, (170<sup>45</sup>·4567<sup>27</sup> mod 7879) mod 101 = 94 = γ, nên <b>đúng chữ ký</b>.</div>
+<div class="trap"><b>Đề đã hỏi</b>Công thức ký và xác minh của RSA và DSS. Điều kiện chữ ký đúng (RSA). Công thức e1, e2. "DSL" (DSS/DSA) là nâng cấp của mã gì (ElGamal). Công thức α trong DSS. Trong câu tự luận DSS: số nghịch đảo là 99, chữ ký là (94, 97).</div>`,
+q:[
+['Sơ đồ chữ ký điện tử thường gồm 2 thành phần nào?',['Thuật toán ký sig() và thuật toán xác minh ver()','Hàm mã E và hàm giải mã D','S-box và P-box','Khóa phiên và khóa chính'],0,'Slide 147.'],
+['Theo định nghĩa, sơ đồ chữ ký điện tử là bộ 5 nào?',['(P, A, K, S, V)','(P, C, K, E, D)','(p, q, α, β, a)','(S, M, u, A′, N)'],0,'Slide 148.'],
+['Trong sơ đồ chữ ký điện tử, hàm nào công khai, hàm nào bí mật?',['ver công khai; sig bí mật','sig công khai; ver bí mật','Cả hai công khai','Cả hai bí mật'],0,'Slide 148.'],
+['Điểm khác biệt của chữ ký điện tử so với chữ ký thường là gì?',['Bản sao tài liệu có chữ ký điện tử đồng nhất với bản gốc','Không cần kiểm tra','Không gắn với tài liệu','Chỉ dùng trên giấy'],0,'Slide 147.'],
+['Hệ chữ ký RSA được xây dựng thế nào?',['Đảo ngược hàm mã hóa và giải mã trong hệ mã RSA','Dùng hàm băm MD5 thay khóa','Dùng bài toán ba lô','Dùng logarit rời rạc như ElGamal'],0,'Slide 149.'],
+['Công thức ký RSA là gì?',['sig_K(x) = x^a mod n','sig_K(x) = x^b mod n','sig_K(x) = (α^k mod p) mod q','sig_K(x) = h(x)'],0,'Câu đã ra thi.'],
+['Điều kiện chữ ký RSA đúng là gì?',['ver_K(x, y) = TRUE ⇔ x ≡ y^b (mod n)','x ≡ y^a (mod n)','y ≡ x^b (mod n)','x = y'],0,'Câu đã ra thi.'],
+['Trong sơ đồ chữ ký RSA, giá trị nào công khai?',['n và b','p, q và a','Chỉ a','Chỉ p'],0,'Slide 149: n, b công khai; p, q, a bí mật.'],
+['A muốn gửi bức điện đã ký và mã hóa cho B. Sau khi ký y = sig_A(x), A mã (x, y) bằng khóa nào?',['Khóa công khai e_B của B','Khóa riêng của A','Khóa riêng d_B của B','Không cần mã'],0,'Slide 149.'],
+['Thuật toán DSA (cơ sở của DSS) do ai đưa ra và là biến thể của thuật toán nào?',['NIST (1991), biến thể của ElGamal','RSA Labs, biến thể của RSA','Merkle, biến thể của MHK','Diffie, biến thể của Diffie–Hellman'],0,'Câu đã ra thi ("DSL là nâng cấp của mã gì").'],
+['Trong DSS, q và p thỏa điều kiện gì?',['q nguyên tố 160 bit, p nguyên tố 512 bit, q chia hết (p − 1)','p chia hết q','q = p + 1','p, q cùng 1024 bit'],0,'Slide 150–151.'],
+['Trong DSS, α được tạo thế nào?',['α = g^((p−1)/q) mod p, nếu α = 1 thì chọn lại g','α = g^q mod p','α = g·q mod p','α = (p−1)/q'],0,'Câu đã ra thi.'],
+['Trong DSS, β (phần khóa công khai) được tính thế nào?',['β = α^a mod p','β = a^α mod p','β = α·a mod q','β = g^a mod q'],0,'Slide 150–151.'],
+['Công thức γ trong chữ ký DSS là gì?',['γ = (α^k mod p) mod q','γ = (x + aγ)·k^(−1) mod q','γ = α^a mod p','γ = x^a mod n'],0,'Slide 151.'],
+['Công thức δ trong chữ ký DSS là gì?',['δ = (x + a·γ)·k^(−1) mod q','δ = (α^k mod p) mod q','δ = x·γ^(−1) mod q','δ = x^a mod n'],0,'Slide 151.'],
+['Công thức e1, e2 khi xác minh DSS là gì?',['e1 = x·δ^(−1) mod q; e2 = γ·δ^(−1) mod q','e1 = x^(−1) mod q; e2 = γ^(−1) mod q','e1 = α^x mod p; e2 = β^γ mod p','e1 = δ·x mod p; e2 = δ·γ mod p'],0,'Câu đã ra thi.'],
+['Chữ ký DSS hợp lệ khi nào?',['(α^e1·β^e2 mod p) mod q = γ','α^e1 = β^e2','e1 = e2','δ = γ'],0,'Slide 151.'],
+['DSS với q = 101, p = 7879, g = 3: α bằng bao nhiêu?',['170','3','4306','78'],0,'α = 3^78 mod 7879 = 170. Ghi chú tay có số nháp 4306, đó là số sai.'],
+['DSS với a = 75 (α = 170, p = 7879): β bằng bao nhiêu?',['4567','170','2518','7879'],0,'Slide 152.'],
+['DSS với q = 101, k = 50: k^(−1) mod q bằng bao nhiêu?',['99','50','2','25'],0,'Câu tự luận lặp lại.'],
+['DSS với x = 1234, k = 50, a = 75, q = 101: chữ ký (γ, δ) là gì?',['(94, 97)','(97, 94)','(170, 4567)','(45, 27)'],0,'Câu tự luận lặp lại.'],
+['Khi xác minh chữ ký (94, 97) cho x = 1234 (q = 101), δ^(−1), e1, e2 bằng bao nhiêu?',['25, 45, 27','99, 94, 97','97, 25, 45','25, 27, 45'],0,'Slide 152.'],
+['Trong ví dụ DSS, p được chọn thế nào từ q = 101?',['p = 78·q + 1 = 7879','p = 2q + 1 = 203','p = q² = 10201','p = q + 78 = 179'],0,'Slide 152.']
+]}
+];
+
+/* ============ TIỆN ÍCH ============ */
+const $=id=>document.getElementById(id);
+const app=$('app'),rail=$('rail'),sbnav=$('sbnav'),crumbs=$('crumbs'),tstats=$('tstats');
+const KEY='atbm-on-thi-v1';
+let prog={};
+try{prog=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){prog={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(prog))}catch(e){}};
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const keepRe=/^(Tất cả|Cả |Không cái|Không có)/i;
+const prep=(raw,mid)=>{const [q,o,a,e]=raw;let idx=o.map((_,i)=>i);if(!o.some(x=>keepRe.test(x)))idx=sh(idx);return{q,o:idx.map(i=>o[i]),a:idx.indexOf(a),e,m:mid}};
+const byId=id=>M.find(m=>m.id===id);
+const total=M.reduce((s,m)=>s+m.q.length,0);
+const LET='ABCD';
+const two=n=>String(n).padStart(2,'0');
+let st=null,timer=null,lastM=prog.last&&byId(prog.last)?prog.last:'m1';
+
+/* ---- Ngày học, điểm KN, nhiệm vụ ---- */
+const today=()=>{const d=new Date();return`${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}`};
+function day(){const t=today();if(!prog.day||prog.day.d!==t)prog.day={d:t,r:0,q:0,e:0};return prog.day}
+const QUESTS=[['r','Đọc một phần lý thuyết','Mở bất kỳ phần nào',20],['q','Luyện một phần đạt 80%','Làm hết bộ câu của một phần',30],['e','Thử sức đề tổng hợp','Nộp một đề 40 câu',50]];
+function quest(k){const d=day();if(d[k])return;d[k]=1;prog.xp=(prog.xp||0)+QUESTS.find(x=>x[0]===k)[3];const t=d.d;prog.days=prog.days||[];if(!prog.days.includes(t)){prog.days.push(t);prog.days=prog.days.slice(-60)}save()}
+function streak(){const s=new Set(prog.days||[]);let n=0;const d=new Date();if(!s.has(today()))d.setDate(d.getDate()-1);for(;;){const k=`${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}`;if(!s.has(k))break;n++;d.setDate(d.getDate()-1)}return n}
+const done13=()=>M.filter(m=>prog[m.id]!=null).length;
+
+/* ---- Biểu tượng (SVG nội tuyến) ---- */
+const I={
+home:'<path d="M4 11l8-6 8 6v9h-5v-5h-6v5H4z"/>',
+book:'<path d="M5 4h10a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h10"/>',
+shield:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>',
+key:'<circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H20M17 12v3M20 12v3"/>',
+hash:'<path d="M9 4L7 20M17 4l-2 16M4 9h16M3 15h16"/>',
+pen:'<path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/>',
+target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>',
+bolt:'<path d="M13 3L5 13h6l-1 8 8-11h-6z"/>',
+lock:'<rect x="5" y="11" width="14" height="9"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+link:'<path d="M10 14l4-4M8 11l-3 3a3 3 0 004 4l3-3M16 13l3-3a3 3 0 00-4-4l-3 3"/>',
+chev:'<path d="M9 6l6 6-6 6"/>',
+down:'<path d="M6 9l6 6 6-6"/>',
+flame:'<path d="M12 3c1 4 6 6 6 11a6 6 0 01-12 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-6 1-9z"/>',
+star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+grid:'<rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/>',
+clock:'<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',
+user:'<circle cx="12" cy="9" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'
+};
+const ic=(n,s)=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"${s?` style="${s}"`:''}>${I[n]}</svg>`;
+const CHI={1:'shield',2:'key',3:'link',4:'hash'},CHS={1:'Tổng quan',2:'Khóa bí mật',3:'Khóa công khai',4:'Băm & chữ ký'};
+
+/* ---- Tranh pixel cho khung chính ---- */
+function scene(){
+ let s=2024;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ const W=96,H=40,o=[];
+ const band=['#3c4a38','#43523e','#4b5b45','#55654d','#5f6f55'];
+ band.forEach((c,k)=>o.push(`<rect x="0" y="${k*5}" width="${W}" height="5" fill="${c}"/>`));
+ o.push(`<rect x="0" y="25" width="${W}" height="15" fill="#2b3427"/>`);
+ for(let k=0;k<26;k++)o.push(`<rect x="${Math.floor(r()*W)}" y="${Math.floor(r()*14)}" width="1" height="1" fill="#c9d3a3" opacity="${(.3+r()*.5).toFixed(2)}"/>`);
+ let x=0;while(x<W){const w=3+Math.floor(r()*5),h=7+Math.floor(r()*10);o.push(`<rect x="${x}" y="${30-h}" width="${w}" height="${h+10}" fill="#3a4636"/>`);x+=w}
+ x=-2;while(x<W){const w=4+Math.floor(r()*6),h=5+Math.floor(r()*13),y=33-h;o.push(`<rect x="${x}" y="${y}" width="${w}" height="${h+8}" fill="#262f23"/>`);
+  for(let yy=y+2;yy<33;yy+=2)for(let xx=x+1;xx<x+w-1;xx+=2)if(r()<.28)o.push(`<rect x="${xx}" y="${yy}" width="1" height="1" fill="${r()<.25?'#e07a3c':'#d9c98a'}"/>`);x+=w+(r()<.3?1:0)}
+ o.push(`<rect x="0" y="35" width="${W}" height="5" fill="#1f261c"/>`);
+ for(let k=0;k<W;k+=4)o.push(`<rect x="${k}" y="37" width="2" height="1" fill="#55654d"/>`);
+ const L=['....######....','...########...','..###....###..','..##......##..','..##......##..','..##......##..','##############','#oooooooooooo#','#ooookkkkoooo#','#ooookkkkoooo#','#oooookkooooo#','#oooookkooooo#','#oooookkooooo#','#oooookkooooo#','#oooooooooooo#','##############'];
+ const px=72,py=10;L.forEach((row,yy)=>[...row].forEach((c,xx)=>{if(c==='.')return;o.push(`<rect x="${px+xx}" y="${py+yy}" width="1" height="1" fill="${c==='#'?(yy<6?'#a9b38f':'#d9c98a'):c==='k'?'#1f261c':'#e07a3c'}"/>`)}));
+ return`<svg class="sc" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" aria-hidden="true"><defs><linearGradient id="fd" x1="0" x2="1"><stop offset="0" stop-color="#1c2319" stop-opacity=".92"/><stop offset=".45" stop-color="#1c2319" stop-opacity=".7"/><stop offset=".7" stop-color="#1c2319" stop-opacity="0"/></linearGradient></defs>${o.join('')}<rect width="${W}" height="${H}" fill="url(#fd)"/></svg>`;
+}
+let SCENE='';
+
+/* ---- Khung, thanh tiến độ ---- */
+const seg=p=>`<div class="seg" role="img" aria-label="${p||0}%">${Array.from({length:10},(_,k)=>`<i class="${(p||0)>=(k+1)*10-5?'f':''}"></i>`).join('')}</div>`;
+const frame=(l,r,body,cls='')=>`<div class="frame ${cls}"><div class="fbar"><span>${l}</span><span>${r}</span></div><div class="screen">${body}</div></div>`;
+
+/* ============ CHROME: menu, thanh trên, cột phải ============ */
+function chrome(h){
+ const cur=/^m\d+$/.test(h)?byId(h):/^q-m\d+$/.test(h)?byId(h.slice(2)):null;
+ const curCh=cur?cur.ch:0;
+ const a=(href,icon,txt,on,extra='')=>`<a href="${href}" class="${on?'on':''}">${ic(icon)}<span>${txt}</span>${extra}</a>`;
+ const chs=[1,2,3,4].map(c=>{const open=c===curCh;const mods=open?`<div class="subl">${M.filter(m=>m.ch===c).map(m=>`<a href="#${m.id}" class="${cur===m?'on':''}"><span>${two(M.indexOf(m)+1)}</span><span>${m.t}</span>${prog[m.id]!=null?'<i title="Đã luyện"></i>':''}</a>`).join('')}</div>`:'';
+  const first=M.find(m=>m.ch===c);
+  return a('#'+(open&&cur?cur.id:first.id),CHI[c],`<small class="cn">${CH[c][0]}</small>${CHS[c]}`,open,`<span class="ch">${ic(open?'down':'chev')}</span>`)+mods}).join('');
+ sbnav.innerHTML=`<div class="sbs"><div class="lab"><span>Không gian ôn</span><span>01</span></div>${a('#home','home','Lộ trình',h==='home'||h==='')}</div>
+ <div class="sbs"><div class="lab"><span>Lý thuyết</span><span>02</span></div>${chs}</div>
+ <div class="sbs"><div class="lab"><span>Luyện tập</span><span>03</span></div>${a('#exam','target','Đề tổng hợp',h==='exam',st&&st.mode==='e'&&!st.done?'<span class="rd" title="Đang làm"></span>':'')}${a('#q-'+lastM,'bolt','Luyện phần đang học',/^q-/.test(h))}<div class="lk">${ic('pen')}<span>Bài tập tính · sắp có</span>${ic('lock')}</div></div>
+ <div class="sbs"><div class="lab"><span>Tài liệu</span><span>04</span></div>${a('#nguon','book','Nguồn tham khảo',h==='nguon')}</div>`;
+ let c='';
+ if(cur)c=`<a href="#${cur.id}">${CH[cur.ch][0]}</a><span>›</span><b>${/^q-/.test(h)?'Luyện · ':''}${cur.t}</b>`;
+ else c=`<b>${{exam:'Đề tổng hợp',nguon:'Nguồn tài liệu'}[h]||'Lộ trình'}</b>`;
+ crumbs.innerHTML=`<a href="#home">Ôn thi ATBMTT</a><span>›</span>${c}`;
+ tstats.innerHTML=`<span class="k" title="Số ngày học liên tiếp">${ic('flame','color:var(--acc2)')}<b>${streak()}</b><i>ngày liên tiếp</i></span><span title="Điểm kinh nghiệm từ nhiệm vụ">${ic('star','color:var(--hi)')}<b>${prog.xp||0}</b> điểm KN</span><span>${ic('grid','color:var(--ok)')}<b>${done13()}/13</b> phần</span>`;
+}
+
+function railQuests(){const d=day(),n=QUESTS.filter(q=>d[q[0]]).length;return`<div class="rs"><div class="rh"><span class="lab">Nhiệm vụ hôm nay</span><span class="lab">${n}/3</span></div>${QUESTS.map(([k,t,s,x])=>`<div class="q ${d[k]?'d':''}"><span class="cb"></span><b>${t}</b><em>+${x}</em><small>${s}</small><span class="pl"></span></div>`).join('')}</div>`}
+function railHome(){
+ const rows=[1,2,3,4].map(c=>{const ms=M.filter(m=>m.ch===c),dn=ms.filter(m=>prog[m.id]!=null);const avg=dn.length?Math.round(dn.reduce((s,m)=>s+prog[m.id],0)/dn.length):null;
+  return`<div class="rk"><span class="ib">${c}</span><span><b>${CH[c][0]}</b><small>${dn.length}/${ms.length} phần đã luyện</small></span><em class="${avg!=null?'g':''}">${avg!=null?avg+'%':'Chưa<br>luyện'}</em></div>`}).join('');
+ return`<div class="rs"><div class="rh"><span class="lab">Hồ sơ ôn tập</span></div><div class="prof"><span class="ava">${ic('user','width:28px;height:28px')}</span><span><b>Thí sinh</b><small>Sẵn sàng ôn · ${total} câu</small></span></div></div>
+ <div class="rs"><div class="rh"><span class="lab">Điểm theo chương</span></div>${rows}<a class="rlink" href="#exam"><span>Đề tổng hợp${prog.exam!=null?' · cao nhất '+prog.exam+'%':''}</span>${ic('chev')}</a></div>
+ ${railQuests()}
+ <div class="rs"><div class="tip"><span class="lab">Mẹo thi</span>Slide 73 ghi kết quả TinyRC4 là EBB, nhưng tính đúng ra là <b>EBA</b> (dòng khóa 5, 1, 6).</div></div>`}
+function railTheory(m){
+ return`<div class="rs tocbox"><div class="rh"><span class="lab">Trong phần này</span></div><div class="toc" id="rtoc"></div></div>
+ <div class="rs"><div class="rh"><span class="lab">Luyện ngay</span><span class="lab">${prog[m.id]!=null?'Cao nhất '+prog[m.id]+'%':'Chưa luyện'}</span></div>${seg(prog[m.id])}<div style="margin-top:14px"><a class="btn" href="#q-${m.id}" style="width:100%">Luyện ${m.q.length} câu</a></div></div>
+ ${railQuests()}`}
+function railQuiz(){
+ const n=st.list.length,cnt=st.ans.filter(x=>x!=null).length,pr=st.mode==='p';
+ const ok=st.list.filter((x,k)=>st.ans[k]===x.a).length;
+ const g=`<div class="grid">${st.list.map((_,k)=>`<button data-act="go" data-k="${k}" class="${st.ans[k]!=null?'done':''} ${k===st.i?'cur':''}" aria-label="Câu ${k+1}">${k+1}</button>`).join('')}</div>`;
+ return`<div class="rs"><div class="rh"><span class="lab">${pr?'Tiến độ luyện':'Bài thi'}</span><span class="lab">${cnt}/${n}</span></div>${seg(cnt/n*100)}
+ <div class="rk" style="margin-top:10px"><span class="ib">${ic(pr?'target':'clock')}</span><span><b>${pr?`Đúng ${ok}/${cnt}`:'<span id="clock2">45:00</span>'}</b><small>${pr?'Đáp án hiện ngay sau khi chọn':'Đáp án hiện sau khi nộp'}</small></span></div></div>
+ ${pr?'':`<div class="rs"><div class="rh"><span class="lab">Chuyển câu</span></div>${g}</div>`}
+ <div class="rs"><div class="tip"><span class="lab">Phím tắt</span>1–4 hoặc A–D chọn đáp án · Enter sang câu tiếp${pr?'':' · ← quay lại'}</div></div>`}
+
+/* ============ VIEWS ============ */
+function home(){
+ const done=done13();
+ const next=byId(prog.last&&prog[prog.last]==null?prog.last:'')||M.find(m=>prog[m.id]==null)||M[0];
+ const ni=M.indexOf(next)+1;
+ const chs=[1,2,3,4].map(c=>`<div class="chap"><div class="chead"><h3>${CH[c][0]}</h3><span>${CH[c][1]}</span></div><div class="mods">${M.filter(m=>m.ch===c).map(m=>{const p=prog[m.id],n=M.indexOf(m)+1;
+  return`<div class="mc"><div class="fbar"><span>Phần ${two(n)} · ${m.q.length} câu</span>${p!=null?`<b>${p}%</b>`:'<span style="color:var(--mut)">Chưa luyện</span>'}</div><div class="screen"><h4><a href="#${m.id}">${m.t}</a></h4>${seg(p)}<div class="ft"><span>Đọc →</span><a class="go" href="#q-${m.id}">Luyện</a></div></div></div>`}).join('')}</div></div>`).join('');
+ const es=[['m7','TinyDES','1100 0001 → 1001 0010','P = 01011100, K = 10011010: sau vòng 1 và sau vòng 3'],['m13','DSS','k⁻¹ = 99 · chữ ký (94, 97)','q = 101, p = 7879, x = 1234, k = 50'],['m6','TinyRC4','5, 1, 6 → EBA','K = (2, 1, 3), P = "bag". Slide ghi EBB là sai']];
+ return`<div class="hhead"><div><div class="eb"><i></i>Trung tâm ôn tập<span class="ln"></span></div><h1>Chào mừng đến buổi ôn thi.</h1><p class="sub">Đọc lý thuyết từng phần, luyện trắc nghiệm ngay sau đó, rồi làm đề tổng hợp 40 câu.</p></div><div class="sys">[ Sẵn_sàng ]<br>${total} câu · 13 phần</div></div>
+ ${frame('ATBMTT Pocket','<span class="dots">•••</span>',`${SCENE}<div class="hc"><div class="eb n"><i></i>Nhiệm vụ tiếp theo</div><h2>Mỗi điểm 10 bắt đầu từ một câu hỏi.</h2><p>${done?`Đã luyện ${done}/13 phần. Phần tiếp theo: <b>${next.t}</b>.`:`Bắt đầu với phần 1: <b>${M[0].t}</b>.`}</p><a class="btn" href="#${next.id}">${done?'Học tiếp: phần '+ni:'Bắt đầu phần 1'} ${ic('chev')}</a><div class="hfoot">◆ 13 phần · ${total} câu · 3 câu tự luận</div></div><div class="stamp">Môn: An toàn &amp; bảo mật TT<br>Nguồn: slide ĐHKTQD</div>`,'hero')}
+ <section class="sec"><div class="shead"><h2>01 // Chọn cách ôn</h2><span>2 chế độ</span></div><div class="modes">
+ ${frame('Chế độ 01','Từng phần',`<span class="tg">Đọc rồi luyện</span><h3>${ic('book')}Lý thuyết + trắc nghiệm</h3><p>Mỗi phần có tóm tắt từ slide, ví dụ đã tính sẵn và 13–28 câu. Chọn xong hiện đáp án và giải thích luôn.</p><div class="row"><a class="btn" href="#${next.id}">Vào phần ${ni}</a></div>`,'mode')}
+ ${frame('Chế độ 02','Tính giờ',`<span class="tg">Đề tổng hợp</span><h3>${ic('target')}40 câu · 45 phút</h3><p>Lấy ngẫu nhiên khoảng 3 câu mỗi phần. Nộp bài xong có điểm theo từng phần để biết cần ôn lại chỗ nào.</p><div class="row"><a class="btn" href="#exam">Làm đề</a>${prog.exam!=null?`<span class="kbd">Cao nhất ${prog.exam}%</span>`:''}</div>`,'mode')}
+ </div></section>
+ <section class="sec"><div class="shead"><h2>02 // Lộ trình 13 phần</h2><span>${done}/13 đã luyện</span></div>${chs}</section>
+ <section class="sec"><div class="shead"><h2>03 // Tự luận lặp lại</h2><span>Đề nào cũng có</span></div><div class="ess">${es.map(([id,n,a,d])=>`<a href="#${id}">${frame('Tự luận',n,`<span class="lab">Đáp án</span><b>${a}</b><small>${d}</small>`)}</a>`).join('')}</div></section>`}
+
+function theory(m){
+ const i=M.indexOf(m),pv=M[i-1],nx=M[i+1];
+ return`<article><div class="eb"><i></i>${CH[m.ch][0]} · Phần ${two(i+1)}/13<span class="ln"></span><span style="color:var(--mut)">${m.sl}</span></div>
+ <h1>${m.t}</h1><p class="sub">${m.d}</p>
+ <div class="row" style="margin-top:22px"><a class="btn" href="#q-${m.id}">Luyện ${m.q.length} câu phần này</a>${prog[m.id]!=null?`<span class="kbd">Cao nhất ${prog[m.id]}%</span>`:''}</div>
+ <div class="tocm" id="toc"></div>
+ <div id="body">${m.th}</div>
+ <h3>Đọc thêm</h3><ul class="src">${m.src.map(k=>`<li>${SRC[k]}</li>`).join('')}</ul>
+ <div class="row" style="margin-top:24px"><a class="btn" href="#q-${m.id}">Luyện ${m.q.length} câu phần này</a></div>
+ <div class="pager">${pv?`<a class="btn ghost" href="#${pv.id}">← Phần ${i}</a>`:'<span></span>'}${nx?`<a class="btn ghost" href="#${nx.id}">Phần ${i+2}: ${nx.t} →</a>`:`<a class="btn ghost" href="#exam">Đề tổng hợp →</a>`}</div>
+ </article>`}
+
+function sources(){
+ return`<article><div class="eb"><i></i>Tài liệu<span class="ln"></span></div><h1>Nguồn tài liệu</h1><p class="sub">Nội dung chính lấy từ 2 tài liệu bạn gửi. Các nguồn online dưới đây dùng để đọc sâu hơn hoặc tự luyện thêm.</p>
+ <h2>Tài liệu gốc</h2><ul class="src"><li><b>Slide An toàn và bảo mật thông tin</b>, ThS. Lưu Minh Tuấn, ĐHKTQD (157 trang, 4 chương).</li><li><b>Review đề cuối kỳ</b> (file Word): danh sách câu đã ra thi và đáp án 3 câu tự luận viết tay.</li></ul>
+ <h2>Giáo trình và bài giảng tiếng Việt</h2><p>Slide ghi giáo trình chính là <i>Giáo trình cơ sở an toàn thông tin</i> của Nguyễn Khanh Văn (NXB ĐH Bách khoa Hà Nội, 2014). Tác giả có đăng các chương trên trang cá nhân:</p>
+ <ul class="src"><li>${SRC.nkv2}</li><li>${SRC.nkvdes}</li><li>${SRC.nkvpk}</li><li>${SRC.btt}</li><li>${SRC.bttst}</li></ul>
+ <h2>Đề mẫu, trắc nghiệm</h2><ul class="src"><li>${SRC.actvn}</li><li>${SRC.qtm}</li></ul>
+ <h2>Học trực quan, thử mã trực tiếp</h2><ul class="src"><li>${SRC.cto}</li><li>${SRC.khan}</li><li>${SRC.uw}</li><li>${SRC.mit}</li></ul>
+ <h2>Tra cứu từng thuật toán (tiếng Anh)</h2><ul class="src">${['wfei','wa5','wrc4','wmh','wdh','wcrt','wbd','wdsa','wpf','wpki','wfw','wmal'].map(k=>`<li>${SRC[k]}</li>`).join('')}</ul>
+ <div class="key"><b>Lưu ý</b>TinyDES, TinyRC4 và TinyA5/1 là các phiên bản thu nhỏ dùng để dạy, không tìm thấy nguồn online nào trình bày đúng như slide. Hãy học theo slide và các lời giải trong trang này. Các con số đã được kiểm tra lại bằng máy.</div>
+ </article>`}
+
+/* ---- Quiz ---- */
+function startQuiz(mode,mid){
+ let list;
+ if(mode==='p'){list=sh(byId(mid).q.map(r=>prep(r,mid)))}
+ else{const per=Math.ceil(40/13);list=sh(M.flatMap(m=>sh(m.q).slice(0,per).map(r=>prep(r,m.id)))).slice(0,40)}
+ st={mode,mid,list,i:0,ans:list.map(()=>null),end:mode==='e'?Date.now()+45*60000:0,done:false};
+}
+function quizView(){
+ const q=st.list[st.i],n=st.list.length,an=st.ans[st.i],pr=st.mode==='p',show=pr&&an!=null;
+ const title=pr?byId(st.mid).t:'Đề tổng hợp 40 câu';
+ const cnt=st.ans.filter(x=>x!=null).length;
+ const opts=q.o.map((o,k)=>{let c='';if(show){if(k===q.a)c='ok';else if(k===an)c='no'}else if(an===k)c='sel';return`<button class="opt ${c}" data-act="pick" data-k="${k}" ${show?'disabled':''}><span class="l">${LET[k]}</span><span>${o}</span></button>`}).join('');
+ const exp=show?`<div class="exp ${an===q.a?'g':'r'}"><b>${an===q.a?'Đúng rồi':'Chưa đúng · đáp án '+LET[q.a]}</b>${q.e}</div>`:'';
+ const last=st.i===n-1;
+ const nav=pr?(show?`<button class="btn" data-act="${last?'finish':'next'}">${last?'Xem kết quả':'Câu tiếp →'}</button>`:'<span class="kbd">Chọn một đáp án</span>')
+  :`<button class="btn ghost" data-act="prev" ${st.i===0?'disabled':''}>← Câu trước</button>${last?'':'<button class="btn ghost" data-act="next">Câu sau →</button>'}<button class="btn" data-act="submit">Nộp bài (${cnt}/${n})</button>`;
+ const mod=byId(q.m),right=pr?`Đúng ${st.list.filter((x,k)=>st.ans[k]===x.a).length}/${cnt}`:'<span id="clock"></span>';
+ return`<div class="qwrap"><div class="eb"><i></i>${pr?'Luyện tập · '+CH[byId(st.mid).ch][0]:'Bài thi · 45 phút'}<span class="ln"></span></div>
+ <h1 style="font-size:clamp(24px,2.6vw,30px);margin-bottom:22px">${title}</h1>
+ ${frame(`Câu ${two(st.i+1)}/${two(n)}${pr?'':' · '+mod.t}`,right,`<div class="qscr"><div style="margin-bottom:18px">${seg((pr?st.i+(show?1:0):cnt)/n*100)}</div><h2>${q.q}</h2><div class="opts">${opts}</div>${exp}</div>`)}
+ <div class="row" style="margin-top:22px;justify-content:space-between">${nav}</div>
+ ${pr?`<p class="kbd" style="margin-top:18px"><a href="#${st.mid}">← Đọc lại lý thuyết phần này</a></p>`:''}
+ </div>`}
+function result(){
+ const n=st.list.length,ok=st.list.filter((q,k)=>st.ans[k]===q.a).length,pc=Math.round(ok/n*100);
+ if(!st.saved){st.saved=1;if(st.mode==='p'){prog[st.mid]=Math.max(prog[st.mid]||0,pc);if(pc>=80&&!st.retry)quest('q')}else{prog.exam=Math.max(prog.exam||0,pc);quest('e')}save()}
+ const brk=st.mode==='e'?`<section class="sec"><div class="shead"><h2>Theo từng phần</h2><span>Dưới 60% nên đọc lại</span></div><div class="brk">${M.map(m=>{const qs=st.list.map((q,k)=>[q,k]).filter(([q])=>q.m===m.id);if(!qs.length)return'';const o=qs.filter(([q,k])=>st.ans[k]===q.a).length;const p=Math.round(o/qs.length*100);return`<div><span><a href="#${m.id}">${m.t}</a> · ${o}/${qs.length}</span><span style="text-align:right;color:${p<60?'var(--no)':'var(--ok)'}">${p}%</span>${seg(p)}</div>`}).join('')}</div></section>`:'';
+ const wrong=st.list.filter((q,k)=>st.ans[k]!==q.a);
+ const rev=st.list.map((q,k)=>{const a=st.ans[k],r=a===q.a;return`<div class="rev"><span class="tag ${r?'':'x'}">Câu ${k+1} · ${r?'Đúng':a==null?'Bỏ trống':'Sai'}</span><p><b>${q.q}</b></p>${!r&&a!=null?`<p class="y">Bạn chọn: ${q.o[a]}</p>`:''}<p class="r">Đáp án: ${q.o[q.a]}</p><p class="e">${q.e}</p></div>`}).join('');
+ const msg=pc>=80?'Rất tốt, phần này đã chắc.':pc>=60?'Ổn, đọc lại các câu sai bên dưới.':'Nên đọc lại lý thuyết rồi luyện lần nữa.';
+ return`<div class="qwrap"><div class="eb"><i></i>Kết quả<span class="ln"></span></div><h1 style="margin-bottom:22px">${st.mode==='p'?byId(st.mid).t:'Kết quả đề tổng hợp'}</h1>
+ ${frame('Điểm',pc+'%',`<div class="qscr"><div class="score">${ok}/${n}</div><p style="margin:10px 0 18px">${msg}</p>${seg(pc)}<div class="row" style="margin-top:22px">${wrong.length?'<button class="btn" data-act="retry-wrong">Làm lại '+wrong.length+' câu sai</button>':''}<button class="btn ghost" data-act="again">Làm lại từ đầu</button>${st.mode==='p'?`<a class="btn ghost" href="#${st.mid}">Đọc lại lý thuyết</a>`:''}</div></div>`)}
+ ${brk}<section class="sec"><div class="shead"><h2>Xem lại từng câu</h2><span>${wrong.length} câu sai hoặc bỏ trống</span></div>${rev}</section></div>`}
+function examIntro(){
+ return`<div class="qwrap"><div class="eb"><i></i>Bài thi<span class="ln"></span></div><h1>Đề tổng hợp</h1><p class="sub" style="margin-bottom:26px">40 câu lấy ngẫu nhiên từ cả 13 phần (khoảng 3 câu mỗi phần), làm trong 45 phút. Trong lúc làm không hiện đáp án. Nộp bài xong sẽ có điểm theo từng phần, để biết cần ôn lại phần nào.</p>
+ ${frame('Đề tổng hợp','<span class="dots">•••</span>',`<div class="qscr"><div class="modes" style="margin:0 0 24px;grid-template-columns:repeat(3,1fr);gap:12px">${[['40','câu'],['45′','thời gian'],[prog.exam!=null?prog.exam+'%':'–','cao nhất']].map(([b,s])=>`<div><div class="score" style="font-size:clamp(34px,5vw,48px)">${b}</div><span class="lab">${s}</span></div>`).join('')}</div><div class="row"><button class="btn" data-act="exam-start">Bắt đầu làm bài</button><a class="btn ghost" href="#home">Luyện từng phần trước</a></div></div>`)}
+ </div>`}
+
+/* ============ ROUTER ============ */
+function tick(){if(!st||st.mode!=='e'||st.done){clearInterval(timer);return}const s=Math.max(0,Math.round((st.end-Date.now())/1000)),t=`${Math.floor(s/60)}:${two(s%60)}`;const c=$('clock'),c2=$('clock2');if(c)c.textContent='Còn '+t;if(c2)c2.textContent='Còn '+t;if(s<=0){st.done=true;clearInterval(timer);paint()}}
+function paint(){
+ const h=location.hash.slice(1)||'home';
+ let html,r='';
+ if(/^m\d+$/.test(h)&&byId(h)){const m=byId(h);lastM=h;if(prog.last!==h){prog.last=h;save()}quest('r');html=theory(m);r=railTheory(m)}
+ else if(/^q-m\d+$/.test(h)&&byId(h.slice(2))){const id=h.slice(2);lastM=id;if(!st||st.mode!=='p'||st.mid!==id)startQuiz('p',id);html=st.done?result():quizView();r=st.done?railHome():railQuiz()}
+ else if(h==='exam'){const on=st&&st.mode==='e';html=on?(st.done?result():quizView()):examIntro();r=on&&!st.done?railQuiz():railHome()}
+ else if(h==='nguon'){html=sources();r=railHome()}
+ else{html=home();r=railHome()}
+ app.innerHTML=html;rail.innerHTML=r;chrome(h);
+ const hs=[...document.querySelectorAll('#body h2')];
+ const tb=hs.map((x,k)=>`<button data-act="toc" data-k="${k}">${x.textContent}</button>`).join('');
+ const toc=$('toc'),rt=$('rtoc');
+ if(toc){if(hs.length>1)toc.innerHTML=tb;else toc.remove()}
+ if(rt){if(hs.length)rt.innerHTML=hs.map((x,k)=>`<button data-act="toc" data-k="${k}"><span class="lab" style="color:var(--dim)">${two(k+1)}</span>${x.textContent}</button>`).join('');else rt.closest('.rs').remove()}
+ clearInterval(timer);if(st&&st.mode==='e'&&!st.done&&h==='exam'){tick();timer=setInterval(tick,1000)}
+ closeMenu();
+}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(st&&st.done&&((st.mode==='p'&&h!=='q-'+st.mid)||(st.mode==='e'&&h!=='exam')))st=null;paint();window.scrollTo(0,0)});
+
+/* ---- Menu trên điện thoại ---- */
+const sb=$('sb'),scrim=$('scrim'),menu=$('menu');
+function closeMenu(){sb.classList.remove('open');scrim.classList.remove('open');menu.setAttribute('aria-expanded','false')}
+menu.addEventListener('click',()=>{const o=!sb.classList.contains('open');sb.classList.toggle('open',o);scrim.classList.toggle('open',o);menu.setAttribute('aria-expanded',String(o))});
+scrim.addEventListener('click',closeMenu);
+
+/* ---- Calculator ---- */
+const big=s=>BigInt(String(s).trim()||'0');
+const mpow=(a,k,n)=>{let r=1n;a=((a%n)+n)%n;while(k>0n){if(k&1n)r=r*a%n;a=a*a%n;k>>=1n}return r};
+const egcd=(a,b)=>{let[r0,r1,s0,s1]=[a,b,1n,0n];while(r1){const q=r0/r1;[r0,r1]=[r1,r0-q*r1];[s0,s1]=[s1,s0-q*s1]}return[r0,s0]};
+const minv=(a,n)=>{const[g,x]=egcd(((a%n)+n)%n,n);return g===1n?((x%n)+n)%n:null};
+const phi=n=>{let r=n,m=n;for(let p=2n;p*p<=m;p++){if(m%p===0n){while(m%p===0n)m/=p;r-=r/p}}if(m>1n)r-=r/m;return r};
+function calc(act){
+ const out=$('cout');
+ try{const a=big($('ca').value),k=big($('ck').value),n=big($('cn').value);
+ if(n<=0n&&act!=='gcd')throw 0;
+ let t;
+ if(act==='pow'){if(k<0n){const iv=minv(a,n);t=iv==null?`gcd(${a}, ${n}) ≠ 1 nên không có nghịch đảo`:`${a}^${k} mod ${n} = ${mpow(iv,-k,n)}`}else t=`${a}^${k} mod ${n} = ${mpow(a,k,n)}`}
+ else if(act==='inv'){const iv=minv(a,n);t=iv==null?`gcd(${a}, ${n}) ≠ 1 nên không có nghịch đảo`:`${a}⁻¹ mod ${n} = ${iv}  (kiểm tra: ${a}·${iv} mod ${n} = 1)`}
+ else if(act==='gcd'){t=`gcd(${a}, ${n}) = ${egcd(a<0n?-a:a,n<0n?-n:n)[0]}`}
+ else{if(n>10n**12n)throw 0;t=`φ(${n}) = ${phi(n)}`}
+ out.textContent=t}catch(e){out.textContent='Nhập số nguyên hợp lệ (n > 0; φ chỉ tính với n ≤ 10¹²).'}
+}
+
+/* ---- Events ---- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act;
+ if(['pow','inv','gcd','phi'].includes(act))return calc(act);
+ if(act==='toc'){const t=document.querySelectorAll('#body h2')[+b.dataset.k];if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
+ if(act==='exam-start'){startQuiz('e');return paint()}
+ if(!st)return;
+ if(act==='pick'){const k=+b.dataset.k;if(st.mode==='p'&&st.ans[st.i]!=null)return;st.ans[st.i]=k;paint();return}
+ if(act==='next'&&st.i<st.list.length-1){st.i++;paint();window.scrollTo(0,0)}
+ else if(act==='prev'&&st.i>0){st.i--;paint()}
+ else if(act==='go'){st.i=+b.dataset.k;paint()}
+ else if(act==='finish'||act==='submit'){if(act==='submit'&&st.ans.some(x=>x==null)&&!b.dataset.sure){b.dataset.sure='1';b.textContent='Còn câu bỏ trống, bấm lần nữa để nộp';return}st.done=true;paint();window.scrollTo(0,0)}
+ else if(act==='again'){if(st.mode==='p')startQuiz('p',st.mid);else startQuiz('e');paint();window.scrollTo(0,0)}
+ else if(act==='retry-wrong'){const w=st.list.filter((x,k)=>st.ans[k]!==x.a).map(x=>{const o=x.o.slice(),r=o[x.a];const keep=o.some(y=>keepRe.test(y));const oo=keep?o:sh(o);return{...x,o:oo,a:oo.indexOf(r)}});st={...st,list:sh(w),i:0,ans:w.map(()=>null),done:false,saved:0,retry:1,end:st.mode==='e'?Date.now()+Math.max(5,w.length)*67500:0};paint();window.scrollTo(0,0)}
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')closeMenu();
+ const h=location.hash.slice(1);
+ if(!st||st.done||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,select,textarea'))return;
+ if(!((st.mode==='e'&&h==='exam')||(st.mode==='p'&&h==='q-'+st.mid)))return;
+ let k='1234'.indexOf(e.key);if(k<0)k='abcd'.indexOf(e.key.toLowerCase());
+ let el=null;
+ if(k>=0)el=document.querySelector(`[data-act="pick"][data-k="${k}"]:not(:disabled)`);
+ else if(e.key==='Enter'||e.key==='ArrowRight')el=document.querySelector('#app [data-act="next"],#app [data-act="finish"]');
+ else if(e.key==='ArrowLeft')el=document.querySelector('#app [data-act="prev"]:not(:disabled)');
+ if(el){e.preventDefault();el.click()}
+});
+
+/* ---- Boot ---- */
+SCENE=scene();
+function start(d){if(d&&d.st)st=d.st;paint()}
+window.claude?.hot?.snapshot?.(()=>({st}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
