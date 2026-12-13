@@ -9,13 +9,13 @@
 :root{color-scheme:dark;--bg:#323c2f;--sb:#2c3529;--deep:#262e23;--panel:#4b5a45;--panel2:#56664f;--line:#4a5845;--line2:#6b7b62;--ink:#e2e5cd;--mut:#a3ad91;--dim:#7f8a70;--acc:#c4553f;--acc2:#e07a3c;--accH:#d8664e;--ok:#8fcf6e;--okbg:#3b5233;--no:#ef6f55;--nobg:#56322a;--hi:#c9d3a3}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:110px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,'Segoe UI',Roboto,Arial,sans-serif;overflow-x:clip}
+body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,'Segoe UI',Roboto,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,h4{font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif;font-weight:700;letter-spacing:-.015em;line-height:1.25;margin:0}
 h1{font-size:clamp(26px,3vw,36px)}h2{font-size:clamp(20px,2.1vw,24px)}h3{font-size:14px}
 a{color:var(--hi)}
 .lab{font:600 12px/1.3 system-ui,'Segoe UI',Roboto,Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
 svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square}
-button,input,select{font:inherit;color:inherit}
+button,input,select{font:inherit;color:inherit}input,textarea{-webkit-user-select:text;user-select:text}
 :focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
 
 /* ---- shell ---- */
