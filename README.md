@@ -1,5 +1,7 @@
 # Ôn thi An toàn và bảo mật thông tin
 
+**Mở trang web: https://dangduong302006.github.io/on-thi-atbmtt/**
+
 Trang ôn thi một file (`index.html`, không cần build):
 
 - Lý thuyết 13 phần theo 4 chương: tổng quan, mã hóa khóa bí mật, mã hóa khóa công khai, hàm băm và chữ ký điện tử.
