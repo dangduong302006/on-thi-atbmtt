@@ -1187,7 +1187,7 @@ let st=null,timer=null,lastM=prog.last&&byId(prog.last)?prog.last:'m1';
 /* ---- Ngày học, điểm KN, nhiệm vụ ---- */
 const today=()=>{const d=new Date();return`${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}`};
 function day(){const t=today();if(!prog.day||prog.day.d!==t)prog.day={d:t,r:0,q:0,e:0};return prog.day}
-const QUESTS=[['r','Đọc một phần lý thuyết','Mở bất kỳ phần nào',20],['q','Luyện một phần đạt 80%','Làm hết bộ câu của một phần',30],['e','Thử sức đề tổng hợp','Nộp một đề 40 câu',50]];
+const QUESTS=[['r','Đọc một phần lý thuyết','Mở bất kỳ phần nào',20],['q','Luyện một phần đạt 80%','Làm hết bộ câu của một phần',30],['e','Thử sức đề tổng hợp','Nộp một đề bất kỳ',50]];
 function quest(k){const d=day();if(d[k])return;d[k]=1;prog.xp=(prog.xp||0)+QUESTS.find(x=>x[0]===k)[3];const t=d.d;prog.days=prog.days||[];if(!prog.days.includes(t)){prog.days.push(t);prog.days=prog.days.slice(-60)}save()}
 function streak(){const s=new Set(prog.days||[]);let n=0;const d=new Date();if(!s.has(today()))d.setDate(d.getDate()-1);for(;;){const k=`${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}`;if(!s.has(k))break;n++;d.setDate(d.getDate()-1)}return n}
 const done13=()=>M.filter(m=>prog[m.id]!=null).length;
@@ -1248,10 +1248,11 @@ function chrome(h){
   return a('#'+(open&&cur?cur.id:first.id),CHI[c],`<small class="cn">${CH[c][0]}</small>${CHS[c]}`,open,`<span class="ch">${ic(open?'down':'chev')}</span>`)+mods}).join('');
  sbnav.innerHTML=`<div class="sbs"><div class="lab"><span>Không gian ôn</span><span>01</span></div>${a('#home','home','Lộ trình',h==='home'||h==='')}</div>
  <div class="sbs"><div class="lab"><span>Lý thuyết</span><span>02</span></div>${chs}</div>
- <div class="sbs"><div class="lab"><span>Luyện tập</span><span>03</span></div>${a('#exam','target','Đề tổng hợp',h==='exam',st&&st.mode==='e'&&!st.done?'<span class="rd" title="Đang làm"></span>':'')}${a('#q-'+lastM,'bolt','Luyện phần đang học',/^q-/.test(h))}<div class="lk">${ic('pen')}<span>Bài tập tính · sắp có</span>${ic('lock')}</div></div>
+ <div class="sbs"><div class="lab"><span>Luyện tập</span><span>03</span></div>${a(st&&st.mode==='e'&&!st.done?'#'+exHash():'#exam','target','Đề tổng hợp',h==='exam'||/^de-/.test(h),st&&st.mode==='e'&&!st.done?'<span class="rd" title="Đang làm"></span>':'')}${a('#q-'+lastM,'bolt','Luyện phần đang học',/^q-/.test(h))}<div class="lk">${ic('pen')}<span>Bài tập tính · sắp có</span>${ic('lock')}</div></div>
  <div class="sbs"><div class="lab"><span>Tài liệu</span><span>04</span></div>${a('#nguon','book','Nguồn tham khảo',h==='nguon')}</div>`;
  let c='';
  if(cur)c=`<a href="#${cur.id}">${CH[cur.ch][0]}</a><span>›</span><b>${/^q-/.test(h)?'Luyện · ':''}${cur.t}</b>`;
+ else if(/^de-/.test(h)&&EX[h.slice(3)])c=`<a href="#exam">Đề tổng hợp</a><span>›</span><b>${EX[h.slice(3)].t}</b>`;
  else c=`<b>${{exam:'Đề tổng hợp',nguon:'Nguồn tài liệu'}[h]||'Lộ trình'}</b>`;
  crumbs.innerHTML=`<a href="#home">Ôn thi ATBMTT</a><span>›</span>${c}`;
  tstats.innerHTML=`<span class="k" title="Số ngày học liên tiếp">${ic('flame','color:var(--acc2)')}<b>${streak()}</b><i>ngày liên tiếp</i></span><span title="Điểm kinh nghiệm từ nhiệm vụ">${ic('star','color:var(--hi)')}<b>${prog.xp||0}</b> điểm KN</span><span>${ic('grid','color:var(--ok)')}<b>${done13()}/13</b> phần</span>`;
@@ -1290,7 +1291,7 @@ function home(){
  ${frame('ATBMTT Pocket','<span class="dots">•••</span>',`${SCENE}<div class="hc"><div class="eb n"><i></i>Nhiệm vụ tiếp theo</div><h2>Mỗi điểm 10 bắt đầu từ một câu hỏi.</h2><p>${done?`Đã luyện ${done}/13 phần. Phần tiếp theo: <b>${next.t}</b>.`:`Bắt đầu với phần 1: <b>${M[0].t}</b>.`}</p><a class="btn" href="#${next.id}">${done?'Học tiếp: phần '+ni:'Bắt đầu phần 1'} ${ic('chev')}</a><div class="hfoot">◆ 13 phần · ${total} câu · 3 câu tự luận</div></div><div class="stamp">Môn: An toàn &amp; bảo mật TT<br>Nguồn: slide ĐHKTQD</div>`,'hero')}
  <section class="sec"><div class="shead"><h2>01 // Chọn cách ôn</h2><span>2 chế độ</span></div><div class="modes">
  ${frame('Chế độ 01','Từng phần',`<span class="tg">Đọc rồi luyện</span><h3>${ic('book')}Lý thuyết + trắc nghiệm</h3><p>Mỗi phần có tóm tắt từ slide, ví dụ đã tính sẵn và ${Math.min(...M.map(m=>m.q.length))}–${Math.max(...M.map(m=>m.q.length))} câu. Chọn xong hiện đáp án và giải thích luôn.</p><div class="row"><a class="btn" href="#${next.id}">Vào phần ${ni}</a></div>`,'mode')}
- ${frame('Chế độ 02','Tính giờ',`<span class="tg">Đề tổng hợp</span><h3>${ic('target')}40 câu · 45 phút</h3><p>Lấy ngẫu nhiên khoảng 3 câu mỗi phần. Nộp bài xong có điểm theo từng phần để biết cần ôn lại chỗ nào.</p><div class="row"><a class="btn" href="#exam">Làm đề</a>${prog.exam!=null?`<span class="kbd">Cao nhất ${prog.exam}%</span>`:''}</div>`,'mode')}
+ ${frame('Chế độ 02','Tính giờ',`<span class="tg">Đề tổng hợp</span><h3>${ic('target')}${SETN} đề + đề theo chương</h3><p>${SETN} đề cố định phủ hết kho câu, 4 đề theo chương, đề ngẫu nhiên và đề nhanh 20 câu. Nộp bài xong có điểm theo từng phần.</p><div class="row"><a class="btn" href="#exam">Chọn đề</a>${prog.exam!=null?`<span class="kbd">Cao nhất ${prog.exam}%</span>`:''}</div>`,'mode')}
  </div></section>
  <section class="sec"><div class="shead"><h2>02 // Lộ trình 13 phần</h2><span>${done}/13 đã luyện</span></div>${chs}</section>
  <section class="sec"><div class="shead"><h2>03 // Tự luận lặp lại</h2><span>Đề nào cũng có</span></div><div class="ess">${es.map(([id,n,a,d])=>`<a href="#${id}">${frame('Tự luận',n,`<span class="lab">Đáp án</span><b>${a}</b><small>${d}</small>`)}</a>`).join('')}</div></section>`}
@@ -1319,15 +1320,28 @@ function sources(){
  </article>`}
 
 /* ---- Quiz ---- */
+/* ---- Kho đề ---- */
+const SETN=12;
+const SETS=(()=>{let s=20261214;const r=()=>(s=(s*16807)%2147483647)/2147483647;const sets=Array.from({length:SETN},()=>[]);let off=0;
+ for(const m of M){const idx=m.q.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}idx.forEach((qi,k)=>sets[(k+off)%SETN].push([m.id,qi]));off+=idx.length}
+ return sets})();
+const draw=(mods,n)=>{const per=Math.ceil(n/mods.length);return sh(mods.flatMap(m=>sh(m.q).slice(0,per).map(r=>prep(r,m.id)))).slice(0,n)};
+const EX={};
+SETS.forEach((set,k)=>{EX[String(k+1)]={t:'Đề số '+(k+1),g:'set',n:set.length,min:45,d:`${set.length} câu cố định, phủ đủ 13 phần. 12 đề số gần như không trùng câu nhau, làm hết là đi qua toàn bộ kho câu hỏi.`,pick:()=>sh(set.map(([id,qi])=>prep(byId(id).q[qi],id)))}});
+[1,2,3,4].forEach(c=>{const ms=M.filter(m=>m.ch===c),tot=ms.reduce((x,m)=>x+m.q.length,0),n=Math.min(30,tot);EX['c'+c]={t:CH[c][0]+': '+CH[c][1],g:'ch',n,min:30,d:`${n} câu lấy ngẫu nhiên từ ${ms.length} phần của chương (kho ${tot} câu). Mỗi lần làm là một đề khác.`,pick:()=>draw(ms,n)}});
+EX.r={t:'Đề ngẫu nhiên',g:'x',n:40,min:45,d:'40 câu bốc ngẫu nhiên từ cả 13 phần, khoảng 3 câu mỗi phần. Mỗi lần làm là một đề mới.',pick:()=>draw(M,40)};
+EX.n={t:'Đề nhanh',g:'x',n:20,min:20,d:'20 câu ngẫu nhiên từ cả 13 phần, làm trong 20 phút. Hợp để ôn nhanh trước giờ thi.',pick:()=>draw(M,20)};
+const exBest=k=>(prog.ex||{})[k];
 function startQuiz(mode,mid){
- let list;
+ let list,end=0;
  if(mode==='p'){list=sh(byId(mid).q.map(r=>prep(r,mid)))}
- else{const per=Math.ceil(40/13);list=sh(M.flatMap(m=>sh(m.q).slice(0,per).map(r=>prep(r,m.id)))).slice(0,40)}
- st={mode,mid,list,i:0,ans:list.map(()=>null),end:mode==='e'?Date.now()+45*60000:0,done:false};
+ else{const E=EX[mid]||EX.r;list=E.pick();end=Date.now()+E.min*60000}
+ st={mode,mid,ek:mode==='e'?mid:null,list,i:0,ans:list.map(()=>null),end,done:false};
 }
+const exHash=()=>'de-'+st.ek;
 function quizView(){
  const q=st.list[st.i],n=st.list.length,an=st.ans[st.i],pr=st.mode==='p',show=pr&&an!=null;
- const title=pr?byId(st.mid).t:'Đề tổng hợp 40 câu';
+ const title=pr?byId(st.mid).t:EX[st.ek].t;
  const cnt=st.ans.filter(x=>x!=null).length;
  const opts=q.o.map((o,k)=>{let c='';if(show){if(k===q.a)c='ok';else if(k===an)c='no'}else if(an===k)c='sel';return`<button class="opt ${c}" data-act="pick" data-k="${k}" ${show?'disabled':''}><span class="l">${LET[k]}</span><span>${o}</span></button>`}).join('');
  const exp=show?`<div class="exp ${an===q.a?'g':'r'}"><b>${an===q.a?'Đúng rồi':'Chưa đúng · đáp án '+LET[q.a]}</b>${q.e}</div>`:'';
@@ -1335,7 +1349,7 @@ function quizView(){
  const nav=pr?(show?`<button class="btn" data-act="${last?'finish':'next'}">${last?'Xem kết quả':'Câu tiếp →'}</button>`:'<span class="kbd">Chọn một đáp án</span>')
   :`<button class="btn ghost" data-act="prev" ${st.i===0?'disabled':''}>← Câu trước</button>${last?'':'<button class="btn ghost" data-act="next">Câu sau →</button>'}<button class="btn" data-act="submit">Nộp bài (${cnt}/${n})</button>`;
  const mod=byId(q.m),right=pr?`Đúng ${st.list.filter((x,k)=>st.ans[k]===x.a).length}/${cnt}`:'<span id="clock"></span>';
- return`<div class="qwrap"><div class="eb"><i></i>${pr?'Luyện tập · '+CH[byId(st.mid).ch][0]:'Bài thi · 45 phút'}<span class="ln"></span></div>
+ return`<div class="qwrap"><div class="eb"><i></i>${pr?'Luyện tập · '+CH[byId(st.mid).ch][0]:'Bài thi · '+st.list.length+' câu · '+EX[st.ek].min+' phút'}<span class="ln"></span></div>
  <h1 style="font-size:clamp(24px,2.6vw,30px);margin-bottom:22px">${title}</h1>
  ${frame(`Câu ${two(st.i+1)}/${two(n)}${pr?'':' · '+mod.t}`,right,`<div class="qscr"><div style="margin-bottom:18px">${seg((pr?st.i+(show?1:0):cnt)/n*100)}</div><h2>${q.q}</h2><div class="opts">${opts}</div>${exp}</div>`)}
  <div class="row" style="margin-top:22px;justify-content:space-between">${nav}</div>
@@ -1343,17 +1357,28 @@ function quizView(){
  </div>`}
 function result(){
  const n=st.list.length,ok=st.list.filter((q,k)=>st.ans[k]===q.a).length,pc=Math.round(ok/n*100);
- if(!st.saved){st.saved=1;if(st.mode==='p'){prog[st.mid]=Math.max(prog[st.mid]||0,pc);if(pc>=80&&!st.retry)quest('q')}else{prog.exam=Math.max(prog.exam||0,pc);quest('e')}save()}
+ if(!st.saved){st.saved=1;if(!st.retry){if(st.mode==='p'){prog[st.mid]=Math.max(prog[st.mid]||0,pc);if(pc>=80)quest('q')}else{prog.ex=prog.ex||{};prog.ex[st.ek]=Math.max(prog.ex[st.ek]||0,pc);prog.exam=Math.max(prog.exam||0,pc);quest('e')}}save()}
  const brk=st.mode==='e'?`<section class="sec"><div class="shead"><h2>Theo từng phần</h2><span>Dưới 60% nên đọc lại</span></div><div class="brk">${M.map(m=>{const qs=st.list.map((q,k)=>[q,k]).filter(([q])=>q.m===m.id);if(!qs.length)return'';const o=qs.filter(([q,k])=>st.ans[k]===q.a).length;const p=Math.round(o/qs.length*100);return`<div><span><a href="#${m.id}">${m.t}</a> · ${o}/${qs.length}</span><span style="text-align:right;color:${p<60?'var(--no)':'var(--ok)'}">${p}%</span>${seg(p)}</div>`}).join('')}</div></section>`:'';
  const wrong=st.list.filter((q,k)=>st.ans[k]!==q.a);
  const rev=st.list.map((q,k)=>{const a=st.ans[k],r=a===q.a;return`<div class="rev"><span class="tag ${r?'':'x'}">Câu ${k+1} · ${r?'Đúng':a==null?'Bỏ trống':'Sai'}</span><p><b>${q.q}</b></p>${!r&&a!=null?`<p class="y">Bạn chọn: ${q.o[a]}</p>`:''}<p class="r">Đáp án: ${q.o[q.a]}</p><p class="e">${q.e}</p></div>`}).join('');
  const msg=pc>=80?'Rất tốt, phần này đã chắc.':pc>=60?'Ổn, đọc lại các câu sai bên dưới.':'Nên đọc lại lý thuyết rồi luyện lần nữa.';
- return`<div class="qwrap"><div class="eb"><i></i>Kết quả<span class="ln"></span></div><h1 style="margin-bottom:22px">${st.mode==='p'?byId(st.mid).t:'Kết quả đề tổng hợp'}</h1>
- ${frame('Điểm',pc+'%',`<div class="qscr"><div class="score">${ok}/${n}</div><p style="margin:10px 0 18px">${msg}</p>${seg(pc)}<div class="row" style="margin-top:22px">${wrong.length?'<button class="btn" data-act="retry-wrong">Làm lại '+wrong.length+' câu sai</button>':''}<button class="btn ghost" data-act="again">Làm lại từ đầu</button>${st.mode==='p'?`<a class="btn ghost" href="#${st.mid}">Đọc lại lý thuyết</a>`:''}</div></div>`)}
+ return`<div class="qwrap"><div class="eb"><i></i>Kết quả<span class="ln"></span></div><h1 style="margin-bottom:22px">${st.mode==='p'?byId(st.mid).t:'Kết quả · '+EX[st.ek].t}</h1>
+ ${frame('Điểm',pc+'%',`<div class="qscr"><div class="score">${ok}/${n}</div><p style="margin:10px 0 18px">${msg}</p>${seg(pc)}<div class="row" style="margin-top:22px">${wrong.length?'<button class="btn" data-act="retry-wrong">Làm lại '+wrong.length+' câu sai</button>':''}<button class="btn ghost" data-act="again">Làm lại từ đầu</button>${st.mode==='p'?`<a class="btn ghost" href="#${st.mid}">Đọc lại lý thuyết</a>`:(EX[st.ek].g==='set'&&EX[String(+st.ek+1)]?`<a class="btn ghost" href="#de-${+st.ek+1}">Đề số ${+st.ek+1} →</a>`:'<a class="btn ghost" href="#exam">Chọn đề khác</a>')}</div></div>`)}
  ${brk}<section class="sec"><div class="shead"><h2>Xem lại từng câu</h2><span>${wrong.length} câu sai hoặc bỏ trống</span></div>${rev}</section></div>`}
-function examIntro(){
- return`<div class="qwrap"><div class="eb"><i></i>Bài thi<span class="ln"></span></div><h1>Đề tổng hợp</h1><p class="sub" style="margin-bottom:26px">40 câu lấy ngẫu nhiên từ cả 13 phần (khoảng 3 câu mỗi phần), làm trong 45 phút. Trong lúc làm không hiện đáp án. Nộp bài xong sẽ có điểm theo từng phần, để biết cần ôn lại phần nào.</p>
- ${frame('Đề tổng hợp','<span class="dots">•••</span>',`<div class="qscr"><div class="modes" style="margin:0 0 24px;grid-template-columns:repeat(3,1fr);gap:12px">${[['40','câu'],['45′','thời gian'],[prog.exam!=null?prog.exam+'%':'–','cao nhất']].map(([b,s])=>`<div><div class="score" style="font-size:clamp(34px,5vw,48px)">${b}</div><span class="lab">${s}</span></div>`).join('')}</div><div class="row"><button class="btn" data-act="exam-start">Bắt đầu làm bài</button><a class="btn ghost" href="#home">Luyện từng phần trước</a></div></div>`)}
+function exCard(k){const E=EX[k],b=exBest(k),busy=st&&st.mode==='e'&&!st.done&&st.ek===k;
+ return`<div class="mc"><div class="fbar"><span>${E.g==='set'?'Đề '+two(k):E.g==='ch'?'Chương '+k.slice(1):E.t} · ${E.n} câu · ${E.min}′</span>${busy?'<b style="color:var(--acc2)">Đang làm</b>':b!=null?`<b>${b}%</b>`:'<span style="color:var(--mut)">Chưa làm</span>'}</div><div class="screen"><h4><a href="#de-${k}">${E.g==='ch'?CH[k.slice(1)][1]:E.t}</a></h4>${seg(b)}<div class="ft"><span>${b!=null?'Cao nhất '+b+'%':E.g==='set'?'Câu cố định':'Ngẫu nhiên'}</span><a class="go" href="#de-${k}">${busy?'Tiếp tục':'Làm đề'}</a></div></div></div>`}
+function examList(){
+ const sets=Object.keys(EX).filter(k=>EX[k].g==='set'),doneN=sets.filter(k=>exBest(k)!=null).length;
+ const busy=st&&st.mode==='e'&&!st.done?`<div class="tip" style="margin-bottom:26px"><span class="lab">Đang làm dở</span>${EX[st.ek].t}: đã trả lời ${st.ans.filter(x=>x!=null).length}/${st.list.length} câu. <a href="#${exHash()}">Làm tiếp →</a></div>`:'';
+ return`<div><div class="eb"><i></i>Bài thi<span class="ln"></span></div><h1>Đề tổng hợp</h1><p class="sub" style="margin-bottom:26px">Trong lúc làm không hiện đáp án. Nộp bài xong có điểm theo từng phần để biết cần ôn lại phần nào. Điểm cao nhất của mỗi đề được lưu lại.</p>${busy}
+ <section><div class="shead"><h2>01 // ${SETN} đề cố định</h2><span>${doneN}/${SETN} đề đã làm</span></div><div class="mods" style="margin-top:18px">${sets.map(exCard).join('')}</div></section>
+ <section class="sec"><div class="shead"><h2>02 // Đề theo chương</h2><span>30 câu · 30 phút</span></div><div class="mods" style="margin-top:18px">${['c1','c2','c3','c4'].map(exCard).join('')}</div></section>
+ <section class="sec"><div class="shead"><h2>03 // Đề ngẫu nhiên</h2><span>Mỗi lần một đề mới</span></div><div class="mods" style="margin-top:18px">${['r','n'].map(exCard).join('')}</div></section></div>`}
+function examIntro(k){
+ const E=EX[k],b=exBest(k),other=st&&st.mode==='e'&&!st.done&&st.ek!==k;
+ return`<div class="qwrap"><div class="eb"><i></i><a href="#exam" style="color:inherit;text-decoration:none">Đề tổng hợp</a><span class="ln"></span></div><h1>${E.t}</h1><p class="sub" style="margin-bottom:26px">${E.d} Trong lúc làm không hiện đáp án.</p>
+ ${other?`<div class="tip" style="margin-bottom:22px"><span class="lab">Lưu ý</span>Bạn đang làm dở ${EX[st.ek].t}. Bắt đầu đề này sẽ bỏ bài đó. <a href="#${exHash()}">Quay lại làm tiếp</a></div>`:''}
+ ${frame(E.t,'<span class="dots">•••</span>',`<div class="qscr"><div class="modes" style="margin:0 0 24px;grid-template-columns:repeat(3,1fr);gap:12px">${[[E.n,'câu'],[E.min+'′','thời gian'],[b!=null?b+'%':'–','cao nhất']].map(([v,l])=>`<div><div class="score" style="font-size:clamp(34px,5vw,48px)">${v}</div><span class="lab">${l}</span></div>`).join('')}</div><div class="row"><button class="btn" data-act="exam-start" data-k="${k}">Bắt đầu làm bài</button><a class="btn ghost" href="#exam">Chọn đề khác</a></div></div>`)}
  </div>`}
 
 /* ============ ROUTER ============ */
@@ -1363,7 +1388,8 @@ function paint(){
  let html,r='';
  if(/^m\d+$/.test(h)&&byId(h)){const m=byId(h);lastM=h;if(prog.last!==h){prog.last=h;save()}quest('r');html=theory(m);r=railTheory(m)}
  else if(/^q-m\d+$/.test(h)&&byId(h.slice(2))){const id=h.slice(2);lastM=id;if(!st||st.mode!=='p'||st.mid!==id)startQuiz('p',id);html=st.done?result():quizView();r=st.done?railHome():railQuiz()}
- else if(h==='exam'){const on=st&&st.mode==='e';html=on?(st.done?result():quizView()):examIntro();r=on&&!st.done?railQuiz():railHome()}
+ else if(h==='exam'){html=examList();r=railHome()}
+ else if(/^de-/.test(h)&&EX[h.slice(3)]){const k=h.slice(3),on=st&&st.mode==='e'&&st.ek===k;html=on?(st.done?result():quizView()):examIntro(k);r=on&&!st.done?railQuiz():railHome()}
  else if(h==='nguon'){html=sources();r=railHome()}
  else{html=home();r=railHome()}
  app.innerHTML=html;rail.innerHTML=r;chrome(h);
@@ -1372,10 +1398,10 @@ function paint(){
  const toc=$('toc'),rt=$('rtoc');
  if(toc){if(hs.length>1)toc.innerHTML=tb;else toc.remove()}
  if(rt){if(hs.length)rt.innerHTML=hs.map((x,k)=>`<button data-act="toc" data-k="${k}"><span class="lab" style="color:var(--dim)">${two(k+1)}</span>${x.textContent}</button>`).join('');else rt.closest('.rs').remove()}
- clearInterval(timer);if(st&&st.mode==='e'&&!st.done&&h==='exam'){tick();timer=setInterval(tick,1000)}
+ clearInterval(timer);if(st&&st.mode==='e'&&!st.done&&h===exHash()){tick();timer=setInterval(tick,1000)}
  closeMenu();
 }
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(st&&st.done&&((st.mode==='p'&&h!=='q-'+st.mid)||(st.mode==='e'&&h!=='exam')))st=null;paint();window.scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(st&&st.done&&((st.mode==='p'&&h!=='q-'+st.mid)||(st.mode==='e'&&h!==exHash())))st=null;paint();window.scrollTo(0,0)});
 
 /* ---- Menu trên điện thoại ---- */
 const sb=$('sb'),scrim=$('scrim'),menu=$('menu');
@@ -1406,21 +1432,21 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act;
  if(['pow','inv','gcd','phi'].includes(act))return calc(act);
  if(act==='toc'){const t=document.querySelectorAll('#body h2')[+b.dataset.k];if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
- if(act==='exam-start'){startQuiz('e');return paint()}
+ if(act==='exam-start'){startQuiz('e',b.dataset.k);return paint()}
  if(!st)return;
  if(act==='pick'){const k=+b.dataset.k;if(st.mode==='p'&&st.ans[st.i]!=null)return;st.ans[st.i]=k;paint();return}
  if(act==='next'&&st.i<st.list.length-1){st.i++;paint();window.scrollTo(0,0)}
  else if(act==='prev'&&st.i>0){st.i--;paint()}
  else if(act==='go'){st.i=+b.dataset.k;paint()}
  else if(act==='finish'||act==='submit'){if(act==='submit'&&st.ans.some(x=>x==null)&&!b.dataset.sure){b.dataset.sure='1';b.textContent='Còn câu bỏ trống, bấm lần nữa để nộp';return}st.done=true;paint();window.scrollTo(0,0)}
- else if(act==='again'){if(st.mode==='p')startQuiz('p',st.mid);else startQuiz('e');paint();window.scrollTo(0,0)}
+ else if(act==='again'){startQuiz(st.mode,st.mid);paint();window.scrollTo(0,0)}
  else if(act==='retry-wrong'){const w=st.list.filter((x,k)=>st.ans[k]!==x.a).map(x=>{const o=x.o.slice(),r=o[x.a];const keep=o.some(y=>keepRe.test(y));const oo=keep?o:sh(o);return{...x,o:oo,a:oo.indexOf(r)}});st={...st,list:sh(w),i:0,ans:w.map(()=>null),done:false,saved:0,retry:1,end:st.mode==='e'?Date.now()+Math.max(5,w.length)*67500:0};paint();window.scrollTo(0,0)}
 });
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape')closeMenu();
  const h=location.hash.slice(1);
  if(!st||st.done||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,select,textarea'))return;
- if(!((st.mode==='e'&&h==='exam')||(st.mode==='p'&&h==='q-'+st.mid)))return;
+ if(!((st.mode==='e'&&h===exHash())||(st.mode==='p'&&h==='q-'+st.mid)))return;
  let k='1234'.indexOf(e.key);if(k<0)k='abcd'.indexOf(e.key.toLowerCase());
  let el=null;
  if(k>=0)el=document.querySelector(`[data-act="pick"][data-k="${k}"]:not(:disabled)`);
@@ -1431,7 +1457,7 @@ document.addEventListener('keydown',e=>{
 
 /* ---- Boot ---- */
 SCENE=scene();
-function start(d){if(d&&d.st)st=d.st;paint()}
+function start(d){if(d&&d.st&&(d.st.mode!=='e'||EX[d.st.ek]))st=d.st;paint()}
 window.claude?.hot?.snapshot?.(()=>({st}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
