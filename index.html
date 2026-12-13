@@ -191,6 +191,7 @@ th{background:#3d4838;font:600 11px system-ui,'Segoe UI',Roboto,Arial,sans-serif
 .tag{display:inline-block;font:600 11px system-ui,'Segoe UI',Roboto,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;background:var(--okbg);color:var(--ok)}
 .tag.x{background:var(--nobg);color:#f08a6c}
 
+.bfs{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));margin-top:6px}.bf{display:grid;gap:6px;align-content:start}.bf span{font-size:14px;color:var(--mut)}.bf input{font:inherit;font-size:17px;padding:10px 12px;min-height:46px;border:2px solid var(--line2);background:var(--deep);width:100%}.bf input:focus{outline:none;border-color:var(--acc2)}.bf.ok input{border-color:var(--ok);background:var(--okbg)}.bf.no input{border-color:var(--no);background:var(--nobg)}.bf em{font-style:normal;color:var(--ok);font-size:14px}.bsol{max-width:none}.bsol p{max-width:none}
 /* ---- responsive ---- */
 @media(max-width:1260px){.cols{grid-template-columns:minmax(0,1fr)}main{border-right:0}.rail{position:static;max-height:none;border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 34px;padding:28px clamp(16px,3vw,44px)}.rs{border-bottom:0}.tocm{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}.tocm button{font-size:14.5px;padding:6px 12px;min-height:38px;background:#3a4535;border:2px solid var(--line2);cursor:pointer}.rail .tocbox{display:none}}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.sb{position:fixed;left:0;top:0;bottom:0;width:min(290px,86vw);z-index:40;transform:translateX(-102%);transition:transform .2s}.sb.open{transform:none}.scrim.open{display:block;position:fixed;inset:0;background:#0009;z-index:30}.menu{display:grid}.tb{min-height:64px}.rail{top:64px}.tstats span:not(.k){display:none}.sys{display:none}html{scroll-padding-top:80px}}
@@ -1248,12 +1249,13 @@ function chrome(h){
   return a('#'+(open&&cur?cur.id:first.id),CHI[c],`<small class="cn">${CH[c][0]}</small>${CHS[c]}`,open,`<span class="ch">${ic(open?'down':'chev')}</span>`)+mods}).join('');
  sbnav.innerHTML=`<div class="sbs"><div class="lab"><span>Không gian ôn</span><span>01</span></div>${a('#home','home','Lộ trình',h==='home'||h==='')}</div>
  <div class="sbs"><div class="lab"><span>Lý thuyết</span><span>02</span></div>${chs}</div>
- <div class="sbs"><div class="lab"><span>Luyện tập</span><span>03</span></div>${a(st&&st.mode==='e'&&!st.done?'#'+exHash():'#exam','target','Đề tổng hợp',h==='exam'||/^de-/.test(h),st&&st.mode==='e'&&!st.done?'<span class="rd" title="Đang làm"></span>':'')}${a('#q-'+lastM,'bolt','Luyện phần đang học',/^q-/.test(h))}<div class="lk">${ic('pen')}<span>Bài tập tính · sắp có</span>${ic('lock')}</div></div>
+ <div class="sbs"><div class="lab"><span>Luyện tập</span><span>03</span></div>${a(st&&st.mode==='e'&&!st.done?'#'+exHash():'#exam','target','Đề tổng hợp',h==='exam'||/^de-/.test(h),st&&st.mode==='e'&&!st.done?'<span class="rd" title="Đang làm"></span>':'')}${a('#q-'+lastM,'bolt','Luyện phần đang học',/^q-/.test(h))}${a('#bt','pen','Bài tập tính',h==='bt'||/^bt-/.test(h))}</div>
  <div class="sbs"><div class="lab"><span>Tài liệu</span><span>04</span></div>${a('#nguon','book','Nguồn tham khảo',h==='nguon')}</div>`;
  let c='';
  if(cur)c=`<a href="#${cur.id}">${CH[cur.ch][0]}</a><span>›</span><b>${/^q-/.test(h)?'Luyện · ':''}${cur.t}</b>`;
  else if(/^de-/.test(h)&&EX[h.slice(3)])c=`<a href="#exam">Đề tổng hợp</a><span>›</span><b>${EX[h.slice(3)].t}</b>`;
- else c=`<b>${{exam:'Đề tổng hợp',nguon:'Nguồn tài liệu'}[h]||'Lộ trình'}</b>`;
+ else if(/^bt-/.test(h)&&btById(h.slice(3)))c=`<a href="#bt">Bài tập tính</a><span>›</span><b>${btById(h.slice(3)).t}</b>`;
+ else c=`<b>${{exam:'Đề tổng hợp',nguon:'Nguồn tài liệu',bt:'Bài tập tính'}[h]||'Lộ trình'}</b>`;
  crumbs.innerHTML=`<a href="#home">Ôn thi ATBMTT</a><span>›</span>${c}`;
  tstats.innerHTML=`<span class="k" title="Số ngày học liên tiếp">${ic('flame','color:var(--acc2)')}<b>${streak()}</b><i>ngày liên tiếp</i></span><span title="Điểm kinh nghiệm từ nhiệm vụ">${ic('star','color:var(--hi)')}<b>${prog.xp||0}</b> điểm KN</span><span>${ic('grid','color:var(--ok)')}<b>${done13()}/13</b> phần</span>`;
 }
@@ -1289,9 +1291,10 @@ function home(){
  const es=[['m7','TinyDES','1100 0001 → 1001 0010','P = 01011100, K = 10011010: sau vòng 1 và sau vòng 3'],['m13','DSS','k⁻¹ = 99 · chữ ký (94, 97)','q = 101, p = 7879, x = 1234, k = 50'],['m6','TinyRC4','5, 1, 6 → EBA','K = (2, 1, 3), P = "bag". Slide ghi EBB là sai']];
  return`<div class="hhead"><div><div class="eb"><i></i>Trung tâm ôn tập<span class="ln"></span></div><h1>Chào mừng đến buổi ôn thi.</h1><p class="sub">Đọc lý thuyết từng phần, luyện trắc nghiệm ngay sau đó, rồi làm đề tổng hợp 40 câu.</p></div><div class="sys">[ Sẵn_sàng ]<br>${total} câu · 13 phần</div></div>
  ${frame('ATBMTT Pocket','<span class="dots">•••</span>',`${SCENE}<div class="hc"><div class="eb n"><i></i>Nhiệm vụ tiếp theo</div><h2>Mỗi điểm 10 bắt đầu từ một câu hỏi.</h2><p>${done?`Đã luyện ${done}/13 phần. Phần tiếp theo: <b>${next.t}</b>.`:`Bắt đầu với phần 1: <b>${M[0].t}</b>.`}</p><a class="btn" href="#${next.id}">${done?'Học tiếp: phần '+ni:'Bắt đầu phần 1'} ${ic('chev')}</a><div class="hfoot">◆ 13 phần · ${total} câu · 3 câu tự luận</div></div><div class="stamp">Môn: An toàn &amp; bảo mật TT<br>Nguồn: slide ĐHKTQD</div>`,'hero')}
- <section class="sec"><div class="shead"><h2>01 // Chọn cách ôn</h2><span>2 chế độ</span></div><div class="modes">
+ <section class="sec"><div class="shead"><h2>01 // Chọn cách ôn</h2><span>3 chế độ</span></div><div class="modes">
  ${frame('Chế độ 01','Từng phần',`<span class="tg">Đọc rồi luyện</span><h3>${ic('book')}Lý thuyết + trắc nghiệm</h3><p>Mỗi phần có tóm tắt từ slide, ví dụ đã tính sẵn và ${Math.min(...M.map(m=>m.q.length))}–${Math.max(...M.map(m=>m.q.length))} câu. Chọn xong hiện đáp án và giải thích luôn.</p><div class="row"><a class="btn" href="#${next.id}">Vào phần ${ni}</a></div>`,'mode')}
  ${frame('Chế độ 02','Tính giờ',`<span class="tg">Đề tổng hợp</span><h3>${ic('target')}${SETN} đề + đề theo chương</h3><p>${SETN} đề cố định phủ hết kho câu, 4 đề theo chương, đề ngẫu nhiên và đề nhanh 20 câu. Nộp bài xong có điểm theo từng phần.</p><div class="row"><a class="btn" href="#exam">Chọn đề</a>${prog.exam!=null?`<span class="kbd">Cao nhất ${prog.exam}%</span>`:''}</div>`,'mode')}
+ ${frame('Chế độ 03','Tự luận',`<span class="tg">Bài tập tính</span><h3>${ic('pen')}${BT.length} dạng bài tính</h3><p>TinyDES, TinyRC4, DSS, RSA, nghịch đảo modulo… Mỗi lần sinh số mới, tự gõ đáp án, có lời giải từng bước như bài tự luận.</p><div class="row"><a class="btn" href="#bt">Làm bài tính</a></div>`,'mode')}
  </div></section>
  <section class="sec"><div class="shead"><h2>02 // Lộ trình 13 phần</h2><span>${done}/13 đã luyện</span></div>${chs}</section>
  <section class="sec"><div class="shead"><h2>03 // Tự luận lặp lại</h2><span>Đề nào cũng có</span></div><div class="ess">${es.map(([id,n,a,d])=>`<a href="#${id}">${frame('Tự luận',n,`<span class="lab">Đáp án</span><b>${a}</b><small>${d}</small>`)}</a>`).join('')}</div></section>`}
@@ -1381,6 +1384,172 @@ function examIntro(k){
  ${frame(E.t,'<span class="dots">•••</span>',`<div class="qscr"><div class="modes" style="margin:0 0 24px;grid-template-columns:repeat(3,1fr);gap:12px">${[[E.n,'câu'],[E.min+'′','thời gian'],[b!=null?b+'%':'–','cao nhất']].map(([v,l])=>`<div><div class="score" style="font-size:clamp(34px,5vw,48px)">${v}</div><span class="lab">${l}</span></div>`).join('')}</div><div class="row"><button class="btn" data-act="exam-start" data-k="${k}">Bắt đầu làm bài</button><a class="btn ghost" href="#exam">Chọn đề khác</a></div></div>`)}
  </div>`}
 
+/* ============ BÀI TẬP TÍNH ============ */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pickA=a=>a[Math.floor(Math.random()*a.length)];
+const isPrime=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a};
+const mod=(a,n)=>((a%n)+n)%n;
+const mpowN=(a,k,n)=>{let r=1;a=mod(a,n);while(k>0){if(k&1)r=r*a%n;a=a*a%n;k=Math.floor(k/2)}return r};
+const invN=(a,n)=>{let[r0,r1,t0,t1]=[n,mod(a,n),0,1];while(r1){const q=Math.floor(r0/r1);[r0,r1]=[r1,r0-q*r1];[t0,t1]=[t1,t0-q*t1]}return r0===1?mod(t0,n):null};
+const LT='ABCDEFGH',b3=v=>v.toString(2).padStart(3,'0');
+const tbl=(h,rows)=>`<div class="scroll"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const PR=[];for(let i=3;i<400;i++)if(isPrime(i))PR.push(i);
+const WORDS=['baomat','matma','thongtin','anninh','tancong','chuky','hambam','giaima','banro','khoabimat','tuonglua','secret','attack','cipher','network','defend','planet','monday','summer','exam'];
+const VKEYS=['key','bad','mat','khoa','lmt','dog','abc','sun','atb'];
+
+/* Bảng nghịch đảo theo cách trong lý thuyết */
+function invSteps(a,n){
+ let r0=n,r1=mod(a,n),t0=0,t1=1;const rows=[];let k=0;
+ while(true){const q=Math.floor(r0/r1),r2=r0%r1;rows.push([k,r0,r1,r2,q,t0,t1]);if(r2===0)break;const nt=mod(t0-q*t1,n);[r0,r1,t0,t1]=[r1,r2,t1,nt];k++}
+ const last=rows[rows.length-1],ok=last[2]===1,v=ok?last[6]:null;
+ if(ok)rows[rows.length-1][6]=`<b>${v}</b>`;
+ return{v,html:`<p>Tìm ${a}<sup>−1</sup> mod ${n} bằng bảng (r0, r1, r2, q, t0, t1):</p>${tbl(['Dòng','r0','r1','r2','q','t0','t1'],rows)}<p>${ok?`Dừng khi r2 = 0, lúc đó r1 = 1 nên ${a}<sup>−1</sup> mod ${n} = <b>${v}</b>. Kiểm tra: ${a}·${v} mod ${n} = ${mod(a*v,n)}.`:`r1 ≠ 1 nên không có nghịch đảo.`}</p>`}}
+/* Bảng bình phương và nhân */
+function powSteps(a,k,n){
+ const bits=k.toString(2);let f=1;const rows=[];
+ [...bits].forEach((b,i)=>{const sq=f*f%n;f=sq;let cell=`f = ${sq}`;if(b==='1'){f=f*mod(a,n)%n;cell=`f² = ${sq}, ·${a} → ${f}`}rows.push([bits.length-1-i,b,cell])});
+ return{v:f,html:`<p>${a}<sup>${k}</sup> mod ${n}: k = ${k} = ${bits}<sub>2</sub>. Bắt đầu f = 1, mỗi bit f = f² mod ${n}, bit 1 thì nhân thêm ${a}.</p>${tbl(['i','bit','f'],rows)}<p>Kết quả: ${a}<sup>${k}</sup> mod ${n} = <b>${f}</b>.</p>`}}
+
+/* ---- TinyDES / TinyRC4 / TinyA5/1 ---- */
+const SBX=[[14,4,13,1,2,15,11,8,3,10,6,12,5,9,0,7],[0,15,7,4,14,2,13,1,10,6,12,11,9,5,3,8],[4,1,14,8,13,6,2,11,15,12,9,7,3,10,5,0],[15,12,8,2,4,9,1,7,5,11,3,14,10,0,6,13]];
+const bitsOf=s=>[...s].map(Number),str=a=>a.join(''),xorA=(a,b)=>a.map((x,i)=>x^b[i]),rolA=(a,n)=>a.slice(n).concat(a.slice(0,n));
+function tinyDES(P,K){
+ let L=bitsOf(P.slice(0,4)),R=bitsOf(P.slice(4)),KL=bitsOf(K.slice(0,4)),KR=bitsOf(K.slice(4));const rounds=[];
+ [1,2,1].forEach((s,i)=>{KL=rolA(KL,s);KR=rolA(KR,s);const k=KL.concat(KR),Ki=[k[5],k[1],k[3],k[2],k[7],k[0]];
+  const E=[R[2],R[3],R[1],R[2],R[1],R[0]],X=xorA(E,Ki),row=X[0]*2+X[5],col=parseInt(str(X.slice(1,5)),2),sv=SBX[row][col],S=bitsOf(sv.toString(2).padStart(4,'0')),F=[S[2],S[0],S[3],S[1]];
+  const nL=R,nR=xorA(L,F);rounds.push({i:i+1,s,KL:str(KL),KR:str(KR),Ki:str(Ki),R:str(R),E:str(E),X:str(X),row,col,S:str(S),F:str(F),L:str(nL),Rr:str(nR)});L=nL;R=nR});
+ return rounds}
+function tinyRC4(K,n){
+ const S=[0,1,2,3,4,5,6,7],T=S.map(i=>K[i%K.length]);let j=0;const ksa=[];
+ for(let i=0;i<8;i++){j=(j+S[i]+T[i])%8;[S[i],S[j]]=[S[j],S[i]];ksa.push([i,j,S.join(' ')])}
+ let i=0;j=0;const pr=[],ks=[];
+ for(let c=0;c<n;c++){i=(i+1)%8;j=(j+S[i])%8;[S[i],S[j]]=[S[j],S[i]];const t=(S[i]+S[j])%8;ks.push(S[t]);pr.push([i,j,S.join(' '),t,S[t]])}
+ return{T,ksa,pr,ks}}
+function tinyA51(K){
+ let X=bitsOf(K.slice(0,6)),Y=bitsOf(K.slice(6,14)),Z=bitsOf(K.slice(14));const rot=(r,t)=>[t.reduce((a,k)=>a^r[k],0)].concat(r.slice(0,-1));const rows=[],ks=[];
+ for(let s=0;s<3;s++){const m=(X[1]+Y[3]+Z[3])>=2?1:0,q=[];if(X[1]===m){X=rot(X,[2,4,5]);q.push('X')}if(Y[3]===m){Y=rot(Y,[6,7]);q.push('Y')}if(Z[3]===m){Z=rot(Z,[2,7,8]);q.push('Z')}
+  const b=X[5]^Y[7]^Z[8];ks.push(b);rows.push([s,m,q.join(', '),str(X),str(Y),str(Z),b])}
+ return{rows,ks}}
+const rbits=n=>Array.from({length:n},()=>ri(0,1)).join('');
+
+const BT=[
+{id:'caesar',ch:2,t:'Mã Caesar',d:'Dịch 3 chữ: mã hóa hoặc giải mã một từ.',
+ gen:()=>({w:pickA(WORDS),enc:Math.random()<.6}),
+ q:p=>p.enc?`Dùng mã Caesar C = (P + 3) mod 26, mã hóa bản rõ <b>${p.w}</b>.`:`Bản mã Caesar (dịch 3) là <b>${[...p.w].map(c=>String.fromCharCode((c.charCodeAt(0)-97+3)%26+65)).join('')}</b>. Tìm bản rõ.`,
+ f:[{k:'a',l:'Đáp án',t:'text',ph:'chữ cái'}],
+ solve:p=>{const C=[...p.w].map(c=>String.fromCharCode((c.charCodeAt(0)-97+3)%26+65)).join('');const rows=[...p.w].map((c,i)=>[c,c.charCodeAt(0)-97,(c.charCodeAt(0)-97+3)%26,C[i]]);
+  return{a:{a:p.enc?C:p.w},s:`<p>Đánh số a = 0, …, z = 25. ${p.enc?'Mỗi chữ cộng 3 rồi lấy mod 26':'Mỗi chữ trừ 3 rồi lấy mod 26 (đọc bảng từ phải sang trái)'}.</p>${tbl(['Bản rõ','P','P + 3 mod 26','Bản mã'],rows)}<p>Kết quả: <b>${p.enc?C:p.w}</b>.</p>`}}},
+{id:'vigenere',ch:2,t:'Mã Vigenère',d:'Mã hóa bản rõ với một từ khóa ngắn.',
+ gen:()=>({w:pickA(WORDS),k:pickA(VKEYS)}),
+ q:p=>`Mã hóa bản rõ <b>${p.w}</b> bằng Vigenère với khóa <b>${p.k}</b> (c<sub>i</sub> = p<sub>i</sub> + k<sub>i</sub> mod 26, khóa lặp lại).`,
+ f:[{k:'a',l:'Bản mã',t:'text',ph:'chữ cái'}],
+ solve:p=>{const rows=[...p.w].map((c,i)=>{const kc=p.k[i%p.k.length],pv=c.charCodeAt(0)-97,kv=kc.charCodeAt(0)-97,cv=(pv+kv)%26;return[c,pv,kc,kv,cv,String.fromCharCode(cv+65)]});const C=rows.map(r=>r[5]).join('');
+  return{a:{a:C},s:`<p>Viết khóa lặp lại dưới bản rõ, cộng từng cặp theo mod 26.</p>${tbl(['P','p','K','k','p + k mod 26','C'],rows)}<p>Bản mã: <b>${C}</b>.</p>`}}},
+{id:'rail',ch:2,t:'Mã Rail Fence',d:'Viết răng cưa trên K dòng rồi đọc theo từng dòng.',
+ gen:()=>({w:pickA(WORDS.filter(x=>x.length>=6)),k:pickA([2,2,3])}),
+ q:p=>`Mã hóa bản rõ <b>${p.w}</b> bằng Rail Fence với K = ${p.k} dòng.`,
+ f:[{k:'a',l:'Bản mã',t:'text',ph:'chữ cái'}],
+ solve:p=>{const rows=Array.from({length:p.k},()=>Array(p.w.length).fill(''));let r=0,d=1;[...p.w].forEach((c,i)=>{rows[r][i]=c;if(p.k>1){if(r===0)d=1;else if(r===p.k-1)d=-1;r+=d}});const C=rows.map(x=>x.join('')).join('').toUpperCase();
+  return{a:{a:C},s:`<p>Viết bản rõ theo đường răng cưa trên ${p.k} dòng:</p>${tbl(['Dòng',...[...p.w].map((_,i)=>i+1)],rows.map((x,i)=>[i+1,...x]))}<p>Đọc lần lượt từng dòng: ${rows.map(x=>x.join('').toUpperCase()).join(' + ')} = <b>${C}</b>.</p>`}}},
+{id:'a51',ch:2,t:'TinyA5/1',d:'Sinh 3 bit khóa từ 3 thanh ghi X, Y, Z và mã một chữ.',
+ gen:()=>({K:rbits(23),P:pickA([...'abcdefgh'])}),ex:{K:'10010101001110100110000',P:'h'},
+ q:p=>`TinyA5/1 với khóa K = <b>${p.K.slice(0,6)} ${p.K.slice(6,14)} ${p.K.slice(14)}</b> (X 6 bit, Y 8 bit, Z 9 bit). Mã hóa chữ <b>${p.P}</b> (${b3(p.P.charCodeAt(0)-97)}).`,
+ f:[{k:'s',l:'Dãy khóa s0s1s2',t:'bits',ph:'3 bit'},{k:'c',l:'Bản mã (3 bit)',t:'bits',ph:'3 bit'}],
+ solve:p=>{const r=tinyA51(p.K),pv=p.P.charCodeAt(0)-97,ks=r.ks.join(''),c=b3(pv^parseInt(ks,2));
+  return{a:{s:ks,c},s:`<p>X = ${p.K.slice(0,6)}, Y = ${p.K.slice(6,14)}, Z = ${p.K.slice(14)}. Mỗi bước: m = maj(x1, y3, z3); thanh ghi nào có bit kiểm tra bằng m thì quay (X: t = x2⊕x4⊕x5, Y: t = y6⊕y7, Z: t = z2⊕z7⊕z8, t đưa vào đầu); rồi s = x5⊕y7⊕z8.</p>${tbl(['Bước','m','Quay','X','Y','Z','s'],r.rows)}<p>Dãy khóa ${ks}. Bản mã = ${b3(pv)} ⊕ ${ks} = <b>${c}</b> (chữ ${LT[parseInt(c,2)]}).</p>`}}},
+{id:'rc4',ch:2,t:'TinyRC4',tag:1,d:'Khởi tạo S, T rồi sinh dãy khóa, mã 3 chữ.',
+ gen:()=>({K:Array.from({length:ri(2,4)},()=>ri(0,7)),P:Array.from({length:3},()=>pickA([...'abcdefgh'])).join('')}),ex:{K:[2,1,3],P:'bag'},
+ q:p=>`TinyRC4 với khóa K = (${p.K.join(', ')}), mã hóa bản rõ <b>${p.P}</b> (bảng 8 chữ a–h, mỗi chữ 3 bit).`,
+ f:[{k:'k',l:'Dãy khóa (3 số)',t:'list',ph:'vd 5 1 6'},{k:'c',l:'Bản mã (chữ)',t:'text',ph:'vd EBA'}],
+ solve:p=>{const r=tinyRC4(p.K,3),pv=[...p.P].map(c=>c.charCodeAt(0)-97),C=pv.map((v,i)=>LT[v^r.ks[i]]).join('');
+  return{a:{k:r.ks,c:C},s:`<p><b>Khởi tạo:</b> S = 0 1 2 3 4 5 6 7, T = K lặp lại = ${r.T.join(' ')}. Với i = 0..7: j = (j + S[i] + T[i]) mod 8, đổi chỗ S[i] và S[j].</p>${tbl(['i','j','S sau khi đổi'],r.ksa)}<p><b>Sinh số:</b> i = (i + 1) mod 8, j = (j + S[i]) mod 8, đổi chỗ, t = (S[i] + S[j]) mod 8, k = S[t].</p>${tbl(['i','j','S','t','k'],r.pr)}<p>Dãy khóa ${r.ks.join(', ')}. Mã: ${pv.map((v,i)=>`${b3(v)} ⊕ ${b3(r.ks[i])} = ${b3(v^r.ks[i])}`).join('; ')}. Bản mã <b>${C}</b>.</p>`}}},
+{id:'tinydes',ch:2,t:'TinyDES',tag:1,d:'Tính khóa con, hàm F và kết quả sau các vòng Feistel.',
+ gen:()=>({P:rbits(8),K:rbits(8)}),ex:{P:'01011100',K:'10011010'},
+ q:p=>`TinyDES với bản rõ P = <b>${p.P.slice(0,4)} ${p.P.slice(4)}</b>, khóa K = <b>${p.K.slice(0,4)} ${p.K.slice(4)}</b>. Tính khóa con K1, kết quả sau vòng 1 và bản mã sau 3 vòng.`,
+ f:[{k:'k1',l:'K1 (6 bit)',t:'bits',ph:'6 bit'},{k:'r1',l:'L1R1 (8 bit)',t:'bits',ph:'8 bit'},{k:'c',l:'Bản mã L3R3',t:'bits',ph:'8 bit'}],
+ solve:p=>{const r=tinyDES(p.P,p.K),f=r[0],l=r[2];
+  return{a:{k1:f.Ki,r1:f.L+f.Rr,c:l.L+l.Rr},s:`<p>L0 = ${p.P.slice(0,4)}, R0 = ${p.P.slice(4)}; KL0 = ${p.K.slice(0,4)}, KR0 = ${p.K.slice(4)}. Vòng i: dịch vòng trái KL, KR (1, 2, 1 bit); Ki = Compress(KL‖KR) = k5 k1 k3 k2 k7 k0; Expand(R) = r2 r3 r1 r2 r1 r0; S-box (hàng = b0b5, cột = b1b2b3b4); P-box = s2 s0 s3 s1; L<sub>i</sub> = R<sub>i−1</sub>, R<sub>i</sub> = L<sub>i−1</sub> ⊕ F.</p>${tbl(['Vòng','KL KR','Ki','Expand(R)','⊕ Ki','S-box','F','L R'],r.map(x=>[x.i,x.KL+' '+x.KR,x.Ki,x.E,x.X,`hàng ${x.row}, cột ${x.col} → ${x.S}`,x.F,`<b>${x.L} ${x.Rr}</b>`]))}<p>K1 = <b>${f.Ki}</b>, sau vòng 1: <b>${f.L} ${f.Rr}</b>, bản mã: <b>${l.L} ${l.Rr}</b>.</p>`}}},
+{id:'inv',ch:3,t:'Nghịch đảo modulo',d:'Tìm a⁻¹ mod n bằng bảng Euclid mở rộng.',
+ gen:()=>{const n=ri(0,1)?pickA(PR.filter(x=>x>20&&x<300)):ri(20,300);let a;do{a=ri(2,n-1)}while(gcd(a,n)!==1);return{a,n}},
+ q:p=>`Tìm <b>${p.a}<sup>−1</sup> mod ${p.n}</b>.`,
+ f:[{k:'a',l:`Nghịch đảo`,t:'num'}],
+ solve:p=>{const r=invSteps(p.a,p.n);return{a:{a:r.v},s:r.html}}},
+{id:'pow',ch:3,t:'Lũy thừa modulo',d:'Tính a^k mod n bằng bình phương và nhân.',
+ gen:()=>({a:ri(2,60),k:ri(13,250),n:ri(20,300)}),
+ q:p=>`Tính <b>${p.a}<sup>${p.k}</sup> mod ${p.n}</b>.`,
+ f:[{k:'a',l:'Kết quả',t:'num'}],
+ solve:p=>{const r=powSteps(p.a,p.k,p.n);return{a:{a:r.v},s:r.html}}},
+{id:'phi',ch:3,t:'Hàm Euler φ(n)',d:'Phân tích n ra thừa số nguyên tố rồi tính φ(n).',
+ gen:()=>{let n;do{n=ri(30,999)}while(isPrime(n));return{n}},
+ q:p=>`Tính <b>φ(${p.n})</b>.`,
+ f:[{k:'a',l:'φ(n)',t:'num'}],
+ solve:p=>{let m=p.n,f=[];for(let d=2;d*d<=m;d++){let e=0;while(m%d===0){m/=d;e++}if(e)f.push([d,e])}if(m>1)f.push([m,1]);let v=p.n;f.forEach(([q])=>{v=v/q*(q-1)});
+  return{a:{a:v},s:`<p>${p.n} = ${f.map(([q,e])=>e>1?`${q}<sup>${e}</sup>`:q).join(' · ')}.</p><p>φ(n) = n · Π(1 − 1/p) = ${p.n} · ${f.map(([q])=>`(1 − 1/${q})`).join(' · ')} = ${f.map(([q,e])=>`${q}<sup>${e-1}</sup>·(${q} − 1)`).join(' · ')} = <b>${v}</b>.</p>`}}},
+{id:'crt',ch:3,t:'Định lý phần dư Trung Hoa',d:'Giải hệ đồng dư với 2 hoặc 3 modulo nguyên tố cùng nhau.',
+ gen:()=>{const k=pickA([2,2,3]);let ms;do{ms=Array.from({length:k},()=>ri(3,k===2?19:11))}while(ms.some((a,i)=>ms.some((b,j)=>i<j&&gcd(a,b)!==1)));return{m:ms,a:ms.map(x=>ri(0,x-1))}},
+ q:p=>`Tìm x (mod ${p.m.reduce((a,b)=>a*b,1)}) thỏa: ${p.m.map((m,i)=>`x ≡ ${p.a[i]} (mod ${m})`).join('; ')}.`,
+ f:[{k:'a',l:'x',t:'num'}],
+ solve:p=>{const M=p.m.reduce((a,b)=>a*b,1);const rows=p.m.map((m,i)=>{const Mi=M/m,iv=invN(Mi%m,m),c=Mi*iv;return[i+1,p.a[i],m,Mi,`${Mi} mod ${m} = ${Mi%m}, nghịch đảo = ${iv}`,c]});const x=mod(rows.reduce((s,r)=>s+r[1]*r[5],0),M);
+  return{a:{a:x},s:`<p>M = ${p.m.join(' · ')} = ${M}. Với mỗi i: M<sub>i</sub> = M / m<sub>i</sub>, c<sub>i</sub> = M<sub>i</sub> · (M<sub>i</sub><sup>−1</sup> mod m<sub>i</sub>).</p>${tbl(['i','a<sub>i</sub>','m<sub>i</sub>','M<sub>i</sub>','M<sub>i</sub><sup>−1</sup> mod m<sub>i</sub>','c<sub>i</sub>'],rows)}<p>x = (${rows.map(r=>`${r[1]}·${r[5]}`).join(' + ')}) mod ${M} = <b>${x}</b>.</p>`}}},
+{id:'rsa',ch:3,t:'Mã hóa RSA',d:'Sinh khóa từ p, q, e rồi mã hóa M.',
+ gen:()=>{let p,q,e;do{p=pickA(PR.filter(x=>x>=5&&x<=47));q=pickA(PR.filter(x=>x>=5&&x<=47))}while(p===q);const ph=(p-1)*(q-1);do{e=pickA([3,5,7,11,13,17,19,23])}while(gcd(e,ph)!==1);return{p,q,e,M:ri(2,p*q-1)}},ex:{p:17,q:11,e:7,M:88},
+ q:p=>`RSA với p = ${p.p}, q = ${p.q}, e = ${p.e}. Tính N, φ(N), khóa giải mã d và bản mã của M = <b>${p.M}</b>.`,
+ f:[{k:'n',l:'N',t:'num'},{k:'ph',l:'φ(N)',t:'num'},{k:'d',l:'d',t:'num'},{k:'c',l:'C',t:'num'}],
+ solve:p=>{const n=p.p*p.q,ph=(p.p-1)*(p.q-1),iv=invSteps(p.e,ph),pw=powSteps(p.M,p.e,n),pd=mpowN(pw.v,iv.v,n);
+  return{a:{n,ph,d:iv.v,c:pw.v},s:`<p>N = ${p.p} · ${p.q} = <b>${n}</b>; φ(N) = ${p.p-1} · ${p.q-1} = <b>${ph}</b>.</p><p>d = e<sup>−1</sup> mod φ(N):</p>${iv.html}<p>Mã hóa C = M<sup>e</sup> mod N:</p>${pw.html}<p>Kiểm tra giải mã: C<sup>d</sup> mod N = ${pw.v}<sup>${iv.v}</sup> mod ${n} = ${pd} = M.</p>`}}},
+{id:'mhk',ch:3,t:'Mã ba lô Merkle–Hellman',d:'Tạo khóa công khai, mã hóa rồi giải mã một khối 5 bit.',
+ gen:()=>{const A=[];let s=0;for(let i=0;i<5;i++){const v=s+ri(1,4);A.push(v);s+=v}let M=s+ri(1,15),u;do{u=ri(2,M-1)}while(gcd(u,M)!==1);let P;do{P=rbits(5)}while(!P.includes('1'));return{A,M,u,P}},ex:{A:[2,3,6,12,25],M:53,u:46,P:'01001'},
+ q:p=>`Hệ MHK có dãy siêu tăng A′ = (${p.A.join(', ')}), M = ${p.M}, u = ${p.u}. Tính khóa công khai S, mã hóa khối P = <b>${p.P}</b>, rồi tính u<sup>−1</sup> và C′ = C·u<sup>−1</sup> mod M để giải mã.`,
+ f:[{k:'s',l:'S (5 số)',t:'list',ph:'vd 39 32 11 22 37'},{k:'c',l:'C',t:'num'},{k:'ui',l:'u⁻¹ mod M',t:'num'},{k:'cp',l:'C′',t:'num'}],
+ solve:p=>{const S=p.A.map(a=>a*p.u%p.M),x=bitsOf(p.P),C=S.reduce((s,v,i)=>s+v*x[i],0)%p.M,iv=invSteps(p.u,p.M),Cp=C*iv.v%p.M;let rem=Cp;const back=[];for(let i=4;i>=0;i--){const t=rem>=p.A[i]?1:0;back.unshift(t);if(t)rem-=p.A[i]}
+  return{a:{s:S,c:C,ui:iv.v,cp:Cp},s:`<p>S<sub>i</sub> = a′<sub>i</sub> · u mod M: ${p.A.map((a,i)=>`${a}·${p.u} mod ${p.M} = ${S[i]}`).join('; ')}. Vậy S = <b>(${S.join(', ')})</b>.</p><p>C = Σ S<sub>i</sub>·x<sub>i</sub> mod M = (${S.filter((_,i)=>x[i]).join(' + ')}) mod ${p.M} = <b>${C}</b>.</p>${iv.html}<p>C′ = ${C} · ${iv.v} mod ${p.M} = <b>${Cp}</b>. Giải ba lô với A′ (xét từ phần tử lớn nhất, lấy nếu còn đủ): được ${back.join('')} = P.</p>`}}},
+{id:'dh',ch:3,t:'Trao đổi khóa Diffie–Hellman',d:'Tính khóa công khai của A, B và khóa phiên chung.',
+ gen:()=>{const q=pickA(PR.filter(x=>x>=11&&x<=97));const pr=[];let a=2;for(;a<q;a++){let ok=true;const ph=q-1;for(let d=2;d<=ph;d++)if(ph%d===0&&isPrime(d)&&mpowN(a,ph/d,q)===1){ok=false;break}if(ok)break}return{q,al:a,xa:ri(2,q-2),xb:ri(2,q-2)}},ex:{q:353,al:3,xa:97,xb:233},
+ q:p=>`Diffie–Hellman với q = ${p.q}, α = ${p.al}. A chọn x<sub>A</sub> = ${p.xa}, B chọn x<sub>B</sub> = ${p.xb}. Tính y<sub>A</sub>, y<sub>B</sub> và khóa chung K.`,
+ f:[{k:'ya',l:'yA',t:'num'},{k:'yb',l:'yB',t:'num'},{k:'k',l:'K',t:'num'}],
+ solve:p=>{const a=powSteps(p.al,p.xa,p.q),b=powSteps(p.al,p.xb,p.q),k=mpowN(b.v,p.xa,p.q);
+  return{a:{ya:a.v,yb:b.v,k},s:`<p>y<sub>A</sub> = α<sup>x<sub>A</sub></sup> mod q:</p>${a.html}<p>y<sub>B</sub> = α<sup>x<sub>B</sub></sup> mod q:</p>${b.html}<p>K = y<sub>B</sub><sup>x<sub>A</sub></sup> mod q = ${b.v}<sup>${p.xa}</sup> mod ${p.q} = <b>${k}</b> = y<sub>A</sub><sup>x<sub>B</sub></sup> mod q = ${mpowN(a.v,p.xb,p.q)}.</p>`}}},
+{id:'rsasig',ch:4,t:'Chữ ký RSA',d:'Tính số mũ bí mật a, ký bức điện x và xác minh.',
+ gen:()=>{let p,q,b;do{p=pickA(PR.filter(x=>x>=5&&x<=31));q=pickA(PR.filter(x=>x>=5&&x<=31))}while(p===q);const ph=(p-1)*(q-1);do{b=pickA([3,5,7,11,13,17])}while(gcd(b,ph)!==1);return{p,q,b,x:ri(2,p*q-1)}},
+ q:p=>`Sơ đồ chữ ký RSA với p = ${p.p}, q = ${p.q}, khóa công khai b = ${p.b}. Tính n, số mũ bí mật a và chữ ký y của bức điện x = <b>${p.x}</b>.`,
+ f:[{k:'n',l:'n',t:'num'},{k:'a',l:'a',t:'num'},{k:'y',l:'y',t:'num'}],
+ solve:p=>{const n=p.p*p.q,ph=(p.p-1)*(p.q-1),iv=invSteps(p.b,ph),pw=powSteps(p.x,iv.v,n);
+  return{a:{n,a:iv.v,y:pw.v},s:`<p>n = ${p.p}·${p.q} = <b>${n}</b>, φ(n) = ${ph}. a = b<sup>−1</sup> mod φ(n):</p>${iv.html}<p>Ký: y = x<sup>a</sup> mod n.</p>${pw.html}<p>Xác minh: y<sup>b</sup> mod n = ${pw.v}<sup>${p.b}</sup> mod ${n} = ${mpowN(pw.v,p.b,n)} = x nên chữ ký đúng.</p>`}}},
+{id:'dss',ch:4,t:'Chữ ký DSS',tag:1,d:'Tính α, β, chữ ký (γ, δ) và các bước xác minh.',
+ gen:()=>{for(;;){const q=pickA([11,13,17,19,23,29,31,37,41,43,47]);const ms=[];for(let m=2;q*m+1<1500;m++)if(isPrime(q*m+1))ms.push(m);if(!ms.length)continue;const m=pickA(ms),p=q*m+1;let g,al;do{g=ri(2,p-2);al=mpowN(g,m,p)}while(al===1);const a=ri(2,q-1),x=ri(10,999);let k,ga,de,t=0;do{k=ri(2,q-1);ga=mpowN(al,k,p)%q;de=ga?mod((x+a*ga)*invN(k,q),q):0;t++}while((!ga||!de)&&t<50);if(ga&&de)return{q,p,g,a,x,k}}},ex:{q:101,p:7879,g:3,a:75,x:1234,k:50},
+ q:p=>`DSS với q = ${p.q}, p = ${p.p}, g = ${p.g}, khóa bí mật a = ${p.a}. Ký bức điện x = <b>${p.x}</b> với k = ${p.k}, rồi xác minh chữ ký.`,
+ f:[{k:'al',l:'α',t:'num'},{k:'be',l:'β',t:'num'},{k:'ki',l:'k⁻¹ mod q',t:'num'},{k:'sig',l:'Chữ ký (γ, δ)',t:'list',ph:'vd 94 97'},{k:'di',l:'δ⁻¹ mod q',t:'num'},{k:'e',l:'e1, e2',t:'list',ph:'vd 45 27'}],
+ solve:p=>{const m=(p.p-1)/p.q,al=mpowN(p.g,m,p.p),be=mpowN(al,p.a,p.p),ki=invSteps(p.k,p.q),ak=mpowN(al,p.k,p.p),ga=ak%p.q,s1=mod(p.x+p.a*ga,p.q),de=s1*ki.v%p.q,di=invSteps(de,p.q),e1=mod(p.x*di.v,p.q),e2=ga*di.v%p.q,v1=mpowN(al,e1,p.p),v2=mpowN(be,e2,p.p),v=v1*v2%p.p%p.q;
+  return{a:{al,be,ki:ki.v,sig:[ga,de],di:di.v,e:[e1,e2]},s:`<p><b>Tham số:</b> α = g<sup>(p−1)/q</sup> mod p = ${p.g}<sup>${m}</sup> mod ${p.p} = <b>${al}</b>; β = α<sup>a</sup> mod p = ${al}<sup>${p.a}</sup> mod ${p.p} = <b>${be}</b>.</p><p><b>Ký:</b> tìm k<sup>−1</sup> mod q.</p>${ki.html}<p>γ = (α<sup>k</sup> mod p) mod q = (${al}<sup>${p.k}</sup> mod ${p.p}) mod ${p.q} = ${ak} mod ${p.q} = <b>${ga}</b>.</p><p>δ = (x + a·γ)·k<sup>−1</sup> mod q: (${p.x} + ${p.a}·${ga}) mod ${p.q} = ${s1}, rồi ${s1}·${ki.v} mod ${p.q} = <b>${de}</b>. Chữ ký <b>(${ga}, ${de})</b>.</p><p><b>Xác minh:</b> tìm δ<sup>−1</sup> mod q.</p>${di.html}<p>e1 = x·δ<sup>−1</sup> mod q = ${p.x}·${di.v} mod ${p.q} = <b>${e1}</b>; e2 = γ·δ<sup>−1</sup> mod q = ${ga}·${di.v} mod ${p.q} = <b>${e2}</b>.</p><p>(α<sup>e1</sup>·β<sup>e2</sup> mod p) mod q = (${v1}·${v2} mod ${p.p}) mod ${p.q} = <b>${v}</b> ${v===ga?'= γ nên chữ ký đúng':'≠ γ'}.</p>`}}}
+];
+const btById=id=>BT.find(x=>x.id===id);
+let btS=null;
+function btNew(id,useEx){const E=btById(id),p=useEx&&E.ex?JSON.parse(JSON.stringify(E.ex)):E.gen();btS={id,p,sol:E.solve(p),vals:{},res:null,show:false,ex:!!useEx}}
+const nrm={num:v=>{const m=String(v).match(/-?\d+/g);return m&&m.length===1?String(+m[0]):'?'},list:v=>(String(v).match(/-?\d+/g)||[]).map(Number).join(','),bits:v=>String(v).replace(/[^01]/g,''),text:v=>String(v).replace(/[^a-z]/gi,'').toUpperCase()};
+const shown=(f,v)=>Array.isArray(v)?(f.t==='list'&&f.k==='sig'?`(${v.join(', ')})`:v.join(', ')):String(v);
+function btList(){
+ const card=E=>{const n=(prog.bt||{})[E.id]||0;return`<div class="mc"><div class="fbar"><span>Bài ${two(BT.indexOf(E)+1)} · ${CH[E.ch][0]}</span>${E.tag?'<b style="color:var(--acc2)">Đề thi đã ra</b>':n?`<b>Đã giải ${n}</b>`:'<span style="color:var(--mut)">Chưa làm</span>'}</div><div class="screen"><h4><a href="#bt-${E.id}">${E.t}</a></h4><p style="margin:0;color:var(--mut);font-size:14px">${E.d}</p><div class="ft"><span>${n?'Đã giải đúng '+n+' bài':'Số mới mỗi lần'}</span><a class="go" href="#bt-${E.id}">Làm bài</a></div></div></div>`};
+ return`<div><div class="eb"><i></i>Luyện tập<span class="ln"></span></div><h1>Bài tập tính</h1><p class="sub" style="margin-bottom:10px">Mỗi bài tự sinh số mới. Tự tính ra giấy, gõ đáp án rồi bấm Kiểm tra. Lời giải trình bày từng bước theo cách của slide, có bảng như khi làm bài tự luận.</p>
+ ${[2,3,4].map((c,i)=>`<section class="sec" style="margin-top:${i?52:30}px"><div class="shead"><h2>${two(i+1)} // ${CH[c][0]}: ${CH[c][1]}</h2><span>${BT.filter(E=>E.ch===c).length} dạng bài</span></div><div class="mods" style="margin-top:18px">${BT.filter(E=>E.ch===c).map(card).join('')}</div></section>`).join('')}</div>`}
+function btView(id){
+ const E=btById(id);if(!btS||btS.id!==id)btNew(id);const p=btS.p,r=btS.res;
+ const fields=E.f.map(f=>{const st=r?(r[f.k]===true?'ok':r[f.k]===false?'no':''):'';return`<label class="bf ${st}"><span>${f.l}</span><input data-k="${f.k}" value="${(btS.vals[f.k]||'').replace(/"/g,'&quot;')}" placeholder="${f.ph||'số'}" autocomplete="off" spellcheck="false" inputmode="${f.t==='num'||f.t==='list'||f.t==='bits'?'numeric':'text'}">${btS.show?`<em>Đáp án: ${shown(f,btS.sol.a[f.k])}</em>`:''}</label>`}).join('');
+ const nOk=r?E.f.filter(f=>r[f.k]===true).length:0;
+ const msg=r?(nOk===E.f.length?`<div class="exp g"><b>Chính xác</b>Đúng cả ${E.f.length} ô. Bấm "Bài mới" để làm bài khác.</div>`:`<div class="exp r"><b>Đúng ${nOk}/${E.f.length} ô</b>Ô viền đỏ là chưa đúng. Sửa lại rồi kiểm tra tiếp, hoặc xem lời giải.</div>`):'';
+ return`<div class="qwrap"><div class="eb"><i></i><a href="#bt" style="color:inherit;text-decoration:none">Bài tập tính</a> · ${CH[E.ch][0]}<span class="ln"></span></div><h1 style="margin-bottom:22px">${E.t}</h1>
+ ${frame(btS.ex?'Số trong đề thi':'Đề bài','<span class="dots">•••</span>',`<div class="qscr"><h2>${E.q(p)}</h2><div class="bfs">${fields}</div><div class="row" style="margin-top:20px"><button class="btn" data-act="bt-check">Kiểm tra</button><button class="btn ghost" data-act="bt-sol">${btS.show?'Ẩn lời giải':'Xem lời giải'}</button><button class="btn ghost" data-act="bt-new">Bài mới</button>${E.ex&&!btS.ex?'<button class="btn ghost" data-act="bt-ex">Số trong đề thi</button>':''}</div>${msg}</div>`)}
+ ${btS.show?`<section class="sec"><div class="shead"><h2>Lời giải</h2><span>Từng bước</span></div><article class="bsol">${btS.sol.s}</article></section>`:''}
+ </div>`}
+function railBT(){return`<div class="rs"><div class="rh"><span class="lab">Cách nhập đáp án</span></div><div class="tip" style="background:none;padding:0">Số: gõ bình thường. Dãy số: cách nhau bằng dấu cách hoặc dấu phẩy, ví dụ <b>5 1 6</b> hoặc <b>(94, 97)</b>. Chuỗi bit: có hay không có dấu cách đều được. Chữ: hoa hay thường đều được. Nhấn Enter để kiểm tra.</div></div>
+ <div class="rs"><div class="rh"><span class="lab">Dạng bài khác</span></div><div class="toc">${BT.map(E=>`<a href="#bt-${E.id}" style="display:block;padding:7px 10px;border-left:2px solid ${btS&&btS.id===E.id?'var(--acc2)':'var(--line)'};color:${btS&&btS.id===E.id?'var(--ink)':'var(--mut)'};text-decoration:none;font-size:14px">${E.t}</a>`).join('')}</div></div>`}
+function btCheck(){
+ const E=btById(btS.id);document.querySelectorAll('.bf input').forEach(i=>btS.vals[i.dataset.k]=i.value);
+ const res={};E.f.forEach(f=>{const v=btS.vals[f.k];if(!v||!String(v).trim()){res[f.k]=null;return}const want=btS.sol.a[f.k];res[f.k]=nrm[f.t](v)===nrm[f.t](Array.isArray(want)?want.join(' '):want)});
+ btS.res=res;
+ if(E.f.every(f=>res[f.k]===true)&&!btS.counted&&!btS.show){btS.counted=1;prog.bt=prog.bt||{};prog.bt[E.id]=(prog.bt[E.id]||0)+1;save()}
+}
+
 /* ============ ROUTER ============ */
 function tick(){if(!st||st.mode!=='e'||st.done){clearInterval(timer);return}const s=Math.max(0,Math.round((st.end-Date.now())/1000)),t=`${Math.floor(s/60)}:${two(s%60)}`;const c=$('clock'),c2=$('clock2');if(c)c.textContent='Còn '+t;if(c2)c2.textContent='Còn '+t;if(s<=0){st.done=true;clearInterval(timer);paint()}}
 function paint(){
@@ -1390,6 +1559,8 @@ function paint(){
  else if(/^q-m\d+$/.test(h)&&byId(h.slice(2))){const id=h.slice(2);lastM=id;if(!st||st.mode!=='p'||st.mid!==id)startQuiz('p',id);html=st.done?result():quizView();r=st.done?railHome():railQuiz()}
  else if(h==='exam'){html=examList();r=railHome()}
  else if(/^de-/.test(h)&&EX[h.slice(3)]){const k=h.slice(3),on=st&&st.mode==='e'&&st.ek===k;html=on?(st.done?result():quizView()):examIntro(k);r=on&&!st.done?railQuiz():railHome()}
+ else if(h==='bt'){html=btList();r=railHome()}
+ else if(/^bt-/.test(h)&&btById(h.slice(3))){html=btView(h.slice(3));r=railBT()}
  else if(h==='nguon'){html=sources();r=railHome()}
  else{html=home();r=railHome()}
  app.innerHTML=html;rail.innerHTML=r;chrome(h);
@@ -1432,6 +1603,10 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b)return;const act=b.dataset.act;
  if(['pow','inv','gcd','phi'].includes(act))return calc(act);
  if(act==='toc'){const t=document.querySelectorAll('#body h2')[+b.dataset.k];if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
+ if(act==='bt-check'){btCheck();return paint()}
+ if(act==='bt-sol'){document.querySelectorAll('.bf input').forEach(i=>btS.vals[i.dataset.k]=i.value);btS.show=!btS.show;return paint()}
+ if(act==='bt-new'){btNew(btS.id);paint();return window.scrollTo(0,0)}
+ if(act==='bt-ex'){btNew(btS.id,true);return paint()}
  if(act==='exam-start'){startQuiz('e',b.dataset.k);return paint()}
  if(!st)return;
  if(act==='pick'){const k=+b.dataset.k;if(st.mode==='p'&&st.ans[st.i]!=null)return;st.ans[st.i]=k;paint();return}
@@ -1442,8 +1617,10 @@ document.addEventListener('click',e=>{
  else if(act==='again'){startQuiz(st.mode,st.mid);paint();window.scrollTo(0,0)}
  else if(act==='retry-wrong'){const w=st.list.filter((x,k)=>st.ans[k]!==x.a).map(x=>{const o=x.o.slice(),r=o[x.a];const keep=o.some(y=>keepRe.test(y));const oo=keep?o:sh(o);return{...x,o:oo,a:oo.indexOf(r)}});st={...st,list:sh(w),i:0,ans:w.map(()=>null),done:false,saved:0,retry:1,end:st.mode==='e'?Date.now()+Math.max(5,w.length)*67500:0};paint();window.scrollTo(0,0)}
 });
+document.addEventListener('input',e=>{if(btS&&e.target.matches('.bf input'))btS.vals[e.target.dataset.k]=e.target.value});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape')closeMenu();
+ if(e.key==='Enter'&&e.target.matches('.bf input')){e.preventDefault();const k=e.target.dataset.k;btCheck();paint();const el=document.querySelector(`.bf input[data-k="${k}"]`);if(el)el.focus();return}
  const h=location.hash.slice(1);
  if(!st||st.done||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,select,textarea'))return;
  if(!((st.mode==='e'&&h===exHash())||(st.mode==='p'&&h==='q-'+st.mid)))return;
