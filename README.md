@@ -5,8 +5,8 @@
 Trang ôn thi một file (`index.html`, không cần build):
 
 - Lý thuyết 13 phần theo 4 chương: tổng quan, mã hóa khóa bí mật, mã hóa khóa công khai, hàm băm và chữ ký điện tử. Mỗi mục có phần "Hiểu nhanh", ví dụ giải từng bước, bảng so sánh, "Tóm tắt để nhớ" và "Hay nhầm". Nội dung ngoài slide (NIST, RFC, giáo trình) nằm riêng trong khung "Mở rộng".
-- Hơn 750 câu trắc nghiệm luyện theo từng phần, có giải thích vì sao đúng và vì sao các phương án nhiễu sai.
-- 18 đề cố định 42 câu (phủ hết kho câu), 4 đề theo chương, đề ngẫu nhiên và đề nhanh, chấm điểm theo từng phần.
+- Hơn 850 câu trắc nghiệm luyện theo từng phần, có giải thích vì sao đúng và vì sao các phương án nhiễu sai.
+- 20 đề cố định khoảng 43 câu (phủ hết kho câu), 4 đề theo chương, đề ngẫu nhiên và đề nhanh, chấm điểm theo từng phần.
 - 41 dạng bài tập tính (Caesar, Vigenère, Playfair, A5/1, RC4, mã hóa và giải mã TinyDES, RSA và giải mã bằng định lý Trung Hoa, MHK, Diffie–Hellman, DSS, chữ ký kép SET, Radix-64, đệm MD5/SHA, ...), có ví dụ mẫu từ slide và lời giải từng bước.
 - Máy tính modulo (lũy thừa, nghịch đảo, gcd, φ).
 
